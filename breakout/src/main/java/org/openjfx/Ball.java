@@ -26,7 +26,6 @@ public class Ball {
     }
 
 
-
     public double getxPos() {
         return xPos;
     }
