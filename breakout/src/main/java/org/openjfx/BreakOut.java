@@ -17,15 +17,6 @@ public class BreakOut extends Application {
 
     private static final int width = 1024;
 	private static final int height = 768;
-    private int racketWidth = 50;
-    private int racketHeight = 10;
-    private double racketXPos = width / 2.;
-	private double racketYPos = height - 40;
-    private double ballXPos = width / 2; // ball at the center at game start
-    private double ballYPos = height / 2;
-    private int ballYSpeed = 1;
-	private int ballXSpeed = 1;
-    private int ballSize = 10;    
     private boolean gameStarted = false;
     private final int brickRows = 5;
     private final int brickCols = 12;
@@ -33,23 +24,27 @@ public class BreakOut extends Application {
     private final double brickHeight = 20;
     private boolean[][] bricks = new boolean[brickRows][brickCols];
     private int score = 0;
-
-
-
+    
+    Ball ball = new Ball(width / 2, height / 2);
+    Racket racket = new Racket(width / 2., height - 40);
 
     @Override
     public void start(Stage stage) throws Exception {
 
         Canvas canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
+
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
 		tl.setCycleCount(Timeline.INDEFINITE);
-		canvas.setOnMouseMoved(e ->  racketXPos  = e.getX());
+
+		canvas.setOnMouseMoved(e ->  racket.setxPos(e.getX()));
 		canvas.setOnMouseClicked(e ->  gameStarted = true);
+
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setTitle("Breakout");
         stage.setScene(new Scene(new StackPane(canvas)));
+
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
                 bricks[i][j] = true; // Toutes les briques sont présentes au début
@@ -60,20 +55,20 @@ public class BreakOut extends Application {
         tl.play();
     }
 
+    // Boucle de jeu qui s'execute plusieurs fois par secondes (à toutes les frames)
     private void run(GraphicsContext gc) {
-        // black background: TODO add better graphics using layers.
 		gc.setFill(Color.BLACK); 
 		gc.fillRect(0, 0, width, height);
 		gc.setFill(Color.WHITE);
 		gc.setFont(Font.font(25));
         gc.setFill(Color.WHITE);
         
-
 		if(gameStarted) {
             gc.fillText("Score: " + score, width/2, height/2);
-			ballXPos+=ballXSpeed;
-			ballYPos+=ballYSpeed;
-			gc.fillOval(ballXPos, ballYPos, ballSize, ballSize);
+
+			ball.move();
+
+			gc.fillOval(ball.getxPos(), ball.getyPos(), ball.getSize(), ball.getSize());
             // collision mur
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
@@ -91,12 +86,12 @@ public class BreakOut extends Application {
                         double brickX = j * (brickWidth + 5);
                         double brickY = i * (brickHeight + 5);
             
-                        if (ballXPos + ballSize >= brickX &&
-                            ballXPos <= brickX + brickWidth &&
-                            ballYPos + ballSize >= brickY &&
-                            ballYPos <= brickY + brickHeight) {
+                        if (ball.getxPos() + ball.getSize() >= brickX &&
+                            ball.getxPos() <= brickX + brickWidth &&
+                            ball.getyPos() + ball.getSize() >= brickY &&
+                            ball.getyPos() <= brickY + brickHeight) {
             
-                            ballYSpeed = -ballYSpeed; 
+                            ball.invertDirectionY(); 
                             bricks[i][j] = false; 
                             score += 10; 
                         }
@@ -104,25 +99,23 @@ public class BreakOut extends Application {
                 }
             }
             
-            if (ballXPos <= 0 || ballXPos >= width - ballSize) {
-                ballXSpeed = -ballXSpeed; // Rebond horizontal
+            if (ball.getxPos() <= 0 || ball.getxPos() >= width - ball.getSize()) {
+                ball.invertDirectionX();
             }
             
-            if (ballYPos <= 0) {
-                ballYSpeed = -ballYSpeed; // Rebond vertical en haut de l'écran
+            if (ball.getyPos() <= 0) {
+                ball.invertDirectionY();
             }
             
-            if (ballYPos > height) {
+            if (ball.getyPos() > height) {
                 gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
             }
             // collision raquette
-            if (ballYPos + ballSize >= racketYPos - racketHeight / 2 &&
-                ballXPos + ballSize >= racketXPos - racketWidth / 2 &&
-                ballXPos <= racketXPos + racketWidth / 2) {
-    
-                ballYSpeed = -ballYSpeed; // Rebond de la balle
+            if (racket.isCollidingBall(ball)) {
+                ball.invertDirectionY();
             }
-            if (ballYPos > racketYPos)
+            
+            if (ball.getyPos() > racket.getyPos())
                 {
                     gameStarted=false;
                     for (int i = 0; i < brickRows; i++) {
@@ -137,11 +130,12 @@ public class BreakOut extends Application {
 			gc.setStroke(Color.YELLOW);
 			gc.setTextAlign(TextAlignment.CENTER);
 			gc.strokeText("Click to Start", width / 2, height / 2);
-			ballXPos = width / 2;
-			ballYPos = height / 2;
+			ball.setxPos(width / 2);
+			ball.setyPos(height / 2);
 		}
+        
 		
-		gc.fillRect(racketXPos - racketWidth/2, racketYPos - racketHeight/2, racketWidth, racketHeight);
+		gc.fillRect(racket.getxPos() - racket.getWidth()/2, racket.getyPos() - racket.getHeight()/2, racket.getWidth(), racket.getHeight());
 	}
 
     public static void main(String[] args) {

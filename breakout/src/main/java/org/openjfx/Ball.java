@@ -12,4 +12,41 @@ public class Ball {
         this.xPos = xPos;
         this.yPos = yPos;
     }
+
+    public void move() {
+        xPos += xSpeed;
+        yPos += ySpeed;
+    }
+
+    public void invertDirectionX() {
+        xSpeed = -xSpeed;
+    }    
+    public void invertDirectionY() {
+        ySpeed = -ySpeed;
+    }
+
+
+
+    public double getxPos() {
+        return xPos;
+    }
+    public double getyPos() {
+        return yPos;
+    }
+    public void setxPos(double xPos) {
+        this.xPos = xPos;
+    }
+    public void setyPos(double yPos) {
+        this.yPos = yPos;
+    }
+    public int getxSpeed() {
+        return xSpeed;
+    }
+    public int getySpeed() {
+        return ySpeed;
+    }
+    public int getSize() {
+        return size;
+    }
+
 }
