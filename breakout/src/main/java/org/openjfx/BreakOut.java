@@ -18,64 +18,47 @@ public class BreakOut extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-
         window = new Window();
         currentGame = new Game();
 
         Canvas canvas = new Canvas(Window.width, Window.height);
-
-        // Cette classe permet de dessiner des formes, des textes etc...
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
-        // Prise en charge des evenements de clics de la souris
-		canvas.setOnMouseMoved(mouseEvent -> currentGame.handleMouseMovementInput(mouseEvent));
-        // Si le bouton de la souris est cliqué et que la partie est terminée, relance une autre
-		canvas.setOnMouseClicked(mouseEvent -> {
-            if(currentGame.isOver()) {
+        canvas.setOnMouseMoved(mouseEvent -> currentGame.handleMouseMovementInput(mouseEvent));
+        canvas.setOnMouseClicked(mouseEvent -> {
+            if (currentGame.isOver()) {
                 startNewGame();
             }
         });
-        
+
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
-		tl.setCycleCount(Timeline.INDEFINITE);
+        tl.setCycleCount(Timeline.INDEFINITE);
 
         window.setupStage(stage, canvas);
-
         tl.play();
-
     }
- 
-    // Boucle de jeu qui s'execute plusieurs fois par secondes (à toutes les frames)
+
     private void run(GraphicsContext gc) {
+        gc.setFill(Color.BLACK);
+        gc.fillRect(0, 0, Window.width, Window.height);
 
-        // remplit le fond d'écran en noir
-		gc.setFill(Color.BLACK); 
-		gc.fillRect(0, 0, Window.width, Window.height);
-
-		gc.setFill(Color.WHITE);
-		gc.setFont(Font.font(25));
-        
         gc.setFill(Color.WHITE);
+        gc.setFont(Font.font(25));
 
-        // Si la partie n'est pas finie on continue de la mettre a jour
-		if(!currentGame.isOver()) {
+        if (!currentGame.isOver()) {
             currentGame.run(gc);
-		} 
-        // Sinon on affiche l'écran de fin de partie
-        else {
+        } else {
             gc.setStroke(Color.YELLOW);
             gc.setTextAlign(TextAlignment.CENTER);
             gc.strokeText("Click to Restart", Window.width / 2, Window.height / 2);
-		}
-	}
+        }
+    }
 
     private void startNewGame() {
-        // recréé une nouvelle instance de game, ce qui réinitialise tous ses attributs
-        currentGame = new Game();  
+        currentGame = new Game();
     }
 
     public static void main(String[] args) {
         launch(args);
     }
-
 }
