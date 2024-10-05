@@ -75,7 +75,6 @@ public class Game {
         
         if (ball.getyPos() > racket.getyPos()) {
             over = true;
-            resetGame();  
         }
 
         
