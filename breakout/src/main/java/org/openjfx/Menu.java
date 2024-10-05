@@ -20,7 +20,7 @@ public class Menu {
         showMenu();
     }
 
-    private void showMenu() {
+    public void showMenu() {
         
         VBox mainLayout = new VBox(20);        
         mainLayout.setStyle(" -fx-background-color:black; -fx-padding: 20; -fx-alignment: center;");
