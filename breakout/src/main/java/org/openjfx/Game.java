@@ -12,11 +12,8 @@ public class Game {
     private boolean over = false;
     private final int brickRows = 5;
     private final int brickCols = 12;
-<<<<<<< Updated upstream
-=======
     private final double brickWidth = 80;
     private final double brickHeight = 20;
->>>>>>> Stashed changes
     private Brick[][] bricks = new Brick[brickRows][brickCols];
     private int score = 0;
 
@@ -38,31 +35,6 @@ public class Game {
         // Dessiner et vérifier les collisions des briques
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
-<<<<<<< Updated upstream
-                if (bricks[i][j] != null) {
-                    double brickX = j * (bricks[i][j].getWidth() + 5);
-                    double brickY = i * (bricks[i][j].getHeight()  + 5);
-                    gc.setFill(Color.BLUE);
-                    gc.fillRect(brickX, brickY, bricks[i][j].getWidth(), bricks[i][j].getHeight());
-                }
-            }
-        }
-        for (int i = 0; i < brickRows; i++) {
-            for (int j = 0; j < brickCols; j++) {
-                if (bricks[i][j] != null) {
-                    double brickX = j * (bricks[i][j].getWidth() + 5);
-                    double brickY = i * (bricks[i][j].getHeight() + 5);
-        
-                    if (ball.getxPos() + ball.getSize() >= brickX &&
-                        ball.getxPos() <= brickX + bricks[i][j].getWidth() &&
-                        ball.getyPos() + ball.getSize() >= brickY &&
-                        ball.getyPos() <= brickY + bricks[i][j].getHeight()) {
-        
-                        ball.invertDirectionY(); 
-                        bricks[i][j] = null; 
-                        score += 10; 
-                    }
-=======
                 Brick brick = bricks[i][j];
                 
                 if (!brick.isDestroyed()) {
@@ -80,7 +52,6 @@ public class Game {
                     ball.invertDirectionY();
                     brick.destroy();  
                     score += 10;  // Augmenter le score
->>>>>>> Stashed changes
                 }
             }
         }
@@ -104,10 +75,7 @@ public class Game {
         
         if (ball.getyPos() > racket.getyPos()) {
             over = true;
-<<<<<<< Updated upstream
-=======
             resetGame();  
->>>>>>> Stashed changes
         }
 
         
@@ -121,9 +89,6 @@ public class Game {
 
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
-<<<<<<< Updated upstream
-                bricks[i][j] = new Brick(); // Toutes les briques sont présentes au début
-=======
                 double brickX = j * (brickWidth + 5);
                 double brickY = i * (brickHeight + 5);
                 if (i == 2 && j == 3) {
@@ -131,7 +96,6 @@ public class Game {
                 } else {
                     bricks[i][j] = new Brick(brickX, brickY, brickWidth, brickHeight); // Briques normales
                 }
->>>>>>> Stashed changes
             }
         }
     }
