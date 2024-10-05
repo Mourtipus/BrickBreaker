@@ -17,6 +17,7 @@ public class BreakOut extends Application {
     private Game currentGame;
     private Stage fenetre;
     private Menu menu;
+   // private LvlEnd end;
 
     @Override
     public void start(Stage stage) {
@@ -24,7 +25,9 @@ public class BreakOut extends Application {
         window = new Window();
 
         // Afficher le menu
+        
         menu = new Menu(fenetre, this);
+        
     }
 
     public void startGame() {
@@ -38,9 +41,13 @@ public class BreakOut extends Application {
 		canvas.setOnMouseMoved(mouseEvent -> currentGame.handleMouseMovementInput(mouseEvent));
         // Si le bouton de la souris est cliqué aux coordonné du bouton restart et que la partie est terminée, relance une autre
 		canvas.setOnMouseClicked(mouseEvent -> {
-            if(currentGame.isOver() && mouseEvent.getX()>=(Window.width/2)-65 && mouseEvent.getX()<=(Window.width/2)+130 && mouseEvent.getY()>=(Window.height / 2)-35&& mouseEvent.getY()<=(Window.height/2)+60) {
+            if(currentGame.isOver() && mouseEvent.getX()>=(Window.width/2)-65 && mouseEvent.getX()<=(Window.width/2)+130 && mouseEvent.getY()>=(Window.height / 2)-35 && mouseEvent.getY()<=(Window.height/2)+60){
                 startNewGame();
+                
             }
+            if(currentGame.isOver() && mouseEvent.getX()>=(Window.width/2)-65 && mouseEvent.getX()<=(Window.width/2)+130 && mouseEvent.getY()>=(Window.height / 1.5)-35 && mouseEvent.getY()<=(Window.height/1.5)+60){
+                menu.showMenu();
+            } 
         });
 
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
@@ -68,7 +75,8 @@ public class BreakOut extends Application {
         }
         // Sinon on affiche l'écran de fin de partie
         else {
-            gc.setFont(Font.font(40));
+            //end = new LvlEnd(fenetre, this,currentGame);
+             gc.setFont(Font.font(40));
             if(currentGame.victoire()){ //test si on a gagné ou perdu
                 gc.fillText("VICTOIRE", Window.width/2, Window.height/4);
             }else{
@@ -88,7 +96,7 @@ public class BreakOut extends Application {
 		}
 	}
 
-    private void startNewGame() {
+    public void startNewGame() {
         // recréé une nouvelle instance de game, ce qui réinitialise tous ses attributs
         currentGame = new Game();
     }
