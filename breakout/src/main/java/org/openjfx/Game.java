@@ -12,9 +12,7 @@ public class Game {
     private boolean over = false;
     private final int brickRows = 5;
     private final int brickCols = 12;
-    private final double brickWidth = 80;
-    private final double brickHeight = 20;
-    private boolean[][] bricks = new boolean[brickRows][brickCols];
+    private Brick[][] bricks = new Brick[brickRows][brickCols];
     private int score = 0;
 
     Ball ball = new Ball(Window.width / 2, Window.height / 2);
@@ -35,27 +33,27 @@ public class Game {
         // collision mur
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
-                if (bricks[i][j]) {
-                    double brickX = j * (brickWidth + 5);
-                    double brickY = i * (brickHeight + 5);
+                if (bricks[i][j] != null) {
+                    double brickX = j * (bricks[i][j].getWidth() + 5);
+                    double brickY = i * (bricks[i][j].getHeight()  + 5);
                     gc.setFill(Color.BLUE);
-                    gc.fillRect(brickX, brickY, brickWidth, brickHeight);
+                    gc.fillRect(brickX, brickY, bricks[i][j].getWidth(), bricks[i][j].getHeight());
                 }
             }
         }
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
-                if (bricks[i][j]) {
-                    double brickX = j * (brickWidth + 5);
-                    double brickY = i * (brickHeight + 5);
+                if (bricks[i][j] != null) {
+                    double brickX = j * (bricks[i][j].getWidth() + 5);
+                    double brickY = i * (bricks[i][j].getHeight() + 5);
         
                     if (ball.getxPos() + ball.getSize() >= brickX &&
-                        ball.getxPos() <= brickX + brickWidth &&
+                        ball.getxPos() <= brickX + bricks[i][j].getWidth() &&
                         ball.getyPos() + ball.getSize() >= brickY &&
-                        ball.getyPos() <= brickY + brickHeight) {
+                        ball.getyPos() <= brickY + bricks[i][j].getHeight()) {
         
                         ball.invertDirectionY(); 
-                        bricks[i][j] = false; 
+                        bricks[i][j] = null; 
                         score += 10; 
                     }
                 }
@@ -84,7 +82,7 @@ public class Game {
                 over = true;
                 for (int i = 0; i < brickRows; i++) {
                     for (int j = 0; j < brickCols; j++) {
-                        bricks[i][j] = true; // Toutes les briques sont présentes au début
+                        bricks[i][j] = new Brick(); // Toutes les briques sont présentes au début
                     }
                 }
                 score = 0;
@@ -101,7 +99,7 @@ public class Game {
 
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
-                bricks[i][j] = true; // Toutes les briques sont présentes au début
+                bricks[i][j] = new Brick(); // Toutes les briques sont présentes au début
             }
         }
     }
