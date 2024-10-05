@@ -29,9 +29,9 @@ public class BreakOut extends Application {
 
         // Prise en charge des evenements de clics de la souris
 		canvas.setOnMouseMoved(mouseEvent -> currentGame.handleMouseMovementInput(mouseEvent));
-        // Si le bouton de la souris est cliqué et que la partie est terminée, relance une autre
+        // Si le bouton de la souris est cliqué aux coordonné du bouton restart et que la partie est terminée, relance une autre
 		canvas.setOnMouseClicked(mouseEvent -> {
-            if(currentGame.isOver()) {
+            if(currentGame.isOver() && mouseEvent.getX()>=(Window.width/2)-65 && mouseEvent.getX()<=(Window.width/2)+130 && mouseEvent.getY()>=(Window.height / 2)-35&& mouseEvent.getY()<=(Window.height/2)+60) {
                 startNewGame();
             }
         });
@@ -63,9 +63,23 @@ public class BreakOut extends Application {
 		} 
         // Sinon on affiche l'écran de fin de partie
         else {
-            gc.setStroke(Color.YELLOW);
+            gc.setFont(Font.font(40));
+            if(currentGame.victoire()){ //test si on a gagné ou perdu
+                gc.fillText("VICTOIRE", Window.width/2, Window.height/4);
+            }else{
+                gc.fillText("DEFAITE", Window.width/2, Window.height/4);
+            }
+            gc.setFont(Font.font(25));
+            gc.setFill(Color.MIDNIGHTBLUE);
+            gc.fillRoundRect((Window.width/2)-65, (Window.height / 2)-35, 130, 60,30,15); //rectangle des boutons
+            gc.fillRoundRect((Window.width/2)-65, (Window.height / 1.5)-35, 130, 60,30,15);
+            gc.setFill(Color.WHITE);
+            gc.setStroke(Color.RED);
             gc.setTextAlign(TextAlignment.CENTER);
-            gc.strokeText("Click to Restart", Window.width / 2, Window.height / 2);
+            gc.strokeText("Restart", Window.width / 2, Window.height / 2); //texte des boutons
+            gc.strokeText("Menu", Window.width / 2, Window.height / 1.5);
+            gc.fillText("Score: " + currentGame.getScore(), Window.width/2, Window.height/3);
+            
 		}
 	}
 
@@ -73,6 +87,7 @@ public class BreakOut extends Application {
         // recréé une nouvelle instance de game, ce qui réinitialise tous ses attributs
         currentGame = new Game();  
     }
+    
 
     public static void main(String[] args) {
         launch(args);
