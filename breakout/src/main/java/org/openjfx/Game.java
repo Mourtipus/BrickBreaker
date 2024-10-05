@@ -77,16 +77,9 @@ public class Game {
             ball.invertDirectionY();
         }
         
-        if (ball.getyPos() > racket.getyPos())
-            {
-                over = true;
-                for (int i = 0; i < brickRows; i++) {
-                    for (int j = 0; j < brickCols; j++) {
-                        bricks[i][j] = new Brick(); // Toutes les briques sont présentes au début
-                    }
-                }
-                score = 0;
-            }
+        if (ball.getyPos() > racket.getyPos()) {
+            over = true;
+        }
 
         
         gc.setFill(Color.WHITE);
