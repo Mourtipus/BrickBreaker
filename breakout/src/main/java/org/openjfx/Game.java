@@ -10,8 +10,8 @@ import javafx.scene.paint.Color;
 public class Game {
 
     private boolean over = false;
-    private final int brickRows = 5;
-    private final int brickCols = 12;
+    private final int brickRows = 5;  
+    private final int brickCols = 12;  
     private Brick[][] bricks = new Brick[brickRows][brickCols];
     private int score = 0;
 
@@ -81,7 +81,10 @@ public class Game {
             over = true;
         }
 
-        
+        if(victoire()){
+            over = true; 
+        }
+
         gc.setFill(Color.WHITE);
         gc.fillOval(ball.getxPos(), ball.getyPos(), ball.getSize(), ball.getSize());
         
@@ -108,5 +111,20 @@ public class Game {
     }
     public void setOver(boolean over) {
         this.over = over;
+    }
+    public int getScore() {
+        return score;
+    }
+    public boolean victoire() { //si il n'y a plus de brique = victoire
+        boolean flag=true;
+        for (int i = 0; i < brickRows; i++) {
+            for (int j = 0; j < brickCols; j++){
+                if (bricks[i][j]!=null) {
+                    flag=false;
+                    break;
+                }
+            }
+        }
+        return flag;
     }
 }
