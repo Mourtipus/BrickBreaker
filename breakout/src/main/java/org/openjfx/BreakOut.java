@@ -90,7 +90,7 @@ public class BreakOut extends Application {
                 gc.fillText("DEFAITE", Window.width/2, Window.height/4);
             }
             gc.setFont(Font.font(25));
-            gc.setFill(Color.MIDNIGHTBLUE);                                                     // 30 15
+            gc.setFill(Color.MIDNIGHTBLUE);
             gc.fillRoundRect((Window.width/2)-65, (Window.height / 2)-35, 130, 60,30,15); //rectangle des boutons
             gc.fillRoundRect((Window.width/2)-65, (Window.height / 1.5)-35, 130, 60,30,15);
             gc.setFill(Color.WHITE);
@@ -113,3 +113,4 @@ public class BreakOut extends Application {
         launch(args);
     }
 }
+
