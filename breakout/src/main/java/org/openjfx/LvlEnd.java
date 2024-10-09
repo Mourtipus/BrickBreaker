@@ -24,10 +24,12 @@ public class LvlEnd {
         this.fenetre = fenetre;
         this.gameApp = gameApp;
         this.currentGame=current;
+        gameApp.startNewGame();
         showEnd();
     }
 
     public void showEnd(){
+        if(currentGame.isOver()){
         VBox endLayout = new VBox(20);        
         endLayout.setStyle(" -fx-background-color:black; -fx-padding: 20; -fx-alignment: center;");
                 
@@ -52,7 +54,7 @@ public class LvlEnd {
         buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
 
         Button rePlayButton = new Button("Rejouer");
-        rePlayButton.setOnAction(e -> {currentGame.setOver(false);System.out.println(currentGame.isOver());;gameApp.startNewGame();});
+        rePlayButton.setOnAction(e -> {;gameApp.startGame();gameApp.startNewGame();});
         rePlayButton.setStyle("-fx-font-size: 24px; -fx-text-fill: black;");
 
         Button menuButton = new Button("Menu");
@@ -71,7 +73,7 @@ public class LvlEnd {
         fenetre.setScene(endScene);
         fenetre.setTitle(" BreakOut");
         fenetre.show();
-        currentGame.resetGame();
+        currentGame.resetGame();}
     }
 
     private void retourMenu(){

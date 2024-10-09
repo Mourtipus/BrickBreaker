@@ -41,14 +41,16 @@ public class BreakOut extends Application {
 		canvas.setOnMouseMoved(mouseEvent -> currentGame.handleMouseMovementInput(mouseEvent));
         // Si le bouton de la souris est cliqué aux coordonné du bouton restart et que la partie est terminée, relance une autre
 		/*canvas.setOnMouseClicked(mouseEvent -> {*/
-            if(currentGame.isOver()) {/*&& mouseEvent.getX()>=(Window.width/2)-65 && mouseEvent.getX()<=(Window.width/2)+130 && mouseEvent.getY()>=(Window.height / 2)-35 && mouseEvent.getY()<=(Window.height/2)+60){*/
+           // if(currentGame.isOver()) {/*&& mouseEvent.getX()>=(Window.width/2)-65 && mouseEvent.getX()<=(Window.width/2)+130 && mouseEvent.getY()>=(Window.height / 2)-35 && mouseEvent.getY()<=(Window.height/2)+60){*/
               //  startNewGame();
-                LvlEnd end = new LvlEnd(fenetre, this);
+              //  LvlEnd end = new LvlEnd(fenetre, this);
+
                 
-            }
-            if(currentGame.isOver() /*&& mouseEvent.getX()>=(Window.width/2)-65 && mouseEvent.getX()<=(Window.width/2)+130 && mouseEvent.getY()>=(Window.height / 1.5)-35 && mouseEvent.getY()<=(Window.height/1.5)+60)*/){
-                menu.showMenu();
-            } 
+         //   }
+          //  System.out.print("truc");
+            /*if(currentGame.isOver() /*&& mouseEvent.getX()>=(Window.width/2)-65 && mouseEvent.getX()<=(Window.width/2)+130 && mouseEvent.getY()>=(Window.height / 1.5)-35 && mouseEvent.getY()<=(Window.height/1.5)+60)){
+          /*    menu.showMenu();
+            } */
         //});
 
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
@@ -77,6 +79,7 @@ public class BreakOut extends Application {
         // Sinon on affiche l'écran de fin de partie
         else {
             end = new LvlEnd(fenetre, this,currentGame);
+           
            /*  gc.setFont(Font.font(40));
             if(currentGame.victoire()){ //test si on a gagné ou perdu
                 gc.fillText("VICTOIRE", Window.width/2, Window.height/4);
