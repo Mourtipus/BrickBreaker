@@ -4,6 +4,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 
+
 /**
  * Classe qui représente une partie de jeu
  */
@@ -89,7 +90,7 @@ public class Game {
             currentPowerUp.render(gc); // Rendre le PowerUp
 
             if (currentPowerUp.ToucherRaquette(racket)) { // si le joueur attrape le powerup
-                racket.setWidth(racket.getWidth() + 20); // on augmente la taille de la raquette
+                racket.setWidth(racket.getWidth() + 200); // on augmente la taille de la raquette
                 currentPowerUp.deactivate(); // et on desactive le power up
                 currentPowerUp = null; // Réinitialiser le PowerUp
             }
@@ -114,7 +115,7 @@ public class Game {
             for (int j = 0; j < brickCols; j++) {
                 double brickX = j * (brickWidth + 5);
                 double brickY = i * (brickHeight + 5);
-                if (i == 2 && j == 3) {
+                if (i == 4 && j == 7) {
                     bricks[i][j] = new WidthBuffBrick(brickX, brickY, brickWidth, brickHeight); // àa c'est un test voir
                                                                                                 // si ça marche faudra
                                                                                                 // faire un random pour
@@ -152,4 +153,22 @@ public class Game {
 
         over = false;
     }
+    public int getScore() {
+        return score;
+    }
+
+    
+    public boolean victoire() { //si il n'y a plus de brique = victoire
+        boolean flag=true;
+        for (int i = 0; i < brickRows; i++) {
+            for (int j = 0; j < brickCols; j++){
+                if (bricks[i][j]!=null) {
+                    flag=false;
+                    break;
+                }
+            }
+        }
+        return flag;
+    }
+
 }
