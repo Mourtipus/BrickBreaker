@@ -42,6 +42,7 @@ public class LvlEnd {
         }
         title.setTextFill(Color.WHITE);
         title.setFont(Font.font(40));
+        System.out.println(currentGame.isOver());
         
         Label score = new Label("score :"+currentGame.getScore());
         score.setTextFill(Color.WHITE);
@@ -51,7 +52,7 @@ public class LvlEnd {
         buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
 
         Button rePlayButton = new Button("Rejouer");
-        rePlayButton.setOnAction(e -> gameApp.startNewGame());
+        rePlayButton.setOnAction(e -> {currentGame.setOver(false);System.out.println(currentGame.isOver());;gameApp.startNewGame();});
         rePlayButton.setStyle("-fx-font-size: 24px; -fx-text-fill: black;");
 
         Button menuButton = new Button("Menu");
@@ -70,7 +71,7 @@ public class LvlEnd {
         fenetre.setScene(endScene);
         fenetre.setTitle(" BreakOut");
         fenetre.show();
-
+        currentGame.resetGame();
     }
 
     private void retourMenu(){
