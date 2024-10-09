@@ -78,7 +78,10 @@ public class BreakOut extends Application {
         }
         // Sinon on affiche l'écran de fin de partie
         else {
+            
             end = new LvlEnd(fenetre, this,currentGame);
+           // currentGame.setOver(false);
+
            
            /*  gc.setFont(Font.font(40));
             if(currentGame.victoire()){ //test si on a gagné ou perdu

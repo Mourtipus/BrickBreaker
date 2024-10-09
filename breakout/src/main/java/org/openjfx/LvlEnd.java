@@ -13,6 +13,7 @@ public class LvlEnd {
     private Game currentGame;
     private Stage fenetre;
     private BreakOut gameApp; 
+    private Menu menu;
 
     public LvlEnd(Stage fenetre, BreakOut gameApp){
         this.fenetre = fenetre;
@@ -24,7 +25,6 @@ public class LvlEnd {
         this.fenetre = fenetre;
         this.gameApp = gameApp;
         this.currentGame=current;
-        gameApp.startNewGame();
         showEnd();
     }
 
@@ -54,7 +54,7 @@ public class LvlEnd {
         buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
 
         Button rePlayButton = new Button("Rejouer");
-        rePlayButton.setOnAction(e -> {;gameApp.startGame();gameApp.startNewGame();});
+        rePlayButton.setOnAction(e -> gameApp.startGame());
         rePlayButton.setStyle("-fx-font-size: 24px; -fx-text-fill: black;");
 
         Button menuButton = new Button("Menu");
@@ -77,6 +77,7 @@ public class LvlEnd {
     }
 
     private void retourMenu(){
+        Menu menu = new Menu(fenetre,gameApp);
 
     }
 
