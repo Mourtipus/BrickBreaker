@@ -1,0 +1,38 @@
+package org.openjfx;
+
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+
+public class WidthBuffBrick extends Brick {
+    private PowerUp powerUp;
+
+    public WidthBuffBrick(double x, double y, double brickWidth, double brickHeight) {
+        super(x, y, brickWidth, brickHeight);
+
+        this.powerUp = new PowerUp(x + (brickWidth / 2) - 10, y + (brickHeight / 2) - 5); // on crée un powerup dans la
+                                                                                          // brique
+    }
+
+    @Override
+    public void render(GraphicsContext gc) {
+        if (!isDestroyed()) {
+            gc.setFill(Color.GREEN); // Couleur différente pour identifier la brique
+            gc.fillRect(getX(), getY(), getWidth(), getHeight());
+        } else {
+            //
+            if (powerUp.isActive()) { // on verifie si le power up est actif ce qui devrait être le cas avec destroy
+                powerUp.render(gc); // ce qui dessine le powerup
+            }
+        }
+    }
+
+    @Override
+    public void destroy() {
+        super.destroy(); // appel destroy de la classe brick
+        powerUp.activate(); // Activer le PowerUp lorsqu'il est créé
+    }
+
+    public PowerUp getPowerUp() { // getter
+        return powerUp;
+    }
+}
