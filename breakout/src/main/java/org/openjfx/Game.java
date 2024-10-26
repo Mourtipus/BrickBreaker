@@ -22,6 +22,8 @@ public class Game {
     Ball ball = new Ball(Window.width / 2, Window.height / 2);
     Racket racket = new Racket(Window.width / 2., Window.height - 40);
 
+    SaveManager saveManager = new SaveManager(this);
+
     // Initialisation de la partie
     public Game() {
         createBricks();
@@ -169,6 +171,18 @@ public class Game {
             }
         }
         return flag;
+    }
+
+    
+    public void save() {
+        saveManager.saveGame();
+    }
+
+    /** Charge une partie depuis un fichier de sauvegarde
+     * 
+     */
+    public void loadFromFile() {
+        saveManager.loadGame();
     }
 
 }
