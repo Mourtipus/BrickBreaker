@@ -15,3 +15,7 @@ javafx {
 application {
     mainClass = 'org.openjfx.BreakOut'
 }
+
+dependencies {
+  implementation 'com.google.code.gson:gson:2.11.0'
+}
