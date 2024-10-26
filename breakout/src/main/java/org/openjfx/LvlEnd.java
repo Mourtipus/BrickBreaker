@@ -1,5 +1,6 @@
 package org.openjfx;
 
+import javafx.animation.ScaleTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -8,6 +9,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 public class LvlEnd {
     private Game currentGame;
@@ -31,7 +33,7 @@ public class LvlEnd {
     public void showEnd(){
         if(currentGame.isOver()){
         VBox endLayout = new VBox(20);        
-        endLayout.setStyle(" -fx-background-color:black; -fx-padding: 20; -fx-alignment: center;");
+        endLayout.setStyle("-fx-background-color: linear-gradient(to bottom, #ffcc00, #ff6600); -fx-padding: 20; -fx-alignment: center;");
                 
         // Text
         VBox textLayout = new VBox(30);
@@ -53,13 +55,13 @@ public class LvlEnd {
         VBox buttonLayout = new VBox(10);
         buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
 
-        Button rePlayButton = new Button("Rejouer");
+        Button rePlayButton = StyleBoutton("Rejouer");
         rePlayButton.setOnAction(e -> gameApp.startGame());
-        rePlayButton.setStyle("-fx-font-size: 24px; -fx-text-fill: black;");
 
-        Button menuButton = new Button("Menu");
+
+        Button menuButton = StyleBoutton("Menu");
         menuButton.setOnAction(e -> retourMenu());
-        menuButton.setStyle("-fx-font-size: 24px; -fx-text-fill: black;");
+
 
         textLayout.getChildren().addAll(title,score);
 
@@ -74,6 +76,32 @@ public class LvlEnd {
         fenetre.setTitle(" BreakOut");
         fenetre.show();
         currentGame.resetGame();}
+    }
+
+    private Button StyleBoutton(String text) {
+        Button button = new Button(text);
+        button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(0, 0, 0, 0.7); " +"-fx-padding: 10; " + "-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);"); 
+
+        // quand on passe la souris sur le bouton
+        button.setOnMouseEntered(e -> {
+            ScaleTransition a = new ScaleTransition(Duration.millis(150), button);
+            a.setToX(1.05);
+            a.setToY(1.05);
+            a.play();
+            
+            button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(255, 100, 0, 0.8); " + "-fx-padding: 10; " +"-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
+        });
+
+        button.setOnMouseExited(e -> {
+            ScaleTransition a = new ScaleTransition(Duration.millis(150), button);
+            a.setToX(1.0);
+            a.setToY(1.0);
+            a.play();
+            
+            button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(0, 0, 0, 0.7); " +"-fx-padding: 10; " + "-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);");
+        });
+
+        return button;
     }
 
     private void retourMenu(){
