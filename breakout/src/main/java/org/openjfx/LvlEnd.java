@@ -77,7 +77,7 @@ public class LvlEnd {
     }
 
     private void retourMenu(){
-        Menu menu = new Menu(fenetre,gameApp);
+        gameApp.showMenu();
 
     }
 

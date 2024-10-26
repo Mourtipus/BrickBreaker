@@ -18,6 +18,7 @@ public class BreakOut extends Application {
     private Stage fenetre;
     private Menu menu;
     private LvlEnd end;
+    private Timeline gameLoop; 
 
     @Override
     public void start(Stage stage) {
@@ -31,6 +32,9 @@ public class BreakOut extends Application {
     }
 
     public void startGame() {
+        if (gameLoop != null) {
+            gameLoop.stop(); 
+        }
         currentGame = new Game();
 
         Canvas canvas = new Canvas(Window.width, Window.height);
@@ -53,12 +57,20 @@ public class BreakOut extends Application {
             } */
         //});
 
-        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
-        tl.setCycleCount(Timeline.INDEFINITE);
+        gameLoop = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
+        gameLoop.setCycleCount(Timeline.INDEFINITE);
 
         window.setupStage(fenetre, canvas);
 
-        tl.play();
+        gameLoop.play();
+    }
+
+    public void showMenu() {
+
+        if (gameLoop != null) {
+            gameLoop.stop(); 
+        }
+        menu.showMenu();  
     }
 
 
