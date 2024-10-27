@@ -68,7 +68,7 @@ public class LvlEnd {
 
             textLayout.getChildren().addAll(title,score);
 
-            buttonLayout.getChildren().addAll(rePlayButton, menuButton);
+            buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton ,menuButton);
 
             endLayout.getChildren().addAll(textLayout, buttonLayout);
 
