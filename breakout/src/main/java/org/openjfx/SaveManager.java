@@ -24,4 +24,8 @@ public class SaveManager {
     public void loadGame() {
 
     }
+
+    public void saveScore() {
+        
+    }
 }

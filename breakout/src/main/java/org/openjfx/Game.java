@@ -181,4 +181,8 @@ public class Game {
         saveManager.loadGame();
     }
 
+    public void saveScore() {
+        saveManager.saveScore();
+    }
+
 }

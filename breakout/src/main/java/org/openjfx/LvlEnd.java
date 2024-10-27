@@ -59,6 +59,8 @@ public class LvlEnd {
             Button rePlayButton = StyleBoutton("Rejouer");
             rePlayButton.setOnAction(e -> gameApp.startGame());
 
+            Button saveScoreButton = StyleBoutton("Sauvegarder le score");
+            saveScoreButton.setOnAction(e -> currentGame.saveScore());
 
             Button menuButton = StyleBoutton("Menu");
             menuButton.setOnAction(e -> retourMenu());
