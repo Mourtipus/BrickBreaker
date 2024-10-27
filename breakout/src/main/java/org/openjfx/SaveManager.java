@@ -33,6 +33,8 @@ public class SaveManager {
     private Game game;
     Gson gson = new Gson();
     DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+
+    String saveFilePath = "scores.json";
     
     /**
      * @param game partie de jeu à sauvegarder
@@ -51,7 +53,6 @@ public class SaveManager {
 
     public void saveScore() {
         
-
         LocalDateTime now = LocalDateTime.now();
 
         try {
@@ -63,9 +64,7 @@ public class SaveManager {
                 ArrayList<ScoreStructure> scores = new ArrayList<>();
                 scores.add(new ScoreStructure(now.format(dateTimeFormatter), game.getScore()));
                 
-                FileWriter filewWritter = new FileWriter("scores.json");
-                gson.toJson(scores, filewWritter);
-                filewWritter.close();
+                addScoresToSaveFile(scores);
             } 
             // sinon le lis et ecrit dessus
             else {
@@ -79,10 +78,8 @@ public class SaveManager {
                     if(scores != null) {
                         scores.add(new ScoreStructure(now.format(dateTimeFormatter), game.getScore()));
                     }
-
-                    FileWriter filewWritter = new FileWriter("scores.json");
-                    gson.toJson(scores, filewWritter);
-                    filewWritter.close();
+                    
+                    addScoresToSaveFile(scores);
                     
                 } catch (IOException e) {
                     System.out.println("Impossible de lire le fichier");
@@ -93,5 +90,19 @@ public class SaveManager {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private void addScoresToSaveFile(ArrayList<ScoreStructure> scores) {
+
+        try {
+
+            FileWriter fileWritter = new FileWriter(this.saveFilePath);
+            gson.toJson(scores, fileWritter);
+            fileWritter.close();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
     }
 }
