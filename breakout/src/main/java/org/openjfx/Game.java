@@ -82,9 +82,9 @@ public class Game {
             ball.invertDirectionY();
         }
 
-        if (ball.getyPos() > racket.getyPos()) {
+        /*if (ball.getyPos() > racket.getyPos()) {
             over = true;
-        }
+        }*/
 
         // Gestion du PowerUp qui agrandit la taille de la raquette
         if (currentPowerUp != null) {
@@ -143,15 +143,11 @@ public class Game {
 
     public void resetGame() {
         // Réinitialiser les positions de la balle et de la raquette
+        // Ces lignes sont necessaires pour ne pas boucler sur le menu de fin
         ball.setxPos(Window.width / 2);
         ball.setyPos(Window.height / 2);
 
         racket.setxPos(Window.width / 2);
-
-        score = 0;
-
-        // Réinitialiser toutes les briques
-        createBricks();
 
         over = false;
     }

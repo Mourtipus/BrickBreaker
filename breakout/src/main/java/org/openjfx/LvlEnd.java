@@ -31,51 +31,53 @@ public class LvlEnd {
     }
 
     public void showEnd(){
+
         if(currentGame.isOver()){
-        VBox endLayout = new VBox(20);        
-        endLayout.setStyle("-fx-background-color: linear-gradient(to bottom, #ffcc00, #ff6600); -fx-padding: 20; -fx-alignment: center;");
-                
-        // Text
-        VBox textLayout = new VBox(30);
-        textLayout.setAlignment(Pos.CENTER);
-        Label title;
-        if(currentGame.victoire()){
-            title = new Label("VICTOIRE");
-        }else{
-            title = new Label("DEFAITE");
+            
+            VBox endLayout = new VBox(20);        
+            endLayout.setStyle("-fx-background-color: linear-gradient(to bottom, #ffcc00, #ff6600); -fx-padding: 20; -fx-alignment: center;");
+                    
+            // Text
+            VBox textLayout = new VBox(30);
+            textLayout.setAlignment(Pos.CENTER);
+            Label title;
+            if(currentGame.victoire()){
+                title = new Label("VICTOIRE");
+            }else{
+                title = new Label("DEFAITE");
+            }
+            title.setTextFill(Color.WHITE);
+            title.setFont(Font.font(40));
+            
+            Label score = new Label("score :"+currentGame.getScore());
+            score.setTextFill(Color.WHITE);
+            score.setFont(Font.font(20));
+
+            VBox buttonLayout = new VBox(10);
+            buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
+
+            Button rePlayButton = StyleBoutton("Rejouer");
+            rePlayButton.setOnAction(e -> gameApp.startGame());
+
+
+            Button menuButton = StyleBoutton("Menu");
+            menuButton.setOnAction(e -> retourMenu());
+
+
+            textLayout.getChildren().addAll(title,score);
+
+            buttonLayout.getChildren().addAll(rePlayButton, menuButton);
+
+            endLayout.getChildren().addAll(textLayout, buttonLayout);
+
+            endLayout.setAlignment(Pos.CENTER); // Centrer tout le contenu
+
+            Scene endScene = new Scene(endLayout, Window.width, Window.height); // c le window
+            fenetre.setScene(endScene);
+            fenetre.setTitle(" BreakOut");
+            fenetre.show();
+            currentGame.resetGame();
         }
-        title.setTextFill(Color.WHITE);
-        title.setFont(Font.font(40));
-        System.out.println(currentGame.isOver());
-        
-        Label score = new Label("score :"+currentGame.getScore());
-        score.setTextFill(Color.WHITE);
-        score.setFont(Font.font(20));
-
-        VBox buttonLayout = new VBox(10);
-        buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
-
-        Button rePlayButton = StyleBoutton("Rejouer");
-        rePlayButton.setOnAction(e -> gameApp.startGame());
-
-
-        Button menuButton = StyleBoutton("Menu");
-        menuButton.setOnAction(e -> retourMenu());
-
-
-        textLayout.getChildren().addAll(title,score);
-
-        buttonLayout.getChildren().addAll(rePlayButton, menuButton);
-
-        endLayout.getChildren().addAll(textLayout, buttonLayout);
-
-        endLayout.setAlignment(Pos.CENTER); // Centrer tout le contenu
-
-        Scene endScene = new Scene(endLayout, Window.width, Window.height); // c le window
-        fenetre.setScene(endScene);
-        fenetre.setTitle(" BreakOut");
-        fenetre.show();
-        currentGame.resetGame();}
     }
 
     private Button StyleBoutton(String text) {
