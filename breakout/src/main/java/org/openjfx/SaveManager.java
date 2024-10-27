@@ -17,15 +17,15 @@ public class SaveManager {
         this.game = game;
     }
 
-    public void saveGame() {
+    public void saveProgression() {
         
     }
 
-    public void loadGame() {
+    public void loadProgression() {
 
     }
 
     public void saveScore() {
-        
+
     }
 }

@@ -170,15 +170,15 @@ public class Game {
     }
 
     
-    public void save() {
-        saveManager.saveGame();
+    public void saveProgression() {
+        saveManager.saveProgression();
     }
 
     /** Charge une partie depuis un fichier de sauvegarde
      * 
      */
-    public void loadFromFile() {
-        saveManager.loadGame();
+    public void loadProgression() {
+        saveManager.loadProgression();
     }
 
     public void saveScore() {
