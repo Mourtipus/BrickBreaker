@@ -1,5 +1,6 @@
 package org.openjfx;
 
+import javafx.animation.ScaleTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -8,6 +9,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 public class LvlEnd {
     private Game currentGame;
@@ -29,55 +31,88 @@ public class LvlEnd {
     }
 
     public void showEnd(){
+
         if(currentGame.isOver()){
-        VBox endLayout = new VBox(20);        
-        endLayout.setStyle(" -fx-background-color:black; -fx-padding: 20; -fx-alignment: center;");
-                
-        // Text
-        VBox textLayout = new VBox(30);
-        textLayout.setAlignment(Pos.CENTER);
-        Label title;
-        if(currentGame.victoire()){
-            title = new Label("VICTOIRE");
-        }else{
-            title = new Label("DEFAITE");
-        }
-        title.setTextFill(Color.WHITE);
-        title.setFont(Font.font(40));
-        System.out.println(currentGame.isOver());
+            
+            VBox endLayout = new VBox(20);        
+            endLayout.setStyle("-fx-background-color: linear-gradient(to bottom, #ffcc00, #ff6600); -fx-padding: 20; -fx-alignment: center;");
+                    
+            // Text
+            VBox textLayout = new VBox(30);
+            textLayout.setAlignment(Pos.CENTER);
+            Label title;
+            if(currentGame.victoire()){
+                title = new Label("VICTOIRE");
+            }else{
+                title = new Label("DEFAITE");
+            }
+            title.setTextFill(Color.WHITE);
+            title.setFont(Font.font(40));
+            
+            Label score = new Label("score :"+currentGame.getScore());
+            score.setTextFill(Color.WHITE);
+            score.setFont(Font.font(20));
+
+            VBox buttonLayout = new VBox(10);
+            buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
+
+            Button rePlayButton = StyleBoutton("Rejouer");
+            rePlayButton.setOnAction(e -> gameApp.startGame());
+
+            Button saveScoreButton = StyleBoutton("Sauvegarder le score");
+            saveScoreButton.setOnAction(e -> {
+                saveScoreButton.setDisable(true);
+                currentGame.saveScore();
+            });
         
-        Label score = new Label("score :"+currentGame.getScore());
-        score.setTextFill(Color.WHITE);
-        score.setFont(Font.font(20));
 
-        VBox buttonLayout = new VBox(10);
-        buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
+            Button menuButton = StyleBoutton("Menu");
+            menuButton.setOnAction(e -> retourMenu());
 
-        Button rePlayButton = new Button("Rejouer");
-        rePlayButton.setOnAction(e -> gameApp.startGame());
-        rePlayButton.setStyle("-fx-font-size: 24px; -fx-text-fill: black;");
+            textLayout.getChildren().addAll(title,score);
 
-        Button menuButton = new Button("Menu");
-        menuButton.setOnAction(e -> retourMenu());
-        menuButton.setStyle("-fx-font-size: 24px; -fx-text-fill: black;");
+            buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton ,menuButton);
 
-        textLayout.getChildren().addAll(title,score);
+            endLayout.getChildren().addAll(textLayout, buttonLayout);
 
-        buttonLayout.getChildren().addAll(rePlayButton, menuButton);
+            endLayout.setAlignment(Pos.CENTER); // Centrer tout le contenu
 
-        endLayout.getChildren().addAll(textLayout, buttonLayout);
+            Scene endScene = new Scene(endLayout, Window.width, Window.height); // c le window
+            fenetre.setScene(endScene);
+            fenetre.setTitle(" BreakOut");
+            fenetre.show();
+            currentGame.resetGame();
+        }
+    }
 
-        endLayout.setAlignment(Pos.CENTER); // Centrer tout le contenu
+    private Button StyleBoutton(String text) {
+        Button button = new Button(text);
+        button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(0, 0, 0, 0.7); " +"-fx-padding: 10; " + "-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);"); 
 
-        Scene endScene = new Scene(endLayout, Window.width, Window.height); // c le window
-        fenetre.setScene(endScene);
-        fenetre.setTitle(" BreakOut");
-        fenetre.show();
-        currentGame.resetGame();}
+        // quand on passe la souris sur le bouton
+        button.setOnMouseEntered(e -> {
+            ScaleTransition a = new ScaleTransition(Duration.millis(150), button);
+            a.setToX(1.05);
+            a.setToY(1.05);
+            a.play();
+            
+            button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(255, 100, 0, 0.8); " + "-fx-padding: 10; " +"-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
+        });
+
+        button.setOnMouseExited(e -> {
+            ScaleTransition a = new ScaleTransition(Duration.millis(150), button);
+            a.setToX(1.0);
+            a.setToY(1.0);
+            a.play();
+            
+            button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(0, 0, 0, 0.7); " +"-fx-padding: 10; " + "-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);");
+        });
+
+        return button;
     }
 
     private void retourMenu(){
-        Menu menu = new Menu(fenetre,gameApp);
+        gameApp.showMenu();
 
     }
 

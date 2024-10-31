@@ -22,6 +22,8 @@ public class Game {
     Ball ball = new Ball(Window.width / 2, Window.height / 2);
     Racket racket = new Racket(Window.width / 2., Window.height - 40);
 
+    SaveManager saveManager = new SaveManager(this);
+
     // Initialisation de la partie
     public Game() {
         createBricks();
@@ -80,9 +82,9 @@ public class Game {
             ball.invertDirectionY();
         }
 
-        if (ball.getyPos() > racket.getyPos()) {
+        /*if (ball.getyPos() > racket.getyPos()) {
             over = true;
-        }
+        }*/
 
         // Gestion du PowerUp qui agrandit la taille de la raquette
         if (currentPowerUp != null) {
@@ -141,15 +143,11 @@ public class Game {
 
     public void resetGame() {
         // Réinitialiser les positions de la balle et de la raquette
+        // Ces lignes sont necessaires pour ne pas boucler sur le menu de fin
         ball.setxPos(Window.width / 2);
         ball.setyPos(Window.height / 2);
 
         racket.setxPos(Window.width / 2);
-
-        score = 0;
-
-        // Réinitialiser toutes les briques
-        createBricks();
 
         over = false;
     }
@@ -169,6 +167,22 @@ public class Game {
             }
         }
         return flag;
+    }
+
+    
+    public void saveProgression() {
+        saveManager.saveProgression();
+    }
+
+    /** Charge une partie depuis un fichier de sauvegarde
+     * 
+     */
+    public void loadProgression() {
+        saveManager.loadProgression();
+    }
+
+    public void saveScore() {
+        saveManager.saveScore();
     }
 
 }
