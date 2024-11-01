@@ -4,9 +4,12 @@ public class Ball {
 
     private double xPos;
     private double yPos;
-    private int xSpeed = 5;
-    private int ySpeed = 5;
+    private double xSpeed = 5;
+    private double ySpeed = 5;
     private int size = 10;
+
+    private double directionX = xSpeed;
+    private double directionY = ySpeed;
 
     public Ball(double xPos, double yPos) {
         this.xPos = xPos;
@@ -14,22 +17,20 @@ public class Ball {
     }
 
     public void move() {
-        xPos += xSpeed;
-        yPos += ySpeed;
+        xPos += directionX;
+        yPos += directionY;
     }
 
     public void invertDirectionX() {
-        xSpeed = -xSpeed;
+        directionX = -directionX;
     }
-
     public void invertDirectionY() {
-        ySpeed = -ySpeed;
+        directionY = -directionY;
     }
 
     public double getxPos() {
         return xPos;
     }
-
     public double getyPos() {
         return yPos;
     }
@@ -37,20 +38,31 @@ public class Ball {
     public void setxPos(double xPos) {
         this.xPos = xPos;
     }
-
     public void setyPos(double yPos) {
         this.yPos = yPos;
     }
 
-    public int getxSpeed() {
+    public double getxSpeed() {
         return xSpeed;
     }
-
-    public int getySpeed() {
+    public double getySpeed() {
         return ySpeed;
     }
 
     public int getSize() {
         return size;
+    }
+
+    public double getDirectionX() {
+        return directionX;
+    }
+    public double getDirectionY() {
+        return directionY;
+    }
+    public void setDirectionX(double directionX) {
+        this.directionX = directionX;
+    }
+    public void setDirectionY(double directionY) {
+        this.directionY = directionY;
     }
 }

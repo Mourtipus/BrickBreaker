@@ -79,12 +79,8 @@ public class Game {
         }
 
         if (racket.isCollidingBall(ball)) {
-            ball.invertDirectionY();
+            racket.bounceBall(ball);
         }
-
-        /*if (ball.getyPos() > racket.getyPos()) {
-            over = true;
-        }*/
 
         // Gestion du PowerUp qui agrandit la taille de la raquette
         if (currentPowerUp != null) {
