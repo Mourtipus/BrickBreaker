@@ -43,19 +43,6 @@ public class BreakOut extends Application {
 
         // Prise en charge des evenements de clics de la souris
 		canvas.setOnMouseMoved(mouseEvent -> currentGame.handleMouseMovementInput(mouseEvent));
-        // Si le bouton de la souris est cliqué aux coordonné du bouton restart et que la partie est terminée, relance une autre
-		/*canvas.setOnMouseClicked(mouseEvent -> {*/
-           // if(currentGame.isOver()) {/*&& mouseEvent.getX()>=(Window.width/2)-65 && mouseEvent.getX()<=(Window.width/2)+130 && mouseEvent.getY()>=(Window.height / 2)-35 && mouseEvent.getY()<=(Window.height/2)+60){*/
-              //  startNewGame();
-              //  LvlEnd end = new LvlEnd(fenetre, this);
-
-                
-         //   }
-          //  System.out.print("truc");
-            /*if(currentGame.isOver() /*&& mouseEvent.getX()>=(Window.width/2)-65 && mouseEvent.getX()<=(Window.width/2)+130 && mouseEvent.getY()>=(Window.height / 1.5)-35 && mouseEvent.getY()<=(Window.height/1.5)+60)){
-          /*    menu.showMenu();
-            } */
-        //});
 
         gameLoop = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         gameLoop.setCycleCount(Timeline.INDEFINITE);
@@ -90,28 +77,8 @@ public class BreakOut extends Application {
         }
         // Sinon on affiche l'écran de fin de partie
         else {
-            
+            gameLoop.stop();
             end = new LvlEnd(fenetre, this,currentGame);
-           // currentGame.setOver(false);
-
-           
-           /*  gc.setFont(Font.font(40));
-            if(currentGame.victoire()){ //test si on a gagné ou perdu
-                gc.fillText("VICTOIRE", Window.width/2, Window.height/4);
-            }else{
-                gc.fillText("DEFAITE", Window.width/2, Window.height/4);
-            }
-            gc.setFont(Font.font(25));
-            gc.setFill(Color.MIDNIGHTBLUE);
-            gc.fillRoundRect((Window.width/2)-65, (Window.height / 2)-35, 130, 60,30,15); //rectangle des boutons
-            gc.fillRoundRect((Window.width/2)-65, (Window.height / 1.5)-35, 130, 60,30,15);
-            gc.setFill(Color.WHITE);
-            gc.setStroke(Color.RED);
-            gc.setTextAlign(TextAlignment.CENTER);
-            gc.strokeText("Restart", Window.width / 2, Window.height / 2); //texte des boutons
-            gc.strokeText("Menu", Window.width / 2, Window.height / 1.5);
-            gc.fillText("Score: " + currentGame.getScore(), Window.width/2, Window.height/3);
-*/
 		}
 	}
 
