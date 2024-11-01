@@ -4,6 +4,8 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 
+import java.awt.datatransfer.FlavorEvent;
+
 
 /**
  * Classe qui représente une partie de jeu
@@ -11,11 +13,10 @@ import javafx.scene.paint.Color;
 public class Game {
 
     private boolean over = false;
-    private final int brickRows = 5;
-    private final int brickCols = 12;
-    private final double brickWidth = 80;
-    private final double brickHeight = 20;
-    private Brick[][] bricks = new Brick[brickRows][brickCols];
+
+  //  private final double brickWidth = 80;
+    //private final double brickHeight = 20;
+    private Brick[][] bricks;
     private int score = 0;
     private PowerUp currentPowerUp;
 
@@ -24,9 +25,12 @@ public class Game {
 
     SaveManager saveManager = new SaveManager(this);
 
+    private Level level;
+
     // Initialisation de la partie
-    public Game() {
-        createBricks();
+    public Game(Level level) {
+        this.level = level;
+        bricks = level.getBricks();
     }
 
     // Code exécuté plusieurs fois par seconde
@@ -37,10 +41,12 @@ public class Game {
         ball.move();
 
         // Dessiner et vérifier les collisions des briques
-        for (int i = 0; i < brickRows; i++) {
-            for (int j = 0; j < brickCols; j++) {
+        for (int i = 0; i < bricks.length; i++) {
+            for (int j = 0; j < bricks[0].length; j++) {
                 Brick brick = bricks[i][j];
-
+                if(brick == null){
+                    continue;
+                }
                 if (!brick.isDestroyed()) {
                     brick.render(gc); // Dessiner la brique
                 }
@@ -111,23 +117,6 @@ public class Game {
                 racket.getWidth(), racket.getHeight());
     }
 
-    public void createBricks() {
-
-        for (int i = 0; i < brickRows; i++) {
-            for (int j = 0; j < brickCols; j++) {
-                double brickX = j * (brickWidth + 5);
-                double brickY = i * (brickHeight + 5);
-                if (i == 4 && j == 7) {
-                    bricks[i][j] = new WidthBuffBrick(brickX, brickY, brickWidth, brickHeight); // àa c'est un test voir
-                                                                                                // si ça marche faudra
-                                                                                                // faire un random pour
-                                                                                                // la création
-                } else {
-                    bricks[i][j] = new Brick(brickX, brickY, brickWidth, brickHeight); // Briques normales
-                }
-            }
-        }
-    }
 
     public void handleMouseMovementInput(MouseEvent mouseEvent) {
         racket.setxPos(mouseEvent.getX());
@@ -149,6 +138,9 @@ public class Game {
 
         racket.setxPos(Window.width / 2);
 
+        // Réinitialiser toutes les briques
+        bricks = level.getBricks();
+
         over = false;
     }
     public int getScore() {
@@ -158,8 +150,8 @@ public class Game {
     
     public boolean victoire() { //si il n'y a plus de brique = victoire
         boolean flag=true;
-        for (int i = 0; i < brickRows; i++) {
-            for (int j = 0; j < brickCols; j++){
+        for (int i = 0; i < bricks.length; i++) {
+            for (int j = 0; j < bricks[0].length; j++){
                 if (bricks[i][j]!=null) {
                     flag=false;
                     break;
@@ -185,4 +177,7 @@ public class Game {
         saveManager.saveScore();
     }
 
+    Level getLevel(){
+    return level;
+    }
 }

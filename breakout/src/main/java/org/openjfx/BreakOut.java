@@ -11,6 +11,9 @@ import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class BreakOut extends Application {
 
     private Window window;
@@ -19,6 +22,7 @@ public class BreakOut extends Application {
     private Menu menu;
     private LvlEnd end;
     private Timeline gameLoop; 
+
 
     @Override
     public void start(Stage stage) {
@@ -31,12 +35,14 @@ public class BreakOut extends Application {
         
     }
 
-    public void startGame() {
+    //code pour le choix du type de niveau
+    public void startGame(Game currentGame) {
+
         if (gameLoop != null) {
             gameLoop.stop(); 
         }
-        currentGame = new Game();
 
+        this.currentGame = currentGame;
         Canvas canvas = new Canvas(Window.width, Window.height);
         // Cette classe permet de dessiner des formes, des textes etc...
         GraphicsContext gc = canvas.getGraphicsContext2D();
@@ -114,12 +120,6 @@ public class BreakOut extends Application {
 */
 		}
 	}
-
-    public void startNewGame() {
-        // recréé une nouvelle instance de game, ce qui réinitialise tous ses attributs
-        currentGame = new Game();
-    }
-
 
     public static void main(String[] args) {
         launch(args);
