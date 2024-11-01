@@ -11,8 +11,8 @@ import javafx.scene.paint.Color;
 public class Game {
 
     private boolean over = false;
-    private final int brickRows = 5;
-    private final int brickCols = 12;
+    private final int brickRows = 1;
+    private final int brickCols = 1;
     private final double brickWidth = 80;
     private final double brickHeight = 20;
     private Brick[][] bricks = new Brick[brickRows][brickCols];
@@ -84,6 +84,10 @@ public class Game {
 
         if (ball.getyPos() > racket.getyPos()) {
             over = true;
+        }
+
+        if(victoire()){ //quand toutes les briques sont cassées
+            over=true;
         }
 
         // Gestion du PowerUp qui agrandit la taille de la raquette
@@ -164,7 +168,7 @@ public class Game {
         boolean flag=true;
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++){
-                if (bricks[i][j]!=null) {
+                if (!bricks[i][j].isDestroyed()) {
                     flag=false;
                     break;
                 }
