@@ -100,9 +100,7 @@ public class Game {
                 currentPowerUp.deactivate(); // et on desactive le power up
                 currentPowerUp = null; // Réinitialiser le PowerUp
             }
-
-            // Si le joueur loupe le power up et qu'il sort de l'ecran
-            if (currentPowerUp.getyPos() > Window.height) {
+            else if (currentPowerUp.getyPos() > Window.height) { // Si le joueur loupe le power up et qu'il sort de l'ecran
                 currentPowerUp.deactivate(); // Désactiver le PowerUp
                 currentPowerUp = null; // Réinitialiser le PowerUp
             }
