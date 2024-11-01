@@ -46,8 +46,7 @@ public class LvlEnd {
         }
         title.setTextFill(Color.WHITE);
         title.setFont(Font.font(40));
-        System.out.println(currentGame.isOver());
-        
+    
         Label score = new Label("score :"+currentGame.getScore());
         score.setTextFill(Color.WHITE);
         score.setFont(Font.font(20));
