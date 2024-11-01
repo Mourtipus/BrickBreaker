@@ -82,9 +82,9 @@ public class Game {
             ball.invertDirectionY();
         }
 
-        if (ball.getyPos() > racket.getyPos()) {
+        /*if (ball.getyPos() > racket.getyPos()) {
             over = true;
-        }
+        }*/
 
         if(victoire()){ //quand toutes les briques sont cassées
             over=true;
@@ -145,15 +145,11 @@ public class Game {
 
     public void resetGame() {
         // Réinitialiser les positions de la balle et de la raquette
+        // Ces lignes sont necessaires pour ne pas boucler sur le menu de fin
         ball.setxPos(Window.width / 2);
         ball.setyPos(Window.height / 2);
 
         racket.setxPos(Window.width / 2);
-
-        score = 0;
-
-        // Réinitialiser toutes les briques
-        createBricks();
 
         over = false;
     }
@@ -176,15 +172,19 @@ public class Game {
     }
 
     
-    public void save() {
-        saveManager.saveGame();
+    public void saveProgression() {
+        saveManager.saveProgression();
     }
 
     /** Charge une partie depuis un fichier de sauvegarde
      * 
      */
-    public void loadFromFile() {
-        saveManager.loadGame();
+    public void loadProgression() {
+        saveManager.loadProgression();
+    }
+
+    public void saveScore() {
+        saveManager.saveScore();
     }
 
 }
