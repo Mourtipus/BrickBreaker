@@ -2,7 +2,7 @@ package org.openjfx;
 
 public class Racket {
 
-    private int width = 50;
+    private int width = 100;
     private int height = 10;
     private double xPos;
     private double yPos;

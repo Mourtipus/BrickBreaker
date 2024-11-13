@@ -1,7 +1,6 @@
 package org.openjfx;
 
 import javafx.animation.ScaleTransition;
-import javafx.css.Style;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -9,8 +8,12 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+
+import java.io.File;
+import java.io.IOException;
 
 public class Menu {
 
@@ -33,20 +36,25 @@ public class Menu {
         title.setTextFill(Color.WHITE);
         title.setFont(Font.font("Arial", 60));
 
-        VBox buttonLayout = new VBox(10);
+        VBox buttonLayout = new VBox(20);
         buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
 
         Button playButton = StyleBoutton("Jouer");
-        playButton.setOnAction(e -> gameApp.startGame());
+        playButton.setOnAction(e -> gameApp.startGame(new Game(new BasicLevel(12, 5))));
         
 
         Button settingsButton =  StyleBoutton("Paramètres");
         settingsButton.setOnAction(e -> showSettings());
         
+        Button playCustomLevelbutton = StyleBoutton("Custom Level");
+        playCustomLevelbutton.setOnAction(event -> {
+            selectLevelAndStartGame();
+        });
+
         Button exitButton = StyleBoutton("Quitter");
         exitButton.setOnAction(e -> fenetre.close());
 
-        buttonLayout.getChildren().addAll(playButton, settingsButton, exitButton);
+        buttonLayout.getChildren().addAll(playButton, settingsButton,playCustomLevelbutton, exitButton);
 
         mainLayout.getChildren().addAll(title, buttonLayout);
 
@@ -58,7 +66,21 @@ public class Menu {
         fenetre.show();
     }
 
-        private Button StyleBoutton(String text) {
+    private void selectLevelAndStartGame() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Text file", "*.txt")
+        );
+        File selectedFile = fileChooser.showOpenDialog(fenetre);
+        try {
+            LevelFromFile newLevel = new LevelFromFile(selectedFile);
+            gameApp.startGame(new Game(newLevel));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private Button StyleBoutton(String text) {
         Button button = new Button(text);
         button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(0, 0, 0, 0.7); " +"-fx-padding: 10; " + "-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);"); 
 
