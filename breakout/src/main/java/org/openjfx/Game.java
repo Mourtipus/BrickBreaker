@@ -92,6 +92,10 @@ public class Game {
             over = true;
         }*/
 
+        if(victoire()){ //quand toutes les briques sont cassées
+            over=true;
+        }
+
         // Gestion du PowerUp qui agrandit la taille de la raquette
         if (currentPowerUp != null) {
             currentPowerUp.fall(); // on fait tomber le powerUp
@@ -102,9 +106,7 @@ public class Game {
                 currentPowerUp.deactivate(); // et on desactive le power up
                 currentPowerUp = null; // Réinitialiser le PowerUp
             }
-
-            // Si le joueur loupe le power up et qu'il sort de l'ecran
-            if (currentPowerUp.getyPos() > Window.height) {
+            else if (currentPowerUp.getyPos() > Window.height) { // Si le joueur loupe le power up et qu'il sort de l'ecran
                 currentPowerUp.deactivate(); // Désactiver le PowerUp
                 currentPowerUp = null; // Réinitialiser le PowerUp
             }
@@ -150,9 +152,9 @@ public class Game {
     
     public boolean victoire() { //si il n'y a plus de brique = victoire
         boolean flag=true;
-        for (int i = 0; i < bricks.length; i++) {
-            for (int j = 0; j < bricks[0].length; j++){
-                if (bricks[i][j]!=null) {
+        for (int i = 0; i < brickRows; i++) {
+            for (int j = 0; j < brickCols; j++){
+                if (!bricks[i][j].isDestroyed()) {
                     flag=false;
                     break;
                 }
