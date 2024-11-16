@@ -56,9 +56,6 @@ public class LvlEnd {
             VBox buttonLayout = new VBox(10);
             buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
 
-            Button rePlayButton = StyleBoutton("Rejouer");
-            rePlayButton.setOnAction(e -> gameApp.startGame());
-
             Button saveScoreButton = StyleBoutton("Sauvegarder le score");
             saveScoreButton.setOnAction(e -> {
                 saveScoreButton.setDisable(true);
@@ -70,6 +67,9 @@ public class LvlEnd {
             menuButton.setOnAction(e -> retourMenu());
 
             textLayout.getChildren().addAll(title,score);
+          
+            Button rePlayButton = StyleBoutton("Rejouer");
+            rePlayButton.setOnAction(e -> gameApp.startGame(new Game(currentGame.getLevel())));
 
             buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton ,menuButton);
 
