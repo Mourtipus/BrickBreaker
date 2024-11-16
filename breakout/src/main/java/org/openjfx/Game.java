@@ -126,7 +126,15 @@ public class Game {
     }
 
     public void handleMouseMovementInput(MouseEvent mouseEvent) {
-        racket.setxPos(mouseEvent.getX());
+
+        racket.setxPos(mouseEvent.getX()); 
+        // si la raquette dépasse à gauche, on la replace à la limite
+        if(racket.exceedsLeftBorder()) {
+            racket.setToLeftBorder();
+        }
+        if(racket.exceedsRightBorder()) {
+            racket.setToRightBorder();
+        }
     }
 
     public boolean isOver() {

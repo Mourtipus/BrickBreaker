@@ -31,6 +31,33 @@ public class Racket {
         ball.setDirectionX((ballRelativeX/racketCenterX)*ball.getxSpeed());
     }
 
+    /** Methode qui détermine si la raquette dépasse l'écran sur le coté gauche
+     */
+    public boolean exceedsLeftBorder() {
+        return xPos-this.getMiddle() <= 0;
+    }
+
+    public boolean exceedsRightBorder() {
+        return xPos+this.getMiddle() >= Window.width;
+    }
+
+    /** Positionne la raquette sur la bordure gauche de l'écran 
+     */
+    public void setToLeftBorder() {
+        xPos = width/2;    
+    }
+    /** Positionne la raquette sur la bordure droite de l'écran 
+     */
+    public void setToRightBorder() {
+        xPos = Window.width-this.getMiddle();
+    }
+
+    public double getMiddle() {
+        return width/2;
+    }
+
+
+
     public double getxPos() {
         return xPos;
     }
