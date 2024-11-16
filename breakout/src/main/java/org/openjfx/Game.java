@@ -46,11 +46,7 @@ public class Game {
                 }
 
                 // Vérifier la collision entre la balle et la brique
-                if (!brick.isDestroyed() &&
-                        ball.getxPos() + ball.getSize() >= brick.getX() &&
-                        ball.getxPos() <= brick.getX() + brick.getWidth() &&
-                        ball.getyPos() + ball.getSize() >= brick.getY() &&
-                        ball.getyPos() <= brick.getY() + brick.getHeight()) {
+                if (!brick.isDestroyed() && ball.isCollidingBrick(brick)) {
 
                     // Inverser la direction de la balle en Y et détruire la brique
                     ball.invertDirectionY();
@@ -65,16 +61,15 @@ public class Game {
             }
         }
 
-        if (ball.getxPos() <= 0 || ball.getxPos() >= Window.width - ball.getSize()) {
+        if (ball.exceedsLeftOrRightBorder()) {
             ball.invertDirectionX();
         }
 
-        if (ball.getyPos() <= 0) {
+        if (ball.exceedsTopBorder()) {
             ball.invertDirectionY();
         }
 
-        // Si la balle dépasse le bas de l'écran
-        if (ball.getyPos() > Window.height) {
+        if (ball.exceedsBottomBorder()) {
             over = true;
         }
 

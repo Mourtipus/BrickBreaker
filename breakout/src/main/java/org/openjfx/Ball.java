@@ -28,6 +28,24 @@ public class Ball {
         directionY = -directionY;
     }
 
+    public boolean exceedsLeftOrRightBorder() {
+        return xPos <= 0 || xPos >= Window.width - size;
+    }
+    public boolean exceedsTopBorder() {
+        return yPos <= 0;
+    }
+    public boolean exceedsBottomBorder() {
+        return yPos > Window.height;
+    }
+
+    public boolean isCollidingBrick(Brick brick) {
+        
+        return xPos + size >= brick.getX() &&
+        xPos <=  brick.getX() + brick.getWidth() &&
+        yPos + size >= brick.getY() &&
+        yPos <= brick.getY() + brick.getHeight();
+    }
+
     public double getxPos() {
         return xPos;
     }
