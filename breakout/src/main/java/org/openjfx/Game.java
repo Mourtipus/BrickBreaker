@@ -80,12 +80,19 @@ public class Game {
         }
 
         if (racket.isCollidingBall(ball)) {
-            racket.bounceBall(ball);
-        }
 
-        /*if (ball.getyPos() > racket.getyPos()) {
-            over = true;
-        }*/
+            if(racket.isBallOnTop(ball)) {
+                // on replace bien la balle pour pas qu'elle reste bloqué à l'interieur de la raquette
+                racket.placeBallOnTop(ball);
+                racket.bounceBall(ball);
+            }   
+            else if(racket.isBallOnLeft(ball)) {
+                racket.placeBallOnLeft(ball);
+            } 
+            else if(racket.isBallOnRight(ball)) {
+                racket.placeBallOnRight(ball);
+            }
+        }
 
         if(victoire()){ //quand toutes les briques sont cassées
             over=true;

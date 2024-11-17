@@ -15,7 +15,31 @@ public class Racket {
     public boolean isCollidingBall(Ball ball) {
         return ball.getyPos() + ball.getSize() >= this.yPos - this.height / 2 &&
                 ball.getxPos() + ball.getSize() >= this.xPos - this.width / 2 &&
-                ball.getxPos() <= this.xPos + this.width / 2;
+                ball.getxPos() <= this.xPos + this.width / 2 &&
+                ball.getyPos() <= this.yPos + this.height / 2;
+    }
+
+    /**
+     * @return vrai si la balle est positionnée au dessus du milieu de la raquette
+     */
+    public boolean isBallOnTop(Ball ball) {
+        return ball.getyPos()+ball.getSize()<yPos;
+    }
+    public boolean isBallOnLeft(Ball ball) {
+        return ball.getxPos()+ball.getSize()<xPos;
+    }
+    public boolean isBallOnRight(Ball ball) {
+        return ball.getxPos()>xPos;
+    }
+
+    public void placeBallOnTop(Ball ball) {
+        ball.setyPos(yPos-height/2-ball.getSize());
+    }
+    public void placeBallOnLeft(Ball ball) {
+        ball.setxPos(xPos-width/2-ball.getSize());
+    }
+    public void placeBallOnRight(Ball ball) {
+        ball.setxPos(xPos+width/2+ball.getSize());
     }
 
     /** Renvoie la balle avec une direction horizontale spécifique selon où elle tape la raquette.
@@ -31,8 +55,7 @@ public class Racket {
         ball.setDirectionX((ballRelativeX/racketCenterX)*ball.getxSpeed());
     }
 
-    /** Methode qui détermine si la raquette dépasse l'écran sur le coté gauche
-     */
+    /** Methode qui détermine si la raquette dépasse l'écran sur le coté gauche */
     public boolean exceedsLeftBorder() {
         return xPos-this.getMiddle() <= 0;
     }
@@ -41,13 +64,12 @@ public class Racket {
         return xPos+this.getMiddle() >= Window.width;
     }
 
-    /** Positionne la raquette sur la bordure gauche de l'écran 
-     */
+    /** Positionne la raquette sur la bordure gauche de l'écran */
     public void setToLeftBorder() {
         xPos = width/2;    
     }
-    /** Positionne la raquette sur la bordure droite de l'écran 
-     */
+
+    /** Positionne la raquette sur la bordure droite de l'écran */
     public void setToRightBorder() {
         xPos = Window.width-this.getMiddle();
     }
