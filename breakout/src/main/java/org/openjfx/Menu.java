@@ -38,7 +38,7 @@ public class Menu {
         buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
 
         Button playButton = StyleBoutton("Jouer");
-        playButton.setOnAction(e -> gameApp.startGame(new Game(new BasicLevel(12, 5))));
+        playButton.setOnAction(e -> LevelSelector()); 
         
 
         Button settingsButton =  StyleBoutton("Paramètres");
@@ -87,6 +87,12 @@ public class Menu {
 
         return button;
     }
+
+    private void LevelSelector() {
+        Selecteur selecteur = new Selecteur(fenetre, gameApp);
+        selecteur.showSelecteur();  
+    }
+
 
     private void showSettings() {
         //settings a faire
