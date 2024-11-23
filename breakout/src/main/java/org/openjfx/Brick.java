@@ -3,12 +3,11 @@ package org.openjfx;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
-
 public class Brick {
     private double x;
     private double y;
-    protected static final double brickWidth= 80.;
-    protected static final double brickHeight= 20.;
+    protected static final double brickWidth = 80.;
+    protected static final double brickHeight = 20.;
     private boolean destroyed = false; // État de destruction de la brique
 
     public Brick(double x, double y) {

@@ -4,8 +4,11 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 
-import java.awt.datatransfer.FlavorEvent;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
+import java.awt.datatransfer.FlavorEvent;
 
 /**
  * Classe qui représente une partie de jeu
@@ -13,18 +16,19 @@ import java.awt.datatransfer.FlavorEvent;
 public class Game {
 
     private boolean over = false;
+    private final int brickRows = 5;
+    private final int brickCols = 12;
 
-  //  private final double brickWidth = 80;
-    //private final double brickHeight = 20;
+    // private final double brickWidth = 80;
+    // private final double brickHeight = 20;
     private Brick[][] bricks;
     private int score = 0;
     private PowerUp currentPowerUp;
-
+    private List<Fireball> fireballs = new ArrayList<>();
     Ball ball = new Ball(Window.width / 2, Window.height / 2);
     Racket racket = new Racket(Window.width / 2., Window.height - 40);
-
     SaveManager saveManager = new SaveManager(this);
-
+    Random random = new Random();
     private Level level;
 
     // Initialisation de la partie
@@ -44,7 +48,7 @@ public class Game {
         for (int i = 0; i < bricks.length; i++) {
             for (int j = 0; j < bricks[0].length; j++) {
                 Brick brick = bricks[i][j];
-                if(brick == null){
+                if (brick == null) {
                     continue;
                 }
                 if (!brick.isDestroyed()) {
@@ -62,6 +66,8 @@ public class Game {
                     // Récupérer le power-up de la brique détruite
                     if (brick instanceof WidthBuffBrick) {
                         currentPowerUp = ((WidthBuffBrick) brick).getPowerUp();
+                        generateRandomPowerUp(brick.getX() + (Brick.brickWidth / 2) - 10,
+                                brick.getY() + (Brick.brickHeight / 2) - 5);
                     }
                 }
             }
@@ -81,55 +87,118 @@ public class Game {
 
         if (racket.isCollidingBall(ball)) {
 
-            if(racket.isBallOnTop(ball)) {
-                // on replace bien la balle pour pas qu'elle reste bloqué à l'interieur de la raquette
+            if (racket.isBallOnTop(ball)) {
+                // on replace bien la balle pour pas qu'elle reste bloqué à l'interieur de la
+                // raquette
                 racket.placeBallOnTop(ball);
                 racket.bounceBall(ball);
-            }   
-            else if(racket.isBallOnLeft(ball)) {
+            } else if (racket.isBallOnLeft(ball)) {
                 racket.placeBallOnLeft(ball);
-            } 
-            else if(racket.isBallOnRight(ball)) {
+            } else if (racket.isBallOnRight(ball)) {
                 racket.placeBallOnRight(ball);
             }
         }
 
-        if(victoire()){ //quand toutes les briques sont cassées
-            over=true;
+        if (victoire()) { // quand toutes les briques sont cassées
+            over = true;
         }
 
-        // Gestion du PowerUp qui agrandit la taille de la raquette
+        // Gestion de l'application du power up
         if (currentPowerUp != null) {
-            currentPowerUp.fall(); // on fait tomber le powerUp
-            currentPowerUp.render(gc); // Rendre le PowerUp
+            currentPowerUp.fall();
+            currentPowerUp.render(gc);
 
-            if (currentPowerUp.ToucherRaquette(racket)) { // si le joueur attrape le powerup
-                racket.setWidth(racket.getWidth() + 200); // on augmente la taille de la raquette
-                currentPowerUp.deactivate(); // et on desactive le power up
-                currentPowerUp = null; // Réinitialiser le PowerUp
+            if (currentPowerUp.ToucherRaquette(racket)) {
+                currentPowerUp.applyEffect(racket);
+                currentPowerUp.applyEffect(ball);
+                if (currentPowerUp instanceof FireballPowerUp) {
+                    launchFireball(); // Lance un fireball
+                }
+                currentPowerUp.deactivate();
+                currentPowerUp = null;
             }
-            else if (currentPowerUp.getyPos() > Window.height) { // Si le joueur loupe le power up et qu'il sort de l'ecran
-                currentPowerUp.deactivate(); // Désactiver le PowerUp
-                currentPowerUp = null; // Réinitialiser le PowerUp
+
+            gc.setFill(Color.WHITE);
+            gc.fillOval(ball.getxPos(), ball.getyPos(), ball.getSize(), ball.getSize());
+
+            gc.fillRect(racket.getxPos() - racket.getWidth() / 2, racket.getyPos() - racket.getHeight() / 2,
+                    racket.getWidth(), racket.getHeight());
+        }
+
+        int rayon = 1;
+
+        // Gérer les fireballs
+        for (int i = 0; i < fireballs.size(); i++) {
+            Fireball fireball = fireballs.get(i);
+            fireball.move();
+            fireball.render(gc);
+
+            // Vérifier les collisions entre fireball et briques
+            for (int j = 0; j < brickRows; j++) {
+                for (int k = 0; k < brickCols; k++) {
+                    Brick brick = bricks[j][k];
+                    if (!brick.isDestroyed() &&
+                            fireball.getxPos() + fireball.getSize() >= brick.getX() &&
+                            fireball.getxPos() <= brick.getX() + brick.getWidth() &&
+                            fireball.getyPos() + fireball.getSize() >= brick.getY() &&
+                            fireball.getyPos() <= brick.getY() + brick.getHeight()) {
+
+                        brick.destroy(); // Détruire la brique
+                        score += 10; // Augmenter le score
+                        for (int ligne = Math.max(0, j - rayon); ligne <= Math.min(brickRows - 1, j + rayon); ligne++) {
+                            for (int col = Math.max(0, k - rayon); col <= Math.min(brickCols - 1, k + rayon); col++) {
+                                Brick briqueAutour = bricks[ligne][col];
+                                if (!briqueAutour.isDestroyed()) {
+                                    briqueAutour.destroy();
+                                    score += 10;
+                                }
+                            }
+                        }
+
+                        fireball.deactivate();
+                        fireballs.remove(i);
+                        i--;
+                        break;
+                    }
+                }
             }
         }
 
+        // Dessiner la balle et la raquette
         gc.setFill(Color.WHITE);
         gc.fillOval(ball.getxPos(), ball.getyPos(), ball.getSize(), ball.getSize());
-
         gc.fillRect(racket.getxPos() - racket.getWidth() / 2, racket.getyPos() - racket.getHeight() / 2,
                 racket.getWidth(), racket.getHeight());
     }
 
+    private void launchFireball() {
+        // Crée un nouveau fireball et l'ajoute à la liste
+        Fireball fireball = new Fireball(racket.getxPos(), racket.getyPos() - 20); // Position initiale
+        fireballs.add(fireball);
+    }
+
+    private void generateRandomPowerUp(double xPos, double yPos) {
+        int powerUpType = random.nextInt(3);
+        if (powerUpType == 0) {
+            currentPowerUp = new SpeedDebuffPowerUp(xPos, yPos);
+        } else if (powerUpType == 1) {
+            currentPowerUp = new WidthBuffPowerUp(xPos, yPos);
+
+        } else {
+
+            currentPowerUp = new FireballPowerUp(xPos, yPos, this);
+        }
+        currentPowerUp.activate();
+    }
 
     public void handleMouseMovementInput(MouseEvent mouseEvent) {
 
-        racket.setxPos(mouseEvent.getX()); 
+        racket.setxPos(mouseEvent.getX());
         // si la raquette dépasse à gauche, on la replace à la limite
-        if(racket.exceedsLeftBorder()) {
+        if (racket.exceedsLeftBorder()) {
             racket.setToLeftBorder();
         }
-        if(racket.exceedsRightBorder()) {
+        if (racket.exceedsRightBorder()) {
             racket.setToRightBorder();
         }
     }
@@ -155,34 +224,34 @@ public class Game {
 
         over = false;
     }
+
     public int getScore() {
         return score;
     }
 
-    
-    public boolean victoire() { //si il n'y a plus de brique = victoire
-        boolean flag=true;
+    public boolean victoire() { // si il n'y a plus de brique = victoire
+        boolean flag = true;
         for (int i = 0; i < bricks.length; i++) {
-            for (int j = 0; j < bricks[i].length; j++){
-                if(bricks[i][j]!=null){
+            for (int j = 0; j < bricks[i].length; j++) {
+                if (bricks[i][j] != null) {
                     if (!bricks[i][j].isDestroyed()) {
-                        flag=false;
+                        flag = false;
                         break;
                     }
-                    
+
                 }
-                
+
             }
         }
         return flag;
     }
 
-    
     public void saveProgression() {
         saveManager.saveProgression();
     }
 
-    /** Charge une partie depuis un fichier de sauvegarde
+    /**
+     * Charge une partie depuis un fichier de sauvegarde
      * 
      */
     public void loadProgression() {
@@ -193,7 +262,7 @@ public class Game {
         saveManager.saveScore();
     }
 
-    Level getLevel(){
-    return level;
+    Level getLevel() {
+        return level;
     }
 }

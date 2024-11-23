@@ -24,6 +24,7 @@ public class Ball {
     public void invertDirectionX() {
         directionX = -directionX;
     }
+
     public void invertDirectionY() {
         directionY = -directionY;
     }
@@ -31,24 +32,27 @@ public class Ball {
     public boolean exceedsLeftOrRightBorder() {
         return xPos <= 0 || xPos >= Window.width - size;
     }
+
     public boolean exceedsTopBorder() {
         return yPos <= 0;
     }
+
     public boolean exceedsBottomBorder() {
         return yPos > Window.height;
     }
 
     public boolean isCollidingBrick(Brick brick) {
-        
+
         return xPos + size >= brick.getX() &&
-        xPos <=  brick.getX() + brick.getWidth() &&
-        yPos + size >= brick.getY() &&
-        yPos <= brick.getY() + brick.getHeight();
+                xPos <= brick.getX() + brick.getWidth() &&
+                yPos + size >= brick.getY() &&
+                yPos <= brick.getY() + brick.getHeight();
     }
 
     public double getxPos() {
         return xPos;
     }
+
     public double getyPos() {
         return yPos;
     }
@@ -56,6 +60,7 @@ public class Ball {
     public void setxPos(double xPos) {
         this.xPos = xPos;
     }
+
     public void setyPos(double yPos) {
         this.yPos = yPos;
     }
@@ -63,8 +68,17 @@ public class Ball {
     public double getxSpeed() {
         return xSpeed;
     }
+
     public double getySpeed() {
         return ySpeed;
+    }
+
+    public void setxSpeed(double xSpeed) {
+        this.xSpeed = xSpeed; // Méthode pour définir la vitesse X
+    }
+
+    public void setySpeed(double ySpeed) {
+        this.ySpeed = ySpeed; // Méthode pour définir la vitesse Y
     }
 
     public int getSize() {
@@ -74,12 +88,15 @@ public class Ball {
     public double getDirectionX() {
         return directionX;
     }
+
     public double getDirectionY() {
         return directionY;
     }
+
     public void setDirectionX(double directionX) {
         this.directionX = directionX;
     }
+
     public void setDirectionY(double directionY) {
         this.directionY = directionY;
     }
