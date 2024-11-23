@@ -60,9 +60,14 @@ public class Game {
 
                     // Inverser la direction de la balle en Y et détruire la brique
                     ball.invertDirectionY();
-                    brick.destroy();
-                    score += 10; // Augmenter le score
+                    if (brick instanceof HardBrick) {
+                        ((HardBrick)brick).hit();
+                    }
+                    else{
+                        brick.destroy();
+                        score += 10; // Augmenter le score
 
+                    }
                     // Récupérer le power-up de la brique détruite
                     if (brick instanceof WidthBuffBrick) {
                         currentPowerUp = ((WidthBuffBrick) brick).getPowerUp();
