@@ -10,6 +10,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import javafx.scene.input.KeyEvent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +23,10 @@ public class BreakOut extends Application {
     private Menu menu;
     private LvlEnd end;
     private Timeline gameLoop; 
+    private boolean toucheGauche = false;
+    private boolean toucheDroite = false;
+    private final double vitesseRaquette = 7;
+
 
 
     @Override
@@ -49,6 +54,10 @@ public class BreakOut extends Application {
 
         // Prise en charge des evenements de clics de la souris
 		canvas.setOnMouseMoved(mouseEvent -> currentGame.handleMouseMovementInput(mouseEvent));
+        //Prise en charge des evenement lier au clavier
+        fenetre.addEventHandler(KeyEvent.KEY_PRESSED, this::toucheEnfoncer);
+        fenetre.addEventHandler(KeyEvent.KEY_RELEASED, this::toucheRelacher);
+
 
         gameLoop = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         gameLoop.setCycleCount(Timeline.INDEFINITE);
@@ -79,6 +88,12 @@ public class BreakOut extends Application {
 
         // Si la partie n'est pas finie on continue de la mettre a jour
         if (!currentGame.isOver()) {
+            if (toucheGauche) {
+                currentGame.moveRacket(-vitesseRaquette);
+            }
+            if (toucheDroite) {
+                currentGame.moveRacket(vitesseRaquette);
+            }
             currentGame.run(gc);
         }
         // Sinon on affiche l'écran de fin de partie
@@ -87,6 +102,25 @@ public class BreakOut extends Application {
             end = new LvlEnd(fenetre, this,currentGame);
 		}
 	}
+
+    private void toucheEnfoncer(KeyEvent event) {
+        switch (event.getCode()) {
+            case LEFT -> toucheGauche = true;  
+            case RIGHT -> toucheDroite = true; 
+            case Q -> toucheGauche = true;      
+            case D -> toucheDroite = true;     
+        }
+    }
+
+    private void toucheRelacher(KeyEvent event) {
+        switch (event.getCode()) {
+            case LEFT -> toucheGauche = false;  
+            case RIGHT -> toucheDroite = false; 
+            case Q -> toucheGauche = false;     
+            case D -> toucheDroite = false;     
+        }
+    }
+
 
     public static void main(String[] args) {
         launch(args);
