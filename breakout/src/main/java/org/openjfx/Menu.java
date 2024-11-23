@@ -12,8 +12,6 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-import java.io.File;
-import java.io.IOException;
 
 public class Menu {
 
@@ -46,15 +44,12 @@ public class Menu {
         Button settingsButton =  StyleBoutton("Paramètres");
         settingsButton.setOnAction(e -> showSettings());
         
-        Button playCustomLevelbutton = StyleBoutton("Custom Level");
-        playCustomLevelbutton.setOnAction(event -> {
-            selectLevelAndStartGame();
-        });
+
 
         Button exitButton = StyleBoutton("Quitter");
         exitButton.setOnAction(e -> fenetre.close());
 
-        buttonLayout.getChildren().addAll(playButton, settingsButton,playCustomLevelbutton, exitButton);
+        buttonLayout.getChildren().addAll(playButton, settingsButton, exitButton);
 
         mainLayout.getChildren().addAll(title, buttonLayout);
 
@@ -66,19 +61,6 @@ public class Menu {
         fenetre.show();
     }
 
-    private void selectLevelAndStartGame() {
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Text file", "*.txt")
-        );
-        File selectedFile = fileChooser.showOpenDialog(fenetre);
-        try {
-            LevelFromFile newLevel = new LevelFromFile(selectedFile);
-            gameApp.startGame(new Game(newLevel));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     private Button StyleBoutton(String text) {
         Button button = new Button(text);
