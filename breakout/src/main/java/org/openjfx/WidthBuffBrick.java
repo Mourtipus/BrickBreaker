@@ -9,8 +9,9 @@ public class WidthBuffBrick extends Brick {
     public WidthBuffBrick(double x, double y) {
         super(x, y);
 
-        this.powerUp = new PowerUp(x + (brickWidth / 2) - 10, y + (brickHeight / 2) - 5); // on crée un powerup dans la
-                                                                                          // brique
+        this.powerUp = new WidthBuffPowerUp(x + (brickWidth / 2) - 10, y + (brickHeight / 2) - 5); // on crée un powerup
+                                                                                                   // dans la
+        // brique
     }
 
     @Override

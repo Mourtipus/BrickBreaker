@@ -3,7 +3,7 @@ package org.openjfx;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
-public class PowerUp {
+public abstract class PowerUp {
     private double xPos;
     private double yPos;
     private double ySpeed = 2; // la vitesse a laquelle le powerup tombe
@@ -23,12 +23,16 @@ public class PowerUp {
     }
 
     public void render(GraphicsContext gc) {
-        if (active) { // on dessine la boule qui tombe seulement si la brique a ete cassé et donc
-                      // power up activé
-            gc.setFill(Color.BLUE); // Couleur du power-up
-            gc.fillRect(xPos, yPos, width, height); // Dessiner le power-up
+        if (active) {
+            draw(gc); // Appelle la méthode pour dessiner le power-up
         }
     }
+
+    protected abstract void draw(GraphicsContext gc);
+
+    public abstract void applyEffect(Racket racket); // Méthode abstraite pour appliquer l'effet au racket
+
+    public abstract void applyEffect(Ball ball);
 
     public boolean ToucherRaquette(Racket racket) { // methode qui permet de determiner si la raquette est rentrer en
                                                     // contact avec la balle
