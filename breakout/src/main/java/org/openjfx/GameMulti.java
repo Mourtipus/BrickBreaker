@@ -16,7 +16,7 @@ import java.awt.datatransfer.FlavorEvent;
 public class GameMulti {
 
     private boolean over = false;
-    private final int brickRows = 5/2;
+    private final int brickRows = 5;
     private final int brickCols = 12/2;
 
     // private final double brickWidth = 80;
@@ -45,7 +45,7 @@ public class GameMulti {
 
         // Dessiner et vérifier les collisions des briques
         for (int i = 0; i < bricks.length; i++) {
-            for (int j = 0; j < bricks[0].length; j++) {
+            for (int j = 0; j < bricks[0].length/2; j++) {
                 Brick brick = bricks[i][j];
                 if (brick == null) {
                     continue;
@@ -77,7 +77,7 @@ public class GameMulti {
             }
         }
 
-        if (ball.exceedsLeftOrRightBorder()) {
+        if (ball.getxPos() <= 0 || ball.getxPos() >= Window.width/2 - ball.getSize()) {
             ball.invertDirectionX();
         }
 
@@ -195,18 +195,6 @@ public class GameMulti {
         currentPowerUp.activate();
     }
 
-    public void handleMouseMovementInput(MouseEvent mouseEvent) {
-
-        racket.setxPos(mouseEvent.getX());
-        // si la raquette dépasse à gauche, on la replace à la limite
-        if (racket.exceedsLeftBorder()) {
-            racket.setToLeftBorder();
-        }
-        if (racket.exceedsRightBorder()) {
-            racket.setToRightBorder();
-        }
-    }
-
     public boolean isOver() {
         return over;
     }
@@ -218,10 +206,10 @@ public class GameMulti {
     public void resetGame() {
         // Réinitialiser les positions de la balle et de la raquette
         // Ces lignes sont necessaires pour ne pas boucler sur le menu de fin
-        ball.setxPos(Window.width / 2);
+        ball.setxPos(Window.width / 4);
         ball.setyPos(Window.height / 2);
 
-        racket.setxPos(Window.width / 2);
+        racket.setxPos(Window.width / 4);
 
         // Réinitialiser toutes les briques
         bricks = level.getBricks();
@@ -236,7 +224,7 @@ public class GameMulti {
     public boolean victoire() { // si il n'y a plus de brique = victoire
         boolean flag = true;
         for (int i = 0; i < bricks.length; i++) {
-            for (int j = 0; j < bricks[i].length; j++) {
+            for (int j = 0; j < bricks[i].length/2; j++) {
                 if (bricks[i][j] != null) {
                     if (!bricks[i][j].isDestroyed()) {
                         flag = false;
@@ -272,9 +260,17 @@ public class GameMulti {
 
     public void moveRacket(double cx) {
         double x = racket.getxPos() + cx; //  position de x avec les changements
-        if (x > racket.getWidth() / 2 && x < Window.width - racket.getWidth() / 2) { // on regarde si sa depasse pas la fenetre 
+        if (x > racket.getWidth() / 2 && x < Window.width/2 - racket.getWidth() / 4) { // on regarde si sa depasse pas la fenetre 
             racket.setxPos(x); // on definit sa nouvelle positio
         }
     }
 
+    public void moveBall(double cx) {
+        double x = ball.getxPos() + cx; //  position de x avec les changements
+        if (x > ball.getSize() / 2 && x < Window.width/2 - ball.getSize() / 2) { // on regarde si sa depasse pas la fenetre 
+            ball.setxPos(x); // on definit sa nouvelle positio
+        }
+    }
+
+   
 }

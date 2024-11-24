@@ -4,8 +4,8 @@ public class Ball {
 
     private double xPos;
     private double yPos;
-    private double xSpeed = 2;
-    private double ySpeed = 2;
+    private double xSpeed = 4;
+    private double ySpeed = 4;
     private int size = 10;
 
     private double directionX = -xSpeed;
