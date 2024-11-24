@@ -62,7 +62,7 @@ public class Menu {
     }
 
 
-    private Button StyleBoutton(String text) {
+    public static Button StyleBoutton(String text) {
         Button button = new Button(text);
         button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(0, 0, 0, 0.7); " +"-fx-padding: 10; " + "-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);"); 
 
@@ -95,6 +95,7 @@ public class Menu {
 
 
     private void showSettings() {
-        //settings a faire
+        Settings settings = new Settings(fenetre, gameApp);
+        settings.showSettings();
     }
 }
