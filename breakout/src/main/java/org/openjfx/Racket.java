@@ -108,4 +108,8 @@ public class Racket {
         this.width = width; // Permet d'ajuster la largeur de la raquette
     }
 
+    public void setHeight(int height) {
+        this.height = height;
+    }
+
 }

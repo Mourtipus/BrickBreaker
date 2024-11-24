@@ -278,4 +278,7 @@ public class Game {
         }
     }
 
+    public Brick[][] getBricks() {
+        return bricks;
+    }
 }
