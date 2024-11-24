@@ -19,17 +19,6 @@ import java.util.ArrayList;
  */
 public class SaveManager {
 
-    // classe qui est la structure d'un score, necessaire pour enregistrer les scores avec gson
-    class ScoreStructure {
-        private String date;
-        private int score;
-
-        ScoreStructure(String date, int score) {
-            this.date = date;
-            this.score = score;
-        }
-    }
-
     private Game game;
     Gson gson = new Gson();
     DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
@@ -55,54 +44,78 @@ public class SaveManager {
         
         LocalDateTime now = LocalDateTime.now();
 
+        ArrayList<ScoreStructure> scores = new ArrayList<>();
+        scores.add(new ScoreStructure(now.format(dateTimeFormatter), game.getScore()));
+
+        saveDataInJsonFile("scores.json", scores, ScoreStructure.class);
+    }
+
+    /** Sauvegarde des données d'une arraylist quelconque en un fichier json 
+     * 
+     * @param <T> Type des données à mettre dans le fichier de sauvegarde json
+     * @param path Chemin et nom du fichier de sauvegarde
+     * @param dataToSave Liste structurée de toutes les données à mettre dans le fichier
+     * @param typeClass Type de données 
+     */
+    private <T> void saveDataInJsonFile(String path, ArrayList<T> dataToSave, Class<T> typeClass) {
+
         try {
-            File saveFile = new File("scores.json");
+            File saveFile = new File(path);
 
-            // verifie si le fichier n'existe pas et le créé
+            // Verifie si le fichier n'existe pas et le créé
             if(saveFile.createNewFile()) {
-
-                ArrayList<ScoreStructure> scores = new ArrayList<>();
-                scores.add(new ScoreStructure(now.format(dateTimeFormatter), game.getScore()));
-                
-                addScoresToSaveFile(scores);
+                createNewJsonFile(path, dataToSave);
             } 
-            // sinon le lis et ecrit dessus
+            // Sinon le lis et ecrit dessus
             else {
-
-                // lecture du fichier
-                try (FileReader reader = new FileReader("scores.json")) {
-                                        
-                    Type listType = new TypeToken<ArrayList<ScoreStructure>>(){}.getType();
-                    ArrayList<ScoreStructure> scores = gson.fromJson(reader, listType);
-
-                    if(scores != null) {
-                        scores.add(new ScoreStructure(now.format(dateTimeFormatter), game.getScore()));
-                    }
-                    
-                    addScoresToSaveFile(scores);
-                    
-                } catch (IOException e) {
-                    System.out.println("Impossible de lire le fichier");
-                }
-
+                writeToExistingJsonFile(path, dataToSave, typeClass);
             }
+
+        } catch (IOException e) {
+        }
+    }
+
+    private <T> void createNewJsonFile(String path, ArrayList<T> dataToCreate) {
+    
+        try {
+            FileWriter fileWritter = new FileWriter(path);
+            gson.toJson(dataToCreate, fileWritter);
+            fileWritter.close();
 
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    private void addScoresToSaveFile(ArrayList<ScoreStructure> scores) {
+    private <T> void writeToExistingJsonFile(String path, ArrayList<T> dataToAdd, Class<T> typeClass) {
+        // lis le fichier 
+        try (FileReader reader = new FileReader(path)) {
+                                            
+            Type listType = TypeToken.getParameterized(ArrayList.class, typeClass).getType();
+            ArrayList<T> dataInFile = gson.fromJson(reader, listType);
+            
+            if(dataInFile != null) {
+                for(T data : dataToAdd) {
+                    dataInFile.add(data);
+                }
+            }
 
-        try {
-
-            FileWriter fileWritter = new FileWriter(this.saveFilePath);
-            gson.toJson(scores, fileWritter);
-            fileWritter.close();
-
+            // le remplace par un nouveau fichier avec les nouvelles données
+            createNewJsonFile(path, dataInFile);
+        
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
 
+    // classe qui est la structure d'un score, necessaire pour enregistrer les scores avec gson
+    private class ScoreStructure {
+        private String date;
+        private int score;
+    
+        ScoreStructure(String date, int score) {
+            this.date = date;
+            this.score = score;
+        }
     }
 }
