@@ -45,7 +45,7 @@ public class Menu {
         settingsButton.setOnAction(e -> showSettings());
         
         Button multiButton = StyleBoutton("Multijoueur");
-        multiButton.setOnAction(e -> gameApp.startGame(new Game(new BasicLevel(12, 5)),new Game(new BasicLevel(12, 5))));
+        multiButton.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 5)),new GameMulti(new BasicLevel(12, 5))));
 
         Button exitButton = StyleBoutton("Quitter");
         exitButton.setOnAction(e -> fenetre.close());

@@ -31,8 +31,8 @@ public class BreakOut extends Application {
     private boolean toucheDroite2 = false;
     private final double vitesseRaquette = 7;
 
-    private Game game1;
-    private Game game2;
+    private GameMulti game1;
+    private GameMulti game2;
 
 
 
@@ -73,7 +73,7 @@ public class BreakOut extends Application {
 
         gameLoop.play();
     }
-    public void startGame(Game game1,Game game2){
+    public void startGame(GameMulti game1,GameMulti game2){
 
         if (gameLoop != null) {
             gameLoop.stop(); 
