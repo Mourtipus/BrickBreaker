@@ -137,7 +137,7 @@ public class BreakOut extends Application {
         // Sinon on affiche l'écran de fin de partie
         else {
             gameLoop.stop();
-            end = new LvlEnd(fenetre, this,game1);
+            end = new LvlEnd(fenetre, this,game1,game2);
 		}
 	}
 

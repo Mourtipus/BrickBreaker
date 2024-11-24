@@ -1,5 +1,7 @@
 package org.openjfx;
 
+import java.lang.reflect.GenericSignatureFormatError;
+
 import javafx.animation.ScaleTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -13,9 +15,11 @@ import javafx.util.Duration;
 
 public class LvlEnd {
     private Game currentGame;
+    private Game game2;
     private Stage fenetre;
     private BreakOut gameApp; 
     private Menu menu;
+    private boolean multi;
 
     public LvlEnd(Stage fenetre, BreakOut gameApp){
         this.fenetre = fenetre;
@@ -27,8 +31,20 @@ public class LvlEnd {
         this.fenetre = fenetre;
         this.gameApp = gameApp;
         this.currentGame=current;
+        this.multi=false;
         showEnd();
     }
+
+    public LvlEnd(Stage fenetre, BreakOut gameApp,Game current,Game game2) {
+        this.fenetre = fenetre;
+        this.gameApp = gameApp;
+        this.currentGame=current;
+        this.game2=game2;
+        this.multi=true;
+        showEnd();
+    }
+
+
 
     public void showEnd(){
 
@@ -69,7 +85,11 @@ public class LvlEnd {
             textLayout.getChildren().addAll(title,score);
           
             Button rePlayButton = StyleBoutton("Rejouer");
+            if(multi){
+                rePlayButton.setOnAction(e -> gameApp.startGame(new Game(currentGame.getLevel()),new Game(game2.getLevel())));
+            }else{
             rePlayButton.setOnAction(e -> gameApp.startGame(new Game(currentGame.getLevel())));
+            }
 
             buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton ,menuButton);
 
