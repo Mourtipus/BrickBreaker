@@ -260,7 +260,7 @@ public class GameMulti {
 
     public void moveRacket(double cx) {
         double x = racket.getxPos() + cx; //  position de x avec les changements
-        if (x > racket.getWidth() / 2 && x < Window.width/2 - racket.getWidth() / 4) { // on regarde si sa depasse pas la fenetre 
+        if (x > racket.getWidth() / 2 && x < Window.width/2 - racket.getWidth() / 2) { // on regarde si sa depasse pas la fenetre 
             racket.setxPos(x); // on definit sa nouvelle positio
         }
     }
