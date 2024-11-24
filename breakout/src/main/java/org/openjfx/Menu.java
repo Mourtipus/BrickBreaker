@@ -1,7 +1,6 @@
 package org.openjfx;
 
 import javafx.animation.ScaleTransition;
-import javafx.css.Style;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -9,8 +8,10 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+
 
 public class Menu {
 
@@ -33,16 +34,18 @@ public class Menu {
         title.setTextFill(Color.WHITE);
         title.setFont(Font.font("Arial", 60));
 
-        VBox buttonLayout = new VBox(10);
+        VBox buttonLayout = new VBox(20);
         buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
 
         Button playButton = StyleBoutton("Jouer");
-        playButton.setOnAction(e -> gameApp.startGame());
+        playButton.setOnAction(e -> LevelSelector()); 
         
 
         Button settingsButton =  StyleBoutton("Paramètres");
         settingsButton.setOnAction(e -> showSettings());
         
+
+
         Button exitButton = StyleBoutton("Quitter");
         exitButton.setOnAction(e -> fenetre.close());
 
@@ -58,7 +61,8 @@ public class Menu {
         fenetre.show();
     }
 
-        private Button StyleBoutton(String text) {
+
+    private Button StyleBoutton(String text) {
         Button button = new Button(text);
         button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(0, 0, 0, 0.7); " +"-fx-padding: 10; " + "-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);"); 
 
@@ -83,6 +87,12 @@ public class Menu {
 
         return button;
     }
+
+    private void LevelSelector() {
+        Selecteur selecteur = new Selecteur(fenetre, gameApp);
+        selecteur.showSelecteur();  
+    }
+
 
     private void showSettings() {
         //settings a faire

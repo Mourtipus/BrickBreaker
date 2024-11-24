@@ -6,11 +6,12 @@ import javafx.scene.paint.Color;
 public class WidthBuffBrick extends Brick {
     private PowerUp powerUp;
 
-    public WidthBuffBrick(double x, double y, double brickWidth, double brickHeight) {
-        super(x, y, brickWidth, brickHeight);
+    public WidthBuffBrick(double x, double y) {
+        super(x, y);
 
-        this.powerUp = new PowerUp(x + (brickWidth / 2) - 10, y + (brickHeight / 2) - 5); // on crée un powerup dans la
-                                                                                          // brique
+        this.powerUp = new WidthBuffPowerUp(x + (brickWidth / 2) - 10, y + (brickHeight / 2) - 5); // on crée un powerup
+                                                                                                   // dans la
+        // brique
     }
 
     @Override
