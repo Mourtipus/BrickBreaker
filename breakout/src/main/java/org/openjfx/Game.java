@@ -61,9 +61,12 @@ public class Game {
                     // Inverser la direction de la balle en Y et détruire la brique
                     ball.invertDirectionY();
                     if (brick instanceof HardBrick) {
-                        ((HardBrick)brick).hit();
-                    }
-                    else{
+                        ((HardBrick) brick).hit();
+                    } else if (brick instanceof ExplosiveBrick) {
+                        // Détruire la brique et ses voisines
+                        ExplosiveBrick explosiveBrick = (ExplosiveBrick) brick;
+                        destroyBricksInRadius(i, j, explosiveBrick.getRadius());
+                    } else {
                         brick.destroy();
                         score += 10; // Augmenter le score
 
@@ -196,6 +199,18 @@ public class Game {
         currentPowerUp.activate();
     }
 
+    private void destroyBricksInRadius(int centerRow, int centerCol, int radius) {
+        for (int row = Math.max(0, centerRow - radius); row <= Math.min(brickRows - 1, centerRow + radius); row++) {
+            for (int col = Math.max(0, centerCol - radius); col <= Math.min(brickCols - 1, centerCol + radius); col++) {
+                Brick brick = bricks[row][col];
+                if (brick != null && !brick.isDestroyed()) {
+                    brick.destroy();
+                    score += 10;
+                }
+            }
+        }
+    }
+
     public void handleMouseMovementInput(MouseEvent mouseEvent) {
 
         racket.setxPos(mouseEvent.getX());
@@ -272,8 +287,9 @@ public class Game {
     }
 
     public void moveRacket(double cx) {
-        double x = racket.getxPos() + cx; //  position de x avec les changements
-        if (x > racket.getWidth() / 2 && x < Window.width - racket.getWidth() / 2) { // on regarde si sa depasse pas la fenetre 
+        double x = racket.getxPos() + cx; // position de x avec les changements
+        if (x > racket.getWidth() / 2 && x < Window.width - racket.getWidth() / 2) { // on regarde si sa depasse pas la
+                                                                                     // fenetre
             racket.setxPos(x); // on definit sa nouvelle positio
         }
     }

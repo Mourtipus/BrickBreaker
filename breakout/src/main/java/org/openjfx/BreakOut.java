@@ -22,12 +22,10 @@ public class BreakOut extends Application {
     private Stage fenetre;
     private Menu menu;
     private LvlEnd end;
-    private Timeline gameLoop; 
+    private Timeline gameLoop;
     private boolean toucheGauche = false;
     private boolean toucheDroite = false;
     private final double vitesseRaquette = 7;
-
-
 
     @Override
     public void start(Stage stage) {
@@ -35,16 +33,16 @@ public class BreakOut extends Application {
         window = new Window();
 
         // Afficher le menu
-        
+
         menu = new Menu(fenetre, this);
-        
+
     }
 
-    //code pour le choix du type de niveau
+    // code pour le choix du type de niveau
     public void startGame(Game currentGame) {
 
         if (gameLoop != null) {
-            gameLoop.stop(); 
+            gameLoop.stop();
         }
 
         this.currentGame = currentGame;
@@ -53,11 +51,10 @@ public class BreakOut extends Application {
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
         // Prise en charge des evenements de clics de la souris
-		canvas.setOnMouseMoved(mouseEvent -> currentGame.handleMouseMovementInput(mouseEvent));
-        //Prise en charge des evenement lier au clavier
+        canvas.setOnMouseMoved(mouseEvent -> currentGame.handleMouseMovementInput(mouseEvent));
+        // Prise en charge des evenement lier au clavier
         fenetre.addEventHandler(KeyEvent.KEY_PRESSED, this::toucheEnfoncer);
         fenetre.addEventHandler(KeyEvent.KEY_RELEASED, this::toucheRelacher);
-
 
         gameLoop = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         gameLoop.setCycleCount(Timeline.INDEFINITE);
@@ -70,11 +67,10 @@ public class BreakOut extends Application {
     public void showMenu() {
 
         if (gameLoop != null) {
-            gameLoop.stop(); 
+            gameLoop.stop();
         }
-        menu.showMenu();  
+        menu.showMenu();
     }
-
 
     // Boucle de jeu qui s'execute plusieurs fois par secondes (à toutes les frames)
     private void run(GraphicsContext gc) {
@@ -99,31 +95,29 @@ public class BreakOut extends Application {
         // Sinon on affiche l'écran de fin de partie
         else {
             gameLoop.stop();
-            end = new LvlEnd(fenetre, this,currentGame);
-		}
-	}
+            end = new LvlEnd(fenetre, this, currentGame);
+        }
+    }
 
     private void toucheEnfoncer(KeyEvent event) {
         switch (event.getCode()) {
-            case LEFT -> toucheGauche = true;  
-            case RIGHT -> toucheDroite = true; 
-            case Q -> toucheGauche = true;      
-            case D -> toucheDroite = true;     
+            case LEFT -> toucheGauche = true;
+            case RIGHT -> toucheDroite = true;
+            case Q -> toucheGauche = true;
+            case D -> toucheDroite = true;
         }
     }
 
     private void toucheRelacher(KeyEvent event) {
         switch (event.getCode()) {
-            case LEFT -> toucheGauche = false;  
-            case RIGHT -> toucheDroite = false; 
-            case Q -> toucheGauche = false;     
-            case D -> toucheDroite = false;     
+            case LEFT -> toucheGauche = false;
+            case RIGHT -> toucheDroite = false;
+            case Q -> toucheGauche = false;
+            case D -> toucheDroite = false;
         }
     }
-
 
     public static void main(String[] args) {
         launch(args);
     }
 }
-
