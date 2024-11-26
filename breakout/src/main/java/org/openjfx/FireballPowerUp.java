@@ -50,7 +50,7 @@ public class FireballPowerUp extends PowerUp {
 
     @Override
     public void deactivate() {
-        // Implémentation de la désactivation si nécessaire
+
     }
 
     public double getxPos() {

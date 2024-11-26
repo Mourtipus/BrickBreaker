@@ -24,6 +24,7 @@ public class Game {
     private Brick[][] bricks;
     private int score = 0;
     private PowerUp currentPowerUp;
+    private List<Ball> balls = new ArrayList<>();
     private List<Fireball> fireballs = new ArrayList<>();
     Ball ball = new Ball(Window.width / 2, Window.height / 2);
     Racket racket = new Racket(Window.width / 2., Window.height - 40);
@@ -35,6 +36,7 @@ public class Game {
     public Game(Level level) {
         this.level = level;
         bricks = level.getBricks();
+        balls.add(ball);
     }
 
     // Code exécuté plusieurs fois par seconde
@@ -42,8 +44,10 @@ public class Game {
 
         gc.fillText("Score: " + score, Window.width / 2, Window.height / 2);
 
-        ball.move();
+        for (Ball b : balls) {
+            b.move();
 
+        }
         // Dessiner et vérifier les collisions des briques
         for (int i = 0; i < bricks.length; i++) {
             for (int j = 0; j < bricks[0].length; j++) {
@@ -56,54 +60,61 @@ public class Game {
                 }
 
                 // Vérifier la collision entre la balle et la brique
-                if (!brick.isDestroyed() && ball.isCollidingBrick(brick)) {
+                for (Ball b : balls) {
+                    if (!brick.isDestroyed() && b.isCollidingBrick(brick)) {
+                        // Inverser la direction de la balle en Y et détruire la brique
+                        b.invertDirectionY();
+                        if (brick instanceof HardBrick) {
+                            ((HardBrick) brick).hit();
+                        } else if (brick instanceof ExplosiveBrick) {
+                            // Détruire la brique et ses voisines
+                            ExplosiveBrick explosiveBrick = (ExplosiveBrick) brick;
+                            destroyBricksInRadius(i, j, explosiveBrick.getRadius());
+                        } else {
+                            brick.destroy();
+                            score += 10; // Augmenter le score
+                        }
 
-                    // Inverser la direction de la balle en Y et détruire la brique
-                    ball.invertDirectionY();
-                    if (brick instanceof HardBrick) {
-                        ((HardBrick) brick).hit();
-                    } else if (brick instanceof ExplosiveBrick) {
-                        // Détruire la brique et ses voisines
-                        ExplosiveBrick explosiveBrick = (ExplosiveBrick) brick;
-                        destroyBricksInRadius(i, j, explosiveBrick.getRadius());
-                    } else {
-                        brick.destroy();
-                        score += 10; // Augmenter le score
-
-                    }
-                    // Récupérer le power-up de la brique détruite
-                    if (brick instanceof WidthBuffBrick) {
-                        currentPowerUp = ((WidthBuffBrick) brick).getPowerUp();
-                        generateRandomPowerUp(brick.getX() + (Brick.brickWidth / 2) - 10,
-                                brick.getY() + (Brick.brickHeight / 2) - 5);
+                        // Récupérer le power-up de la brique détruite
+                        if (brick instanceof WidthBuffBrick) {
+                            currentPowerUp = ((WidthBuffBrick) brick).getPowerUp();
+                            generateRandomPowerUp(brick.getX() + (Brick.brickWidth / 2) - 10,
+                                    brick.getY() + (Brick.brickHeight / 2) - 5);
+                        }
                     }
                 }
             }
         }
 
-        if (ball.exceedsLeftOrRightBorder()) {
-            ball.invertDirectionX();
+        for (Ball b : balls) {
+            if (b.exceedsLeftOrRightBorder()) {
+                b.invertDirectionX();
+            }
+
+            if (b.exceedsTopBorder()) {
+                b.invertDirectionY();
+            }
+
+            if (b.exceedsBottomBorder()) {
+                balls.remove(b);
+                if (balls.isEmpty()) { // si le joueur n'a plus de balle en jeu la partie s'arrete, les balles sont
+                                       // stocké par une array list, vide = plus de balle en jeu = game over
+                    over = true;
+                }
+                break;
+            }
         }
 
-        if (ball.exceedsTopBorder()) {
-            ball.invertDirectionY();
-        }
-
-        if (ball.exceedsBottomBorder()) {
-            over = true;
-        }
-
-        if (racket.isCollidingBall(ball)) {
-
-            if (racket.isBallOnTop(ball)) {
-                // on replace bien la balle pour pas qu'elle reste bloqué à l'interieur de la
-                // raquette
-                racket.placeBallOnTop(ball);
-                racket.bounceBall(ball);
-            } else if (racket.isBallOnLeft(ball)) {
-                racket.placeBallOnLeft(ball);
-            } else if (racket.isBallOnRight(ball)) {
-                racket.placeBallOnRight(ball);
+        for (Ball b : balls) {
+            if (racket.isCollidingBall(b)) {
+                if (racket.isBallOnTop(b)) {
+                    racket.placeBallOnTop(b);
+                    racket.bounceBall(b);
+                } else if (racket.isBallOnLeft(b)) {
+                    racket.placeBallOnLeft(b);
+                } else if (racket.isBallOnRight(b)) {
+                    racket.placeBallOnRight(b);
+                }
             }
         }
 
@@ -173,8 +184,10 @@ public class Game {
         }
 
         // Dessiner la balle et la raquette
-        gc.setFill(Color.WHITE);
-        gc.fillOval(ball.getxPos(), ball.getyPos(), ball.getSize(), ball.getSize());
+        for (Ball b : balls) {
+            gc.setFill(Color.WHITE);
+            gc.fillOval(b.getxPos(), b.getyPos(), b.getSize(), b.getSize());
+        }
         gc.fillRect(racket.getxPos() - racket.getWidth() / 2, racket.getyPos() - racket.getHeight() / 2,
                 racket.getWidth(), racket.getHeight());
     }
@@ -186,15 +199,15 @@ public class Game {
     }
 
     private void generateRandomPowerUp(double xPos, double yPos) {
-        int powerUpType = random.nextInt(3);
-        if (powerUpType == 0) {
+        int powerUpType = random.nextInt(4);
+        if (powerUpType == 110) {
             currentPowerUp = new SpeedDebuffPowerUp(xPos, yPos);
-        } else if (powerUpType == 1) {
+        } else if (powerUpType == 11) {
             currentPowerUp = new WidthBuffPowerUp(xPos, yPos);
-
-        } else {
-
+        } else if (powerUpType == 21) {
             currentPowerUp = new FireballPowerUp(xPos, yPos, this);
+        } else {
+            currentPowerUp = new DoubleBallPowerup(xPos, yPos, this);
         }
         currentPowerUp.activate();
     }
@@ -287,11 +300,15 @@ public class Game {
     }
 
     public void moveRacket(double cx) {
-        double x = racket.getxPos() + cx; // position de x avec les changements
+        double x = racket.getxPos() + cx; // position de x avec les changemen ts
         if (x > racket.getWidth() / 2 && x < Window.width - racket.getWidth() / 2) { // on regarde si sa depasse pas la
                                                                                      // fenetre
             racket.setxPos(x); // on definit sa nouvelle positio
         }
+    }
+
+    public void addBall(Ball ball) {
+        balls.add(ball);
     }
 
 }
