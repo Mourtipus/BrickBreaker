@@ -26,14 +26,15 @@ public class DoubleBallPowerup extends PowerUp {
 
     @Override
     public void applyEffect(Ball ball) {
-        // Appliquer l'effet à la balle : créer une nouvelle balle
-        Ball newBall = new Ball(ball.getxPos(), ball.getyPos());
-        newBall.setxPos(ball.getxPos() + 10); // Décaler la nouvelle balle sur l'axe X
-        newBall.setyPos(ball.getyPos() + 10); // Décaler la nouvelle balle sur l'axe Y
-        newBall.setxSpeed(ball.getxSpeed()); // Copier la vitesse X
-        newBall.setySpeed(ball.getySpeed()); // Copier la vitesse Y
-        newBall.setDirectionX(ball.getDirectionX()); // Copier la direction X
-        newBall.setDirectionY(ball.getDirectionY()); // Copier la direction Y
+        // appliquee l'effet à la balle : crée une nouvelle balle
+        Ball newBall = new Ball(Window.width / 2, Window.height / 2);
+
+        newBall.setxSpeed(5); // Copier la vitesse X
+        newBall.setySpeed(5);
+
+        newBall.setDirectionX(0);
+
+        newBall.setDirectionY(-5);
 
         game.addBall(newBall);
     }

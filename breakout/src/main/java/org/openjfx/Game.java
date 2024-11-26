@@ -24,7 +24,9 @@ public class Game {
     private Brick[][] bricks;
     private int score = 0;
     private PowerUp currentPowerUp;
-    private List<Ball> balls = new ArrayList<>();
+    private List<Ball> balls = new ArrayList<>(); // liste qui permet de gerer les ball qui seront en plus créee avec le
+                                                  // power up
+    private List<PowerUp> powerUps = new ArrayList<>(); // liste qui contient l'ensemble des power up qui tombent
     private List<Fireball> fireballs = new ArrayList<>();
     Ball ball = new Ball(Window.width / 2, Window.height / 2);
     Racket racket = new Racket(Window.width / 2., Window.height - 40);
@@ -77,7 +79,7 @@ public class Game {
 
                         // Récupérer le power-up de la brique détruite
                         if (brick instanceof WidthBuffBrick) {
-                            currentPowerUp = ((WidthBuffBrick) brick).getPowerUp();
+                            PowerUp powerUp = ((WidthBuffBrick) brick).getPowerUp();
                             generateRandomPowerUp(brick.getX() + (Brick.brickWidth / 2) - 10,
                                     brick.getY() + (Brick.brickHeight / 2) - 5);
                         }
@@ -123,25 +125,21 @@ public class Game {
         }
 
         // Gestion de l'application du power up
-        if (currentPowerUp != null) {
-            currentPowerUp.fall();
-            currentPowerUp.render(gc);
+        for (int i = 0; i < powerUps.size(); i++) {
+            PowerUp powerUp = powerUps.get(i);
+            powerUp.fall();
+            powerUp.render(gc);
 
-            if (currentPowerUp.ToucherRaquette(racket)) {
-                currentPowerUp.applyEffect(racket);
-                currentPowerUp.applyEffect(ball);
-                if (currentPowerUp instanceof FireballPowerUp) {
+            if (powerUp.ToucherRaquette(racket)) {
+                powerUp.applyEffect(racket);
+                powerUp.applyEffect(ball);
+                if (powerUp instanceof FireballPowerUp) {
                     launchFireball(); // Lance un fireball
                 }
-                currentPowerUp.deactivate();
-                currentPowerUp = null;
+                powerUp.deactivate();
+                powerUps.remove(i); // apres que le joueur ai ramassé le power up il est retiré de la liste
+                i--; //
             }
-
-            gc.setFill(Color.WHITE);
-            gc.fillOval(ball.getxPos(), ball.getyPos(), ball.getSize(), ball.getSize());
-
-            gc.fillRect(racket.getxPos() - racket.getWidth() / 2, racket.getyPos() - racket.getHeight() / 2,
-                    racket.getWidth(), racket.getHeight());
         }
 
         int rayon = 1;
@@ -200,16 +198,22 @@ public class Game {
 
     private void generateRandomPowerUp(double xPos, double yPos) {
         int powerUpType = random.nextInt(4);
-        if (powerUpType == 110) {
-            currentPowerUp = new SpeedDebuffPowerUp(xPos, yPos);
+        PowerUp powerUp = null;
+
+        if (powerUpType == 10) {
+            powerUp = new SpeedDebuffPowerUp(xPos, yPos);
         } else if (powerUpType == 11) {
-            currentPowerUp = new WidthBuffPowerUp(xPos, yPos);
+            powerUp = new WidthBuffPowerUp(xPos, yPos);
         } else if (powerUpType == 21) {
-            currentPowerUp = new FireballPowerUp(xPos, yPos, this);
+            powerUp = new FireballPowerUp(xPos, yPos, this);
         } else {
-            currentPowerUp = new DoubleBallPowerup(xPos, yPos, this);
+            powerUp = new DoubleBallPowerup(xPos, yPos, this);
         }
-        currentPowerUp.activate();
+
+        if (powerUp != null) {
+            powerUp.activate();
+            powerUps.add(powerUp); // Ajouter le power-up à la liste
+        }
     }
 
     private void destroyBricksInRadius(int centerRow, int centerCol, int radius) {
