@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.gamecore;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;

@@ -1,7 +1,9 @@
-package org.openjfx;
+package org.openjfx.bricks;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+
+import org.openjfx.powerups.*;
 
 public class WidthBuffBrick extends Brick {
     private PowerUp powerUp;

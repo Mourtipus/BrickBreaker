@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.menus;
 
 
 import javafx.animation.ScaleTransition;
@@ -14,6 +14,10 @@ import javafx.util.Duration;
 
 import java.io.File;
 import java.io.IOException;
+
+import org.openjfx.*;
+import org.openjfx.level.*;
+import org.openjfx.gamecore.*;
 
 public class Selecteur {
 

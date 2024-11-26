@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.menus;
 
 import javafx.animation.ScaleTransition;
 import javafx.geometry.Pos;
@@ -8,10 +8,10 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
-import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import org.openjfx.*;
 
 public class Menu {
 

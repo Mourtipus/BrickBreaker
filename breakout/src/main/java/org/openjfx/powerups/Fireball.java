@@ -1,7 +1,14 @@
-package org.openjfx;
+package org.openjfx.powerups;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+
+
+import org.openjfx.bricks.*;
+import org.openjfx.powerups.*;
+import org.openjfx.*;
+import org.openjfx.level.*;
+import org.openjfx.gamecore.*;
 
 public class Fireball {
     private double xPos;

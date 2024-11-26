@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.menus;
 
 import javafx.animation.ScaleTransition;
 import javafx.geometry.Pos;
@@ -10,6 +10,10 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+
+
+import org.openjfx.*;
+import org.openjfx.gamecore.*;
 
 public class LvlEnd {
     private Game currentGame;
