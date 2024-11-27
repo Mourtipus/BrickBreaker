@@ -1,7 +1,9 @@
-package org.openjfx;
+package org.openjfx.powerups;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+
+import org.openjfx.gamecore.*;
 
 public class WidthBuffPowerUp extends PowerUp {
     private long activationTime; // Temps d'activation

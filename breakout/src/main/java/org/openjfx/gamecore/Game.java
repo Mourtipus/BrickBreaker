@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.gamecore;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.MouseEvent;
@@ -8,7 +8,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import java.awt.datatransfer.FlavorEvent;
+import org.openjfx.bricks.*;
+import org.openjfx.powerups.*;
+import org.openjfx.*;
+import org.openjfx.level.*;
 
 /**
  * Classe qui représente une partie de jeu
@@ -267,7 +270,7 @@ public class Game {
         saveManager.saveScore();
     }
 
-    Level getLevel() {
+    public Level getLevel() {
         return level;
     }
 

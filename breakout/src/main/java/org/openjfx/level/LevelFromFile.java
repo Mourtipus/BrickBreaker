@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.level;
 
 import java.io.File;
 import java.io.IOException;
@@ -7,8 +7,10 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Random;
 
-import static org.openjfx.Brick.brickHeight;
-import static org.openjfx.Brick.brickWidth;
+import static org.openjfx.bricks.Brick.brickWidth;
+import static org.openjfx.bricks.Brick.brickHeight;
+
+import org.openjfx.bricks.*;
 
 public class LevelFromFile implements Level {
 

@@ -1,9 +1,7 @@
-package org.openjfx;
+package org.openjfx.level;
 import java.util.Random;
 
-
-import static org.openjfx.Brick.brickHeight;
-import static org.openjfx.Brick.brickWidth;
+import org.openjfx.bricks.*;
 
 public class BasicLevel implements Level {
     //c'est le niveaux par defaut, pourra devenir notre niveau #1
@@ -24,8 +22,8 @@ public class BasicLevel implements Level {
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
                 int type = random.nextInt(2);
-                double brickX = j * (brickWidth + 5);
-                double brickY = i * (brickHeight + 5);
+                double brickX = j * (Brick.brickWidth + 5);
+                double brickY = i * (Brick.brickHeight + 5);
                 if (random.nextDouble()<powerUpProba) {  
                     bricks[i][j] = new WidthBuffBrick(brickX, brickY); // àa c'est un test voir                                                                      
                 } 

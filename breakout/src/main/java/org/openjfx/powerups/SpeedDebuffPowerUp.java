@@ -1,7 +1,9 @@
-package org.openjfx;
+package org.openjfx.powerups;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+
+import org.openjfx.gamecore.*;
 
 public class SpeedDebuffPowerUp extends PowerUp {
     private static final double Reduction = 10000; // Valeur à diminuer de la vitesse de la balle
