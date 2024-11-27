@@ -21,7 +21,7 @@ public class DoubleBallPowerup extends PowerUp {
 
     @Override
     public void applyEffect(Racket racket) {
-        // Pour ce power-up, nous n'appliquons pas d'effet direct au racket
+
     }
 
     @Override

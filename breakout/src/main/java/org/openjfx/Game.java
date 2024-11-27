@@ -154,27 +154,52 @@ public class Game {
             for (int j = 0; j < brickRows; j++) {
                 for (int k = 0; k < brickCols; k++) {
                     Brick brick = bricks[j][k];
-                    if (!brick.isDestroyed() &&
+                    if (brick != null && !brick.isDestroyed() &&
                             fireball.getxPos() + fireball.getSize() >= brick.getX() &&
                             fireball.getxPos() <= brick.getX() + brick.getWidth() &&
                             fireball.getyPos() + fireball.getSize() >= brick.getY() &&
                             fireball.getyPos() <= brick.getY() + brick.getHeight()) {
 
-                        brick.destroy(); // Détruire la brique
-                        score += 10; // Augmenter le score
+                        if (brick instanceof WidthBuffBrick) {
+                            generateRandomPowerUp(brick.getX() + (Brick.brickWidth / 2) - 10,
+                                    brick.getY() + (Brick.brickHeight / 2) - 5);
+                        }
+
+                        brick.destroy();
+                        score += 10;
+
+                        // Si la brique est une brique explosive, appliquer l'explosion
+                        if (brick instanceof ExplosiveBrick) {
+                            ExplosiveBrick explosiveBrick = (ExplosiveBrick) brick;
+                            destroyBricksInRadius(j, k, explosiveBrick.getRadius());
+                        }
+
+                        // Détruire les briques voisines dans le rayon
                         for (int ligne = Math.max(0, j - rayon); ligne <= Math.min(brickRows - 1, j + rayon); ligne++) {
                             for (int col = Math.max(0, k - rayon); col <= Math.min(brickCols - 1, k + rayon); col++) {
                                 Brick briqueAutour = bricks[ligne][col];
-                                if (!briqueAutour.isDestroyed()) {
+                                if (briqueAutour != null && !briqueAutour.isDestroyed()) {
+
+                                    if (briqueAutour instanceof WidthBuffBrick) {
+                                        generateRandomPowerUp(
+                                                briqueAutour.getX() + (Brick.brickWidth / 2) - 10,
+                                                briqueAutour.getY() + (Brick.brickHeight / 2) - 5);
+                                    }
+
                                     briqueAutour.destroy();
                                     score += 10;
+
+                                    if (briqueAutour instanceof ExplosiveBrick) {
+                                        ExplosiveBrick explosiveAutour = (ExplosiveBrick) briqueAutour;
+                                        destroyBricksInRadius(ligne, col, explosiveAutour.getRadius());
+                                    }
                                 }
                             }
                         }
 
                         fireball.deactivate();
                         fireballs.remove(i);
-                        i--;
+                        i--; // Réduire l'index car la liste a été modifiée
                         break;
                     }
                 }
@@ -200,11 +225,11 @@ public class Game {
         int powerUpType = random.nextInt(4);
         PowerUp powerUp = null;
 
-        if (powerUpType == 10) {
+        if (powerUpType == 0) {
             powerUp = new SpeedDebuffPowerUp(xPos, yPos);
-        } else if (powerUpType == 11) {
+        } else if (powerUpType == 1) {
             powerUp = new WidthBuffPowerUp(xPos, yPos);
-        } else if (powerUpType == 21) {
+        } else if (powerUpType == 2) {
             powerUp = new FireballPowerUp(xPos, yPos, this);
         } else {
             powerUp = new DoubleBallPowerup(xPos, yPos, this);
@@ -221,8 +246,22 @@ public class Game {
             for (int col = Math.max(0, centerCol - radius); col <= Math.min(brickCols - 1, centerCol + radius); col++) {
                 Brick brick = bricks[row][col];
                 if (brick != null && !brick.isDestroyed()) {
+                    // Détruire la brique
                     brick.destroy();
                     score += 10;
+
+                    // Vérifier si la brique est une brique spéciale pour générer un power-up
+                    if (brick instanceof WidthBuffBrick) {
+                        generateRandomPowerUp(
+                                brick.getX() + (Brick.brickWidth / 2) - 10,
+                                brick.getY() + (Brick.brickHeight / 2) - 5);
+                    }
+
+                    // Si la brique est explosive, déclencher son effet d'explosion
+                    if (brick instanceof ExplosiveBrick) {
+                        ExplosiveBrick explosiveBrick = (ExplosiveBrick) brick;
+                        destroyBricksInRadius(row, col, explosiveBrick.getRadius());
+                    }
                 }
             }
         }
