@@ -46,6 +46,8 @@ public class LevelFromFile implements Level {
                     bricks[i][j] = new WidthBuffBrick(brickX, brickY); // Brique avec power-up
                 } else if (digit == '2') {
                     bricks[i][j] = new HardBrick(brickX, brickY); // Brique dure
+                } else if (digit == '3') {
+                    bricks[i][j] = new UnbreakableBrick(brickX, brickY); // Brique incassable
                 }
             }
         }

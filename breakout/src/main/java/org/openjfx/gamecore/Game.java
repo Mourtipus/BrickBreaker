@@ -63,6 +63,9 @@ public class Game {
 
                     // Inverser la direction de la balle en Y et détruire la brique
                     ball.invertDirectionY();
+                    if (brick instanceof UnbreakableBrick) {
+                        continue;
+                    }
                     if (brick instanceof HardBrick) {
                         ((HardBrick)brick).hit();
                     }
@@ -241,8 +244,7 @@ public class Game {
         boolean flag = true;
         for (int i = 0; i < bricks.length; i++) {
             for (int j = 0; j < bricks[i].length; j++) {
-                if (bricks[i][j] != null) {
-                    if (!bricks[i][j].isDestroyed()) {
+                if (bricks[i][j] != null && !bricks[i][j].isDestroyed() && !(bricks[i][j] instanceof UnbreakableBrick)) {
                         flag = false;
                         break;
                     }
@@ -250,7 +252,6 @@ public class Game {
                 }
 
             }
-        }
         return flag;
     }
 

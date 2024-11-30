@@ -27,7 +27,7 @@ public class Menu {
     public void showMenu() {
         
         VBox mainLayout = new VBox(20);        
-        mainLayout.setStyle("-fx-background-color: linear-gradient(to bottom, #ffcc00, #ff6600); -fx-padding: 20; -fx-alignment: center;");
+        mainLayout.setStyle("-fx-background-image: url('file:src/main/resources/org/openjfx/image/throne.jpg');" +"-fx-background-size: cover;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
                 
         // Titre
         Label title = new Label("BREAKOUT");
