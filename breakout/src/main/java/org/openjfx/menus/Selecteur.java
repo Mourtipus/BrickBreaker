@@ -33,7 +33,7 @@ public class Selecteur {
        
         VBox mainLayout = new VBox(30); 
         mainLayout.setAlignment(Pos.CENTER); 
-        mainLayout.setStyle("-fx-background-image: url('file:src/main/java/org/openjfx/image/biblio.jpg');" +"-fx-background-size: cover;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");    
+        mainLayout.setStyle("-fx-background-image: url('file:src/main/resources/org/openjfx/image/biblio.jpg');" +"-fx-background-size: cover;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");    
         
         Label title = new Label("Select level");
         title.setStyle("-fx-font-size: 36px; -fx-text-fill: white;");
@@ -50,17 +50,17 @@ public class Selecteur {
         row3.setAlignment(Pos.CENTER);
     
         
-        LevelButton(row1, "Level 1", "src/main/java/org/openjfx/customLevel/level1.txt");
-        LevelButton(row1, "Level 2", "src/main/java/org/openjfx/customLevel/level2.txt");
-        LevelButton(row1, "Level 3", "src/main/java/org/openjfx/customLevel/level3.txt");
+        LevelButton(row1, "Level 1", "src/main/resources/org/openjfx/customLevel/level1.txt");
+        LevelButton(row1, "Level 2", "src/main/resources/org/openjfx/customLevel/level2.txt");
+        LevelButton(row1, "Level 3", "src/main/resources/org/openjfx/customLevel/level3.txt");
     
-        LevelButton(row2, "Level 4", "src/main/java/org/openjfx/customLevel/level4.txt");
-        LevelButton(row2, "Level 5", "src/main/java/org/openjfx/customLevel/level5.txt");
-        LevelButton(row2, "Level 6", "src/main/java/org/openjfx/customLevel/level6.txt");
+        LevelButton(row2, "Level 4", "src/main/resources/org/openjfx/customLevel/level4.txt");
+        LevelButton(row2, "Level 5", "src/main/resources/org/openjfx/customLevel/level5.txt");
+        LevelButton(row2, "Level 6", "src/main/resources/org/openjfx/customLevel/level6.txt");
     
-        LevelButton(row3, "Level 7", "src/main/java/org/openjfx/customLevel/level7.txt");
-        LevelButton(row3, "Level 8", "src/main/java/org/openjfx/customLevel/level8.txt");
-        LevelButton(row3, "Level 9", "src/main/java/org/openjfx/customLevel/level9.txt");
+        LevelButton(row3, "Level 7", "src/main/resources/org/openjfx/customLevel/level7.txt");
+        LevelButton(row3, "Level 8", "src/main/resources/org/openjfx/customLevel/level8.txt");
+        LevelButton(row3, "Level 9", "src/main/resources/org/openjfx/customLevel/level9.txt");
     
         mainLayout.getChildren().addAll(row1, row2, row3);
     
