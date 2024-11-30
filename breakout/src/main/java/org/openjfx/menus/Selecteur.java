@@ -33,8 +33,7 @@ public class Selecteur {
        
         VBox mainLayout = new VBox(30); 
         mainLayout.setAlignment(Pos.CENTER); 
-        mainLayout.setStyle("-fx-background-color: linear-gradient(to bottom, #ffcc00, #ff6600);"); 
-    
+        mainLayout.setStyle("-fx-background-image: url('file:src/main/java/org/openjfx/image/biblio.jpg');" +"-fx-background-size: cover;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");    
         
         Label title = new Label("Select level");
         title.setStyle("-fx-font-size: 36px; -fx-text-fill: white;");
