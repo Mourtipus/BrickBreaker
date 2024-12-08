@@ -225,6 +225,10 @@ public class Game {
         }
     }
 
+    public void handleMouseClick(MouseEvent mouseEvent) {
+        launchBall();
+    }
+
     public boolean isOver() {
         return over;
     }

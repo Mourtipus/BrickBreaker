@@ -55,6 +55,7 @@ public class BreakOut extends Application {
 
         // Prise en charge des evenements de clics de la souris
 		canvas.setOnMouseMoved(mouseEvent -> currentGame.handleMouseMovementInput(mouseEvent));
+        canvas.setOnMouseClicked(mouseEvent -> currentGame.handleMouseClick(mouseEvent));
         //Prise en charge des evenement lier au clavier
         fenetre.addEventHandler(KeyEvent.KEY_PRESSED, this::toucheEnfoncer);
         fenetre.addEventHandler(KeyEvent.KEY_RELEASED, this::toucheRelacher);
