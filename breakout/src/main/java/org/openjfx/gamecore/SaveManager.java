@@ -22,8 +22,6 @@ public class SaveManager {
     private Game game;
     Gson gson = new Gson();
     DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
-
-    String saveFilePath = "scores.json";
     
     /**
      * @param game partie de jeu à sauvegarder
@@ -34,6 +32,9 @@ public class SaveManager {
 
     public void saveProgression() {
         
+        LocalDateTime now = LocalDateTime.now();
+        
+
     }
 
     public void loadProgression() {
@@ -108,7 +109,7 @@ public class SaveManager {
         }
     }
 
-    // classe qui est la structure d'un score, necessaire pour enregistrer les scores avec gson
+    /**Classe qui est la structure d'un score dans le fichier json, necessaire pour enregistrer les scores avec gson*/
     private class ScoreStructure {
         private String date;
         private int score;
@@ -116,6 +117,18 @@ public class SaveManager {
         ScoreStructure(String date, int score) {
             this.date = date;
             this.score = score;
+        }
+    }
+
+    private class ProgressionSaveStructure {
+        private String playerName;
+        private int currentLevel;
+        private String lastConnectionDate;
+
+        ProgressionSaveStructure(String playerName, int currentLevel, String lastConnectionDate) {
+            this.playerName = playerName;
+            this.currentLevel = currentLevel;
+            this.lastConnectionDate = lastConnectionDate;
         }
     }
 }
