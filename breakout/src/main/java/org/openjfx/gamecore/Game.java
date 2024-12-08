@@ -55,7 +55,7 @@ public class Game {
         } else {
             racket.placeBallOnTop(ball);
             ball.setyPos(ball.getyPos()-1); // déplace légerement la balle au dessus de la raquette
-            ball.setxPos(racket.getxPos());
+            ball.setxPos(racket.getxPos()-ball.getSize()/2);
         }
 
         // Dessiner et vérifier les collisions des briques
