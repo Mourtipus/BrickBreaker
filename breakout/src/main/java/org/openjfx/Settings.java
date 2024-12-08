@@ -14,20 +14,17 @@ import javafx.scene.media.MediaPlayer;
 public class Settings {
 
     private Stage fenetre;
-    private BreakOut gameApp;
-    private MediaPlayer mediaPlayer;  // MediaPlayer pour la musique
-    private double musicVolume = 0.5; // Volume par défaut de la musique
-    private double soundEffectsVolume = 0.5;  // Volume par défaut des effets sonores
+    private BreakOut gameApp; 
+    private Audio audio;
+    
 
 
-    public Settings(Stage fenetre, BreakOut gameApp) {
+    public Settings(Stage fenetre, BreakOut gameApp, Audio audio) {
         this.fenetre = fenetre;
         this.gameApp = gameApp;
-        String path = getClass().getResource("/musique/fond1.mp3").toExternalForm();
-        Media media = new Media(path);  // Remplacer par le bon chemin
-        this.mediaPlayer = new MediaPlayer(media);
-        mediaPlayer.setVolume(musicVolume);  // Initialiser le volume
-        mediaPlayer.play();
+        this.audio = audio;
+        audio.setMusicVolume(audio.getMusicVolume());
+        this.audio.playMusic("/musique/fond1.mp3");
     }
 
     public void showSettings() {
@@ -41,15 +38,15 @@ public class Settings {
         settingsLayout.getChildren().add(title);
 
         // Ajouter les paramètres de son
-        SonMusique sonMusique = new SonMusique(mediaPlayer);
-        SonEffets sonEffets = new SonEffets();
+        SonMusique sonMusique = new SonMusique(audio);
+        SonEffets sonEffets = new SonEffets(audio);  //à faire
 
         settingsLayout.getChildren().addAll(sonMusique.getControls(), sonEffets.getControls());
 
         // Bouton pour revenir au menu principal
         Button backButton = Menu.StyleBoutton("Retour");
         backButton.setOnAction(e -> {
-            Menu menu = new Menu(fenetre, gameApp);
+            Menu menu = new Menu(fenetre, gameApp, audio);
             menu.showMenu();
         });
 

@@ -66,6 +66,7 @@ public class Game {
                     else{
                         brick.destroy();
                         score += 10; // Augmenter le score
+                        Audio.getInstance().playSoundEffect("/musique/pop.mp3");
 
                     }
                     // Récupérer le power-up de la brique détruite

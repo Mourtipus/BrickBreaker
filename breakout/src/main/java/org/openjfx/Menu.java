@@ -17,10 +17,13 @@ public class Menu {
 
     private Stage fenetre;
     private BreakOut gameApp; 
+    private Audio audioManager;
 
-    public Menu(Stage fenetre, BreakOut gameApp) {
+    public Menu(Stage fenetre, BreakOut gameApp, Audio audioManager) {
         this.fenetre = fenetre;
         this.gameApp = gameApp;
+        this.audioManager = audioManager;
+        audioManager.playMusic("/musique/fond1.mp3"); // à changer
         showMenu();
     }
 
@@ -95,7 +98,7 @@ public class Menu {
 
 
     private void showSettings() {
-        Settings settings = new Settings(fenetre, gameApp);
+        Settings settings = new Settings(fenetre, gameApp,audioManager);
         settings.showSettings();
     }
 }
