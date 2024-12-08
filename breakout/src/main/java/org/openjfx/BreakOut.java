@@ -31,14 +31,19 @@ public class BreakOut extends Application {
 
     @Override
     public void start(Stage stage) {
+        Audio audioManager = new Audio();
         this.fenetre = stage;
         window = new Window();
+        audioManager = new Audio();
+        audioManager.playMusic("/musique/fond1.mp3");
+
 
         // Afficher le menu
         
-        menu = new Menu(fenetre, this);
+        menu = new Menu(fenetre, this, audioManager);
         
     }
+    
 
     //code pour le choix du type de niveau
     public void startGame(Game currentGame) {
