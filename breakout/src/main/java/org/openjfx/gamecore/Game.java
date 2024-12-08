@@ -1,6 +1,8 @@
 package org.openjfx.gamecore;
 
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 
@@ -28,11 +30,14 @@ public class Game {
     private int score = 0;
     private PowerUp currentPowerUp;
     private List<Fireball> fireballs = new ArrayList<>();
-    Ball ball = new Ball(Window.width / 2, Window.height / 2);
     Racket racket = new Racket(Window.width / 2., Window.height - 40);
+    Ball ball = new Ball(100 ,100);
     SaveManager saveManager = new SaveManager(this);
+
     Random random = new Random();
     private Level level;
+    
+    private boolean ballLaunched = false;
 
     // Initialisation de la partie
     public Game(Level level) {
@@ -45,7 +50,13 @@ public class Game {
 
         gc.fillText("Score: " + score, Window.width / 2, Window.height / 2);
 
-        ball.move();
+        if(ballLaunched) {
+            ball.move();
+        } else {
+            racket.placeBallOnTop(ball);
+            ball.setyPos(ball.getyPos()-1); // déplace légerement la balle au dessus de la raquette
+            ball.setxPos(racket.getxPos());
+        }
 
         // Dessiner et vérifier les collisions des briques
         for (int i = 0; i < bricks.length; i++) {
@@ -220,6 +231,10 @@ public class Game {
 
     public void setOver(boolean over) {
         this.over = over;
+    }
+
+    public void launchBall() {
+        ballLaunched = true;
     }
 
     public void resetGame() {
