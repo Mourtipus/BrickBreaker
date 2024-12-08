@@ -30,3 +30,4 @@ breakout/bin/main/org/openjfx/BreakOut.class
 
 # ignore le fichier de sauvegarde des scores
 breakout/scores.json
+breakout/save.json

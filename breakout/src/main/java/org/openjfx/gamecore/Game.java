@@ -259,14 +259,6 @@ public class Game {
         saveManager.saveProgression();
     }
 
-    /**
-     * Charge une partie depuis un fichier de sauvegarde
-     * 
-     */
-    public void loadProgression() {
-        saveManager.loadProgression();
-    }
-
     public void saveScore() {
         saveManager.saveScore();
     }

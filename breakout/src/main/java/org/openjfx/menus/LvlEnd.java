@@ -11,6 +11,7 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.text.NumberFormat.Style;
 
 import org.openjfx.*;
 import org.openjfx.gamecore.*;
@@ -65,6 +66,12 @@ public class LvlEnd {
                 saveScoreButton.setDisable(true);
                 currentGame.saveScore();
             });
+
+            Button saveProgressionButton = StyleBoutton("Sauvegarder la progression");
+            saveProgressionButton.setOnAction(e -> {
+                saveProgressionButton.setDisable(true);
+                currentGame.saveProgression();
+            });
         
 
             Button menuButton = StyleBoutton("Menu");
@@ -75,7 +82,11 @@ public class LvlEnd {
             Button rePlayButton = StyleBoutton("Rejouer");
             rePlayButton.setOnAction(e -> gameApp.startGame(new Game(currentGame.getLevel())));
 
-            buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton ,menuButton);
+            buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton);
+            if(currentGame.victoire()) {
+                buttonLayout.getChildren().add(saveProgressionButton);
+            }
+            buttonLayout.getChildren().add(menuButton);
 
             endLayout.getChildren().addAll(textLayout, buttonLayout);
 

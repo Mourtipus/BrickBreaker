@@ -33,11 +33,27 @@ public class SaveManager {
     public void saveProgression() {
         
         LocalDateTime now = LocalDateTime.now();
-        
+
+        ArrayList<Save> saves = new ArrayList<>();
+
+        // TODO gerer currentlevel
+        saves.add(new Save("player", 10, now.format(dateTimeFormatter)));
+
+        createNewJsonFile("save.json", saves);
 
     }
 
-    public void loadProgression() {
+    public static Save loadProgression(){
+
+        try (FileReader reader = new FileReader("save.json")) {
+                                            
+            Type listType = TypeToken.getParameterized(ArrayList.class, Save.class).getType();
+            ArrayList<Save> dataInFile = new Gson().fromJson(reader, listType);
+            return dataInFile.get(0);
+        
+        } catch (IOException e) {
+            throw new RuntimeException("Fichier ilisible", e);
+        }
 
     }
 
@@ -120,12 +136,12 @@ public class SaveManager {
         }
     }
 
-    private class ProgressionSaveStructure {
-        private String playerName;
-        private int currentLevel;
-        private String lastConnectionDate;
+    public class Save {
+        public String playerName;
+        public int currentLevel;
+        public String lastConnectionDate;
 
-        ProgressionSaveStructure(String playerName, int currentLevel, String lastConnectionDate) {
+        Save(String playerName, int currentLevel, String lastConnectionDate) {
             this.playerName = playerName;
             this.currentLevel = currentLevel;
             this.lastConnectionDate = lastConnectionDate;

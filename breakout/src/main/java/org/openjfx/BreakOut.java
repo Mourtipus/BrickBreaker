@@ -27,15 +27,22 @@ public class BreakOut extends Application {
     private boolean toucheDroite = false;
     private final double vitesseRaquette = 7;
 
-
+    private SaveManager.Save currentSave;
 
     @Override
     public void start(Stage stage) {
         this.fenetre = stage;
         window = new Window();
 
-        // Afficher le menu
         
+        try {
+            currentSave = SaveManager.loadProgression();
+        }
+        catch(RuntimeException e) {
+
+        }
+
+        // Afficher le menu
         menu = new Menu(fenetre, this);
         
     }
@@ -63,6 +70,7 @@ public class BreakOut extends Application {
         gameLoop.setCycleCount(Timeline.INDEFINITE);
 
         window.setupStage(fenetre, canvas);
+
 
         gameLoop.play();
     }
@@ -124,6 +132,13 @@ public class BreakOut extends Application {
 
     public static void main(String[] args) {
         launch(args);
+    }
+
+    public SaveManager.Save getCurrentSave() {
+        return currentSave;
+    }
+    public void setCurrentSave(SaveManager.Save currentSave) {
+        this.currentSave = currentSave;
     }
 }
 

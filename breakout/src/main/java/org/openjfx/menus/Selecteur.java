@@ -50,17 +50,17 @@ public class Selecteur {
         row3.setAlignment(Pos.CENTER);
     
         
-        LevelButton(row1, "Level 1", "src/main/resources/org/openjfx/customLevel/level1.txt");
-        LevelButton(row1, "Level 2", "src/main/resources/org/openjfx/customLevel/level2.txt");
-        LevelButton(row1, "Level 3", "src/main/resources/org/openjfx/customLevel/level3.txt");
+        LevelButton(row1, "Level 1", "src/main/resources/org/openjfx/customLevel/level1.txt", 1);
+        LevelButton(row1, "Level 2", "src/main/resources/org/openjfx/customLevel/level2.txt", 2);
+        LevelButton(row1, "Level 3", "src/main/resources/org/openjfx/customLevel/level3.txt", 3);
     
-        LevelButton(row2, "Level 4", "src/main/resources/org/openjfx/customLevel/level4.txt");
-        LevelButton(row2, "Level 5", "src/main/resources/org/openjfx/customLevel/level5.txt");
-        LevelButton(row2, "Level 6", "src/main/resources/org/openjfx/customLevel/level6.txt");
+        LevelButton(row2, "Level 4", "src/main/resources/org/openjfx/customLevel/level4.txt", 4);
+        LevelButton(row2, "Level 5", "src/main/resources/org/openjfx/customLevel/level5.txt", 5);
+        LevelButton(row2, "Level 6", "src/main/resources/org/openjfx/customLevel/level6.txt", 6);
     
-        LevelButton(row3, "Level 7", "src/main/resources/org/openjfx/customLevel/level7.txt");
-        LevelButton(row3, "Level 8", "src/main/resources/org/openjfx/customLevel/level8.txt");
-        LevelButton(row3, "Level 9", "src/main/resources/org/openjfx/customLevel/level9.txt");
+        LevelButton(row3, "Level 7", "src/main/resources/org/openjfx/customLevel/level7.txt", 7);
+        LevelButton(row3, "Level 8", "src/main/resources/org/openjfx/customLevel/level8.txt", 8);
+        LevelButton(row3, "Level 9", "src/main/resources/org/openjfx/customLevel/level9.txt", 9);
     
         mainLayout.getChildren().addAll(row1, row2, row3);
     
@@ -106,7 +106,7 @@ public class Selecteur {
         }
     }
 
-    private void LevelButton(HBox row, String buttonText, String fileName) {
+    private void LevelButton(HBox row, String buttonText, String fileName, int lvlId) {
         Button levelButton = StyleBoutton(buttonText);
         levelButton.setOnAction(e -> {
             try {
@@ -120,6 +120,8 @@ public class Selecteur {
                 throw new RuntimeException(ex);
             }
         });
+        // desactive le bouton si le niveau n'a pas été atteint dans la sauvegarde
+        levelButton.setDisable(isLevelDisable(lvlId));
         row.getChildren().add(levelButton);
     }
     
@@ -167,5 +169,18 @@ public class Selecteur {
         });
 
         return button;
+    }
+
+    /** Determine si un niveau est jouable selon la progression du joueur
+     * 
+     * @return true si ce niveau a été atteint dans la sauvegarde
+     */
+    private boolean isLevelDisable(int levelId) {
+        if(gameApp.getCurrentSave() != null) {
+            return levelId > gameApp.getCurrentSave().currentLevel;
+        }
+
+        // retourne que c'est désactivé peut importe le niveau sauf le 1 car il est toujours jouable
+        return levelId != 1;
     }
 }

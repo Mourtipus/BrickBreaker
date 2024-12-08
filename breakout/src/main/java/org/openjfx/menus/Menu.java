@@ -39,7 +39,6 @@ public class Menu {
 
         Button playButton = StyleBoutton("Jouer");
         playButton.setOnAction(e -> LevelSelector()); 
-        
 
         Button settingsButton =  StyleBoutton("Paramètres");
         settingsButton.setOnAction(e -> showSettings());
