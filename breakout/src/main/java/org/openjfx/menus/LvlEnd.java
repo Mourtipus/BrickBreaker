@@ -106,7 +106,7 @@ public class LvlEnd {
 
                 VBox endLayout = new VBox(20);
                 endLayout.setStyle(
-                        "-fx-background-color: linear-gradient(to bottom, #ffcc00, #ff6600); -fx-padding: 20; -fx-alignment: center;");
+                        "-fx-background-image: url('file:src/main/resources/org/openjfx/image/biblio.jpg');" +"-fx-background-size: cover;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
 
                 // Text
                 VBox textLayout = new VBox(30);

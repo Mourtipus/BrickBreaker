@@ -99,7 +99,7 @@ public class Selecteur {
         );
         File selectedFile = fileChooser.showOpenDialog(fenetre);
         try {
-            LevelFromFile newLevel = new LevelFromFile(selectedFile);
+            LevelFromFile newLevel = new LevelFromFile(selectedFile,false);
             gameApp.startGame(new Game(newLevel));
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -114,7 +114,7 @@ public class Selecteur {
                 if (!fileChooser.exists()) {
                     throw new IOException("Fichier non trouvé : " + fileName);
                 }
-                LevelFromFile level = new LevelFromFile(fileChooser);
+                LevelFromFile level = new LevelFromFile(fileChooser,false);
                 gameApp.startGame(new Game(level));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
