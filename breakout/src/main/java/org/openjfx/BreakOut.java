@@ -179,19 +179,21 @@ public class BreakOut extends Application {
 
     private void toucheEnfoncer(KeyEvent event) {
         switch (event.getCode()) {
-            case LEFT -> {toucheGauche = true; toucheGauche2=true; }
-            case RIGHT -> {toucheDroite = true; toucheDroite2=true;}
-            case Q -> {toucheGauche = true; toucheGauche1=true; }      
-            case D -> {toucheDroite = true; toucheDroite1=true;}     
+                    case LEFT -> {toucheGauche = true; toucheGauche2=true; }
+                    case RIGHT -> {toucheDroite = true; toucheDroite2=true;}
+                    case Q -> {toucheGauche = true; toucheGauche1=true; }      
+                    case D -> {toucheDroite = true; toucheDroite1=true;}
+                    default -> throw new IllegalArgumentException("Unexpected value: " + event.getCode());     
         }
     }
 
     private void toucheRelacher(KeyEvent event) {
         switch (event.getCode()) {
-            case LEFT -> {toucheGauche = false; toucheGauche2=false; }
-            case RIGHT -> {toucheDroite = false; toucheDroite2=false;}
-            case Q -> {toucheGauche = false; toucheGauche1=false; }      
-            case D -> {toucheDroite = false; toucheDroite1=false;}     
+                    case LEFT -> {toucheGauche = false; toucheGauche2=false; }
+                    case RIGHT -> {toucheDroite = false; toucheDroite2=false;}
+                    case Q -> {toucheGauche = false; toucheGauche1=false; }      
+                    case D -> {toucheDroite = false; toucheDroite1=false;}
+                    default -> throw new IllegalArgumentException("Unexpected value: " + event.getCode());     
         }
     }
 
