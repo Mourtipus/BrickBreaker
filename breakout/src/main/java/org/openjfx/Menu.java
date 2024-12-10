@@ -45,7 +45,7 @@ public class Menu {
         settingsButton.setOnAction(e -> showSettings());
         
         Button multiButton = StyleBoutton("Multijoueur");
-        multiButton.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 5)),new GameMulti(new BasicLevel(12, 5))));
+        multiButton.setOnAction(e -> LevelSelectorMulti());
 
         Button exitButton = StyleBoutton("Quitter");
         exitButton.setOnAction(e -> fenetre.close());
@@ -92,6 +92,11 @@ public class Menu {
     private void LevelSelector() {
         Selecteur selecteur = new Selecteur(fenetre, gameApp);
         selecteur.showSelecteur();  
+    }
+
+    private void LevelSelectorMulti(){
+        SelecteurMulti selecteur = new SelecteurMulti(fenetre, gameApp);
+        selecteur.showSelecteur();
     }
 
 
