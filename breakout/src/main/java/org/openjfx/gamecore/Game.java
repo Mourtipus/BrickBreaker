@@ -148,7 +148,7 @@ public class Game {
             for (int j = 0; j < brickRows; j++) {
                 for (int k = 0; k < brickCols; k++) {
                     Brick brick = bricks[j][k];
-                    if (!brick.isDestroyed() &&
+                    if (brick!=null && !brick.isDestroyed() &&
                             fireball.getxPos() + fireball.getSize() >= brick.getX() &&
                             fireball.getxPos() <= brick.getX() + brick.getWidth() &&
                             fireball.getyPos() + fireball.getSize() >= brick.getY() &&
