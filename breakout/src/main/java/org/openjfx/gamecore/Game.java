@@ -26,10 +26,13 @@ public class Game {
                                                   // power up
     private List<PowerUp> powerUps = new ArrayList<>(); // liste qui contient l'ensemble des power up qui tombent
     private List<Fireball> fireballs = new ArrayList<>();
+    private List<Laser> lasers = new ArrayList<>();
     Ball ball = new Ball(Window.width / 2, Window.height / 2);
     Racket racket = new Racket(Window.width / 2., Window.height - 40);
     SaveManager saveManager = new SaveManager(this);
     Random random = new Random();
+    private int frameCounter = 0;
+
     private Level level;
 
     // Initialisation de la partie
@@ -41,6 +44,14 @@ public class Game {
 
     // Code exécuté plusieurs fois par seconde
     public void run(GraphicsContext gc) {
+        frameCounter++;
+
+        if (racket.isLaserMode()) {
+            List<Laser> newLasers = racket.shootLasers(frameCounter);
+            if (newLasers != null && !newLasers.isEmpty()) { // Vérifie que les lasers existent
+                lasers.addAll(newLasers);
+            }
+        }
 
         gc.fillText("Score: " + score, Window.width / 2, Window.height / 2);
 
@@ -72,10 +83,10 @@ public class Game {
                             destroyBricksInRadius(i, j, explosiveBrick.getRadius());
                         } else {
                             brick.destroy();
-                            score += 10; // Augmenter le score
+                            score += 10; // augmenter le score
                         }
 
-                        // Récupérer le power-up de la brique détruite
+                        // récupérer le power-up de la brique détruite
                         if (brick instanceof WidthBuffBrick) {
                             PowerUp powerUp = ((WidthBuffBrick) brick).getPowerUp();
                             generateRandomPowerUp(brick.getX() + (Brick.brickWidth / 2) - 10,
@@ -138,6 +149,7 @@ public class Game {
                 powerUps.remove(i); // apres que le joueur ai ramassé le power up il est retiré de la liste
                 i--; //
             }
+
         }
 
         int rayon = 1;
@@ -207,6 +219,50 @@ public class Game {
             }
         }
 
+        // Déplacer et dessiner les lasers
+        for (int i = 0; i < lasers.size(); i++) {
+            Laser laser = lasers.get(i);
+            laser.move();
+            laser.render(gc);
+
+            // Vérifier les collisions avec les briques
+            for (int row = 0; row < bricks.length; row++) {
+                for (int col = 0; col < bricks[row].length; col++) {
+                    Brick brick = bricks[row][col];
+                    if (brick != null && !brick.isDestroyed() && laser.isCollidingBrick(brick)) {
+                        if (brick instanceof WidthBuffBrick) {
+                            generateRandomPowerUp(brick.getX() + (Brick.brickWidth / 2) - 10,
+                                    brick.getY() + (Brick.brickHeight / 2) - 5);
+                        }
+                        if (brick instanceof HardBrick) {
+                            ((HardBrick) brick).hit();
+                        }
+                        // Si la brique est une brique explosive, appliquer l'explosion
+                        if (brick instanceof ExplosiveBrick) {
+                            ExplosiveBrick explosiveBrick = (ExplosiveBrick) brick;
+                            destroyBricksInRadius(row, col, explosiveBrick.getRadius());
+                        }
+
+                        brick.destroy();
+                        score += 10;
+
+                        lasers.remove(i);
+                        i--;
+                        break;
+                    }
+                }
+            }
+
+            // Retirer les lasers hors écran
+            if (laser.isOutOfScreen()) {
+                lasers.remove(i);
+                i--;
+            }
+        }
+
+        // Mise à jour de la raquette
+        racket.update();
+
         // Dessiner la balle et la raquette
         for (Ball b : balls) {
             gc.setFill(Color.WHITE);
@@ -226,14 +282,15 @@ public class Game {
         int powerUpType = random.nextInt(4);
         PowerUp powerUp = null;
 
-        if (powerUpType == 0) {
+        if (powerUpType == 10) {
             powerUp = new SpeedDebuffPowerUp(xPos, yPos);
-        } else if (powerUpType == 1) {
-            powerUp = new WidthBuffPowerUp(xPos, yPos);
-        } else if (powerUpType == 2) {
+        } else if (powerUpType == 11) {
+
+            powerUp = new DoubleBallPowerup(xPos, yPos, this);
+        } else if (powerUpType == 12) {
             powerUp = new FireballPowerUp(xPos, yPos, this);
         } else {
-            powerUp = new DoubleBallPowerup(xPos, yPos, this);
+            powerUp = new LaserPowerUp(xPos, yPos, this);
         }
 
         if (powerUp != null) {

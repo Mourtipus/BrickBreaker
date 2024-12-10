@@ -1,0 +1,30 @@
+package org.openjfx;
+
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+
+public class LaserPowerUp extends PowerUp {
+    private Game game;
+    private int duration = 500; // Durée en frames
+
+    public LaserPowerUp(double xPos, double yPos, Game game) {
+        super(xPos, yPos);
+        this.game = game;
+    }
+
+    @Override
+    protected void draw(GraphicsContext gc) {
+        gc.setFill(Color.BLUE);
+        gc.fillRect(getxPos(), getyPos(), 20, 10);
+    }
+
+    @Override
+    public void applyEffect(Racket racket) {
+        racket.activateLaserMode(duration); // Active le mode laser sur la raquette
+    }
+
+    @Override
+    public void applyEffect(Ball ball) {
+        // Aucun effet direct sur les balles
+    }
+}
