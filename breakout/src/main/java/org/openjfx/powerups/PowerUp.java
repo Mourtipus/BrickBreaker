@@ -62,4 +62,8 @@ public abstract class PowerUp {
         return yPos;
     }
 
+    public boolean isOutOfScreen() {
+        return getyPos() > Window.height; // Si le power-up est en bas de l'écran
+    }
+
 }

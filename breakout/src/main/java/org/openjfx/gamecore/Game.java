@@ -149,6 +149,10 @@ public class Game {
                 powerUps.remove(i); // apres que le joueur ai ramassé le power up il est retiré de la liste
                 i--; //
             }
+            if (powerUp.isOutOfScreen()) {
+                powerUps.remove(i);
+                i--; // Réduire l'indice après suppression
+            }
 
         }
 
