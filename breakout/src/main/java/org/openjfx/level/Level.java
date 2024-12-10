@@ -1,6 +1,7 @@
 package org.openjfx.level;
 
-import org.openjfx.bricks.Brick;
+
+import org.openjfx.bricks.*;
 
 public interface Level {
 

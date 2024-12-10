@@ -1,17 +1,17 @@
 package org.openjfx.gamecore;
 
-import org.openjfx.Window;
-import org.openjfx.bricks.Brick;
+import org.openjfx.*;
+import org.openjfx.bricks.*;
 
 public class Ball {
 
     private double xPos;
     private double yPos;
-    private double xSpeed = 4;
-    private double ySpeed = 4;
+    private double xSpeed = 5;
+    private double ySpeed = 5;
     private int size = 10;
 
-    private double directionX = -xSpeed;
+    private double directionX = xSpeed;
     private double directionY = ySpeed;
 
     public Ball(double xPos, double yPos) {

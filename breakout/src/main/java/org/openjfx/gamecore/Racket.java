@@ -1,4 +1,5 @@
 package org.openjfx.gamecore;
+
 import org.openjfx.*;
 
 public class Racket {
