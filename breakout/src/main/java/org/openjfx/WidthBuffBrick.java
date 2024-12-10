@@ -13,6 +13,13 @@ public class WidthBuffBrick extends Brick {
                                                                                                    // dans la
         // brique
     }
+    public WidthBuffBrick(double x, double y,boolean multi) {
+        super(x, y,multi);
+
+        this.powerUp = new WidthBuffPowerUp(x + (brickWidth / 2) - 10, y + (brickHeight / 2) - 5); // on crée un powerup
+                                                                                                   // dans la
+        // brique
+    }
 
     @Override
     public void render(GraphicsContext gc) {

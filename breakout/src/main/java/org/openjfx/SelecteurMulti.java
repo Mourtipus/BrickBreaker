@@ -46,39 +46,39 @@ public class SelecteurMulti {
     
         
         Button levelButton1 = StyleBoutton("Level 1");
-        levelButton1.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 5)),new GameMulti(new BasicLevel(12, 5))));
+        levelButton1.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 5,true)),new GameMulti(new BasicLevel(12, 5,true))));
         row1.getChildren().add(levelButton1); // on ajoute à la première ligne etc..
     
         Button levelButton2 = StyleBoutton("Level 2");
-        levelButton2.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 6)),new GameMulti(new BasicLevel(12, 6))));
+        levelButton2.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 6,true)),new GameMulti(new BasicLevel(12, 6,true))));
         row1.getChildren().add(levelButton2); 
     
         Button levelButton3 = StyleBoutton("Level 3");
-        levelButton3.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 7)),new GameMulti(new BasicLevel(12, 7))));
+        levelButton3.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 7,true)),new GameMulti(new BasicLevel(12, 7,true))));
         row1.getChildren().add(levelButton3); 
     
         Button levelButton4 = StyleBoutton("Level 4");
-        levelButton4.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 8)),new GameMulti(new BasicLevel(12, 8))));
+        levelButton4.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 8,true)),new GameMulti(new BasicLevel(12, 8,true))));
         row2.getChildren().add(levelButton4); // on ajoute à la deuxième ligne etc..
     
         Button levelButton5 = StyleBoutton("Level 5");
-        levelButton5.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 9)),new GameMulti(new BasicLevel(12, 9))));
+        levelButton5.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 9,true)),new GameMulti(new BasicLevel(12, 9,true))));
         row2.getChildren().add(levelButton5); 
     
         Button levelButton6 = StyleBoutton("Level 6");
-        levelButton6.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 10)),new GameMulti(new BasicLevel(12, 10))));
+        levelButton6.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 10,true)),new GameMulti(new BasicLevel(12, 10,true))));
         row2.getChildren().add(levelButton6); 
     
         Button levelButton7 = StyleBoutton("Level 7");
-        levelButton7.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 11)),new GameMulti(new BasicLevel(12, 11))));
+        levelButton7.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 11,true)),new GameMulti(new BasicLevel(12, 11,true))));
         row3.getChildren().add(levelButton7); // on ajoute à la troisième ligne etc..
     
         Button levelButton8 = StyleBoutton("Level 8");
-        levelButton8.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 12)),new GameMulti(new BasicLevel(12, 12))));
+        levelButton8.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 12,true)),new GameMulti(new BasicLevel(12, 12,true))));
         row3.getChildren().add(levelButton8); 
     
         Button levelButton9 = StyleBoutton("Level 9");
-        levelButton9.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 13)),new GameMulti(new BasicLevel(12, 13))));
+        levelButton9.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 13,true)),new GameMulti(new BasicLevel(12, 13,true))));
         row3.getChildren().add(levelButton9); 
     
         mainLayout.getChildren().addAll(row1, row2, row3);
@@ -118,7 +118,7 @@ public class SelecteurMulti {
         );
         File selectedFile = fileChooser.showOpenDialog(fenetre);
         try {
-            LevelFromFile newLevel = new LevelFromFile(selectedFile);
+            LevelFromFile newLevel = new LevelFromFile(selectedFile,true);
             gameApp.startGame(new GameMulti(newLevel),new GameMulti(newLevel));
         } catch (IOException e) {
             throw new RuntimeException(e);

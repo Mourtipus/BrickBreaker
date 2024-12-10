@@ -17,7 +17,7 @@ public class GameMulti {
 
     private boolean over = false;
     private final int brickRows = 5;
-    private final int brickCols = 12/2;
+    private final int brickCols = 12;
 
     // private final double brickWidth = 80;
     // private final double brickHeight = 20;
@@ -45,7 +45,7 @@ public class GameMulti {
 
         // Dessiner et vérifier les collisions des briques
         for (int i = 0; i < bricks.length; i++) {
-            for (int j = 0; j < bricks[0].length/2; j++) {
+            for (int j = 0; j < bricks[0].length; j++) {
                 Brick brick = bricks[i][j];
                 if (brick == null) {
                     continue;
@@ -224,7 +224,7 @@ public class GameMulti {
     public boolean victoire() { // si il n'y a plus de brique = victoire
         boolean flag = true;
         for (int i = 0; i < bricks.length; i++) {
-            for (int j = 0; j < bricks[i].length/2; j++) {
+            for (int j = 0; j < bricks[i].length; j++) {
                 if (bricks[i][j] != null) {
                     if (!bricks[i][j].isDestroyed()) {
                         flag = false;
