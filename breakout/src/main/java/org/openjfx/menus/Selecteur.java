@@ -103,6 +103,8 @@ public class Selecteur {
             gameApp.startGame(new Game(newLevel));
         } catch (IOException e) {
             throw new RuntimeException(e);
+        } catch (InvalidFormatException e){
+            System.err.println("Validation failed :"+ e.getMessage());
         }
     }
 
@@ -118,6 +120,8 @@ public class Selecteur {
                 gameApp.startGame(new Game(level));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
+            } catch (InvalidFormatException ex) {
+                System.err.println("Validation failed :"+ ex.getMessage());
             }
         });
         row.getChildren().add(levelButton);
