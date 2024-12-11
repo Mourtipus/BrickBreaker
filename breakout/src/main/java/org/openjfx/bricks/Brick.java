@@ -17,10 +17,17 @@ public class Brick {
             brickHeight = 20.;
     }
     public Brick(double x, double y, boolean multi){
+        
         this.x = x;
         this.y = y;
-        brickWidth = 38.1;
-        brickHeight = 20.;
+        if(multi){
+            brickWidth = 38.1;
+            brickHeight = 20.;
+        }else{
+            brickWidth = 80.8;
+            brickHeight = 20.;
+        }
+        
     }
 
     public void render(GraphicsContext gc) {

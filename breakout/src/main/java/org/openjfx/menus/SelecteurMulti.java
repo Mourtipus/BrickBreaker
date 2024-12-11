@@ -1,4 +1,5 @@
 package org.openjfx.menus;
+
 import javafx.animation.ScaleTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -17,9 +18,8 @@ import org.openjfx.*;
 import org.openjfx.level.*;
 import org.openjfx.gamecore.*;
 
-
 public class SelecteurMulti {
-   
+
     private Stage fenetre;
     private BreakOut gameApp;
 
@@ -29,49 +29,49 @@ public class SelecteurMulti {
     }
 
     public void showSelecteur() {
-       
-        VBox mainLayout = new VBox(30); 
-        mainLayout.setAlignment(Pos.CENTER); 
-        mainLayout.setStyle("-fx-background-image: url('file:src/main/resources/org/openjfx/image/biblio.jpg');" +"-fx-background-size: cover;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;"); 
-    
-        
+
+        VBox mainLayout = new VBox(30);
+        mainLayout.setAlignment(Pos.CENTER);
+        mainLayout.setStyle("-fx-background-image: url('file:src/main/resources/org/openjfx/image/biblio.jpg');"
+                + "-fx-background-size: cover;" + "-fx-background-repeat: no-repeat;"
+                + "-fx-background-position: center;");
+
         Label title = new Label("Select level");
         title.setStyle("-fx-font-size: 36px; -fx-text-fill: white;");
-        title.setAlignment(Pos.CENTER); 
-        mainLayout.getChildren().add(title); 
-    
+        title.setAlignment(Pos.CENTER);
+        mainLayout.getChildren().add(title);
+
         // Hbox c'est horizontal box pour disposer horizontalement les bouton
         HBox row1 = new HBox(20);
-        HBox row2 = new HBox(20); 
+        HBox row2 = new HBox(20);
         HBox row3 = new HBox(20);
-    
+
         row1.setAlignment(Pos.CENTER);
         row2.setAlignment(Pos.CENTER);
         row3.setAlignment(Pos.CENTER);
-    
-        
+
         LevelButton(row1, "Level 1", "src/main/resources/org/openjfx/customLevel/level1.txt");
         LevelButton(row1, "Level 2", "src/main/resources/org/openjfx/customLevel/level2.txt");
         LevelButton(row1, "Level 3", "src/main/resources/org/openjfx/customLevel/level3.txt");
-    
+
         LevelButton(row2, "Level 4", "src/main/resources/org/openjfx/customLevel/level4.txt");
         LevelButton(row2, "Level 5", "src/main/resources/org/openjfx/customLevel/level5.txt");
         LevelButton(row2, "Level 6", "src/main/resources/org/openjfx/customLevel/level6.txt");
-    
+
         LevelButton(row3, "Level 7", "src/main/resources/org/openjfx/customLevel/level7.txt");
         LevelButton(row3, "Level 8", "src/main/resources/org/openjfx/customLevel/level8.txt");
-        LevelButton(row3, "Level 9", "src/main/resources/org/openjfx/customLevel/level9.txt"); 
-    
+        LevelButton(row3, "Level 9", "src/main/resources/org/openjfx/customLevel/level9.txt");
+
         mainLayout.getChildren().addAll(row1, row2, row3);
-    
+
         Button playCustomLevelButton = StyleBoutton("Custom Level");
         playCustomLevelButton.setOnAction(event -> selectLevelAndStartGame());
-    
+
         Button helpButton = StyleBoutton("Help");
-        Label helpText = new Label("Instructions sur la customisation \n blablablablab \n blablablabalbalabalbal \n oubaevkebvkjdbskvbakzvbizvbi"); // Texte 
+        Label helpText = new Label(
+                "Instructions sur la customisation \n blablablablab \n blablablabalbalabalbal \n oubaevkebvkjdbskvbakzvbizvbi"); // Texte
         helpText.setStyle("-fx-text-fill: white; -fx-font-size: 14px;");
-        helpText.setVisible(false); //le visibilité du texte pour qu'on voit pas au début
-    
+        helpText.setVisible(false); // le visibilité du texte pour qu'on voit pas au début
 
         helpButton.setOnMouseEntered(e -> {
             helpText.setVisible(true); // Affiche le texte quand le souris passe dussus
@@ -79,33 +79,33 @@ public class SelecteurMulti {
         helpButton.setOnMouseExited(e -> {
             helpText.setVisible(false); // Masque le texte quand la souris s'en va
         });
-    
+
         HBox buttonBox = new HBox(20);
-        buttonBox.setAlignment(Pos.CENTER); 
-        buttonBox.getChildren().addAll(playCustomLevelButton, helpButton); 
-        mainLayout.getChildren().addAll(buttonBox, helpText); 
-    
+        buttonBox.setAlignment(Pos.CENTER);
+        buttonBox.getChildren().addAll(playCustomLevelButton, helpButton);
+        mainLayout.getChildren().addAll(buttonBox, helpText);
 
         Scene scene = new Scene(mainLayout, Window.width, Window.height);
         fenetre.setScene(scene);
         fenetre.setTitle("Breakout");
         fenetre.show();
     }
-    
+
     private void selectLevelAndStartGame() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Text file", "*.txt")
-        );
+                new FileChooser.ExtensionFilter("Text file", "*.txt"));
         File selectedFile = fileChooser.showOpenDialog(fenetre);
         try {
-            LevelFromFile newLevel = new LevelFromFile(selectedFile,true);
-            gameApp.startGame(new GameMulti(newLevel),new GameMulti(newLevel));
+            LevelFromFile newLevel = new LevelFromFile(selectedFile, true);
+            gameApp.startGame(new GameMulti(newLevel), new GameMulti(newLevel));
         } catch (IOException e) {
             throw new RuntimeException(e);
+        } catch (InvalidFormatException ex) {
+            System.err.println("Validation failed :" + ex.getMessage());
         }
     }
-    
+
     private void LevelButton(HBox row, String buttonText, String fileName) {
         Button levelButton = StyleBoutton(buttonText);
         levelButton.setOnAction(e -> {
@@ -114,25 +114,26 @@ public class SelecteurMulti {
                 if (!fileChooser.exists()) {
                     throw new IOException("Fichier non trouvé : " + fileName);
                 }
-                LevelFromFile level = new LevelFromFile(fileChooser,true);
-                gameApp.startGame(new GameMulti(level),new GameMulti(level));
+                LevelFromFile level = new LevelFromFile(fileChooser, true);
+                gameApp.startGame(new GameMulti(level), new GameMulti(level));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
+            } catch (InvalidFormatException ex) {
+                System.err.println("Validation failed :" + ex.getMessage());
             }
         });
         row.getChildren().add(levelButton);
     }
 
-
     private Button StyleBoutton(String text) {
         Button button = new Button(text);
         button.setStyle("-fx-font-size: 24px; " +
-                         "-fx-text-fill: white; " +
-                         "-fx-background-color: rgba(0, 0, 0, 0.7); " +
-                         "-fx-padding: 10; " +
-                         "-fx-border-radius: 10; " +
-                         "-fx-background-radius: 10; " +
-                         "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);");
+                "-fx-text-fill: white; " +
+                "-fx-background-color: rgba(0, 0, 0, 0.7); " +
+                "-fx-padding: 10; " +
+                "-fx-border-radius: 10; " +
+                "-fx-background-radius: 10; " +
+                "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);");
 
         // Quand la souris entre sur le bouton
         button.setOnMouseEntered(e -> {
@@ -142,12 +143,12 @@ public class SelecteurMulti {
             scale.play();
 
             button.setStyle("-fx-font-size: 24px; " +
-                             "-fx-text-fill: white; " +
-                             "-fx-background-color: rgba(255, 100, 0, 0.8); " +
-                             "-fx-padding: 10; " +
-                             "-fx-border-radius: 10; " +
-                             "-fx-background-radius: 10; " +
-                             "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
+                    "-fx-text-fill: white; " +
+                    "-fx-background-color: rgba(255, 100, 0, 0.8); " +
+                    "-fx-padding: 10; " +
+                    "-fx-border-radius: 10; " +
+                    "-fx-background-radius: 10; " +
+                    "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
         });
 
         button.setOnMouseExited(e -> {
@@ -157,15 +158,14 @@ public class SelecteurMulti {
             scale.play();
 
             button.setStyle("-fx-font-size: 24px; " +
-                             "-fx-text-fill: white; " +
-                             "-fx-background-color: rgba(0, 0, 0, 0.7); " +
-                             "-fx-padding: 10; " +
-                             "-fx-border-radius: 10; " +
-                             "-fx-background-radius: 10; " +
-                             "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);");
+                    "-fx-text-fill: white; " +
+                    "-fx-background-color: rgba(0, 0, 0, 0.7); " +
+                    "-fx-padding: 10; " +
+                    "-fx-border-radius: 10; " +
+                    "-fx-background-radius: 10; " +
+                    "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);");
         });
 
         return button;
     }
 }
-

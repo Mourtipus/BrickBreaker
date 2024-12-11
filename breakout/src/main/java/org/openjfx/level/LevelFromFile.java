@@ -45,7 +45,7 @@ public class LevelFromFile implements Level{
             if (lines.get(i).length()>12){
                 throw new InvalidFormatException("Il est interdit de construire plus de 12 colonnes");
             }
-            if (lines.get(i).length()!=lines.getFirst().length()){
+            if (lines.get(i).length()!=lines.get(0).length()){
                 throw new InvalidFormatException("Il faut que toutes les lignes soient de la même longueur");
             }
             if (!lines.get(i).matches("[0-3_]+")){

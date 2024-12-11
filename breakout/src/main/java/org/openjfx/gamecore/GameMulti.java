@@ -1,7 +1,7 @@
 package org.openjfx.gamecore;
 
 import javafx.scene.canvas.GraphicsContext;
-
+import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 
 import java.util.ArrayList;
@@ -35,6 +35,7 @@ public class GameMulti {
     Racket racket = new Racket(Window.width / 4, Window.height - 40);
     Random random = new Random();
     private Level level;
+    private boolean ballLaunched = false;
 
     // Initialisation de la partie
     public GameMulti(Level level) {
@@ -46,8 +47,15 @@ public class GameMulti {
     public void run(GraphicsContext gc) {
 
         gc.fillText("Score: " + score, Window.width / 4, Window.height / 2);
+        if(ballLaunched) {
+            ball.move();
+        } else {
+            racket.placeBallOnTop(ball);
+            ball.setyPos(ball.getyPos()-1); // déplace légerement la balle au dessus de la raquette
+            ball.setxPos(racket.getxPos()-ball.getSize()/2);
+        }
 
-        ball.move();
+        
 
         // Dessiner et vérifier les collisions des briques
         for (int i = 0; i < bricks.length; i++) {
@@ -262,6 +270,14 @@ public class GameMulti {
 
     public Level getLevel() {
         return level;
+    }
+
+    public void handleMouseClick(MouseEvent mouseEvent) {
+        launchBall();
+    }
+ 
+    public void launchBall() {
+        ballLaunched = true;
     }
 
     public void moveRacket(double cx) {

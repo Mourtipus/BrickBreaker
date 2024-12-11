@@ -133,6 +133,10 @@ public class BreakOut extends Application {
             if (toucheDroite2) {
                 game2.moveRacket(vitesseRaquette);
             }
+            if(spaceKeyFocused) {
+                game1.launchBall();
+                game2.launchBall();
+            }
             game1.run(gc1);
             game2.run(gc2);
         
