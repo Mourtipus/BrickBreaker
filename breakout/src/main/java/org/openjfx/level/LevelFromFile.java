@@ -62,6 +62,7 @@ public class LevelFromFile implements Level{
     public Brick[][] getBricks() {
 
         Map<Character, TriFunction<Double, Double,Boolean, Brick>> classMap = new HashMap<>(); //cette map permet d'associer un different constructeur selon le char lu dans le string
+        //Les constructeurs de briques appellé sont ceux avec 3 paramètre (avec le boolean multi) 
         classMap.put('0', Brick::new);  //si on li le char '0', on sait qu'il faut instancier un objet de type Brick (une brique normale)
         classMap.put('1', WidthBuffBrick::new); //si on li le char '1', on sait qu'il faut instancier un objet de type WidthBuffBrick (une brique munie d'un power up)
         classMap.put('2', HardBrick::new);
