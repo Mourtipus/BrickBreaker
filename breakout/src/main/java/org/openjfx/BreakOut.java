@@ -30,6 +30,7 @@ public class BreakOut extends Application {
     private boolean toucheDroite1 = false;
     private boolean toucheGauche2 = false;
     private boolean toucheDroite2 = false;
+    private boolean spaceKeyFocused = false;
     private final double vitesseRaquette = 7;
 
     private GameMulti game1;
@@ -62,6 +63,7 @@ public class BreakOut extends Application {
 
         // Prise en charge des evenements de clics de la souris
 		canvas.setOnMouseMoved(mouseEvent -> currentGame.handleMouseMovementInput(mouseEvent));
+        canvas.setOnMouseClicked(mouseEvent -> currentGame.handleMouseClick(mouseEvent));
         //Prise en charge des evenement lier au clavier
         fenetre.addEventHandler(KeyEvent.KEY_PRESSED, this::toucheEnfoncer);
         fenetre.addEventHandler(KeyEvent.KEY_RELEASED, this::toucheRelacher);
@@ -169,6 +171,9 @@ public class BreakOut extends Application {
             if (toucheDroite) {
                 currentGame.moveRacket(vitesseRaquette);
             }
+            if(spaceKeyFocused) {
+                currentGame.launchBall();
+            }
             currentGame.run(gc);
         }
         // Sinon on affiche l'écran de fin de partie
@@ -184,7 +189,10 @@ public class BreakOut extends Application {
                     case RIGHT -> {toucheDroite = true; toucheDroite2=true;}
                     case Q -> {toucheGauche = true; toucheGauche1=true; }      
                     case D -> {toucheDroite = true; toucheDroite1=true;}
+                    case SPACE -> spaceKeyFocused = true;
                     default -> throw new IllegalArgumentException("Unexpected value: " + event.getCode());     
+               
+           
         }
     }
 
@@ -194,7 +202,10 @@ public class BreakOut extends Application {
                     case RIGHT -> {toucheDroite = false; toucheDroite2=false;}
                     case Q -> {toucheGauche = false; toucheGauche1=false; }      
                     case D -> {toucheDroite = false; toucheDroite1=false;}
+                    case SPACE -> spaceKeyFocused = false;
                     default -> throw new IllegalArgumentException("Unexpected value: " + event.getCode());     
+                
+            
         }
     }
 
