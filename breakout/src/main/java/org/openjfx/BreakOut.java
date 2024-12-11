@@ -7,13 +7,14 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.scene.input.KeyEvent;
 
-
 import org.openjfx.gamecore.*;
 import org.openjfx.menus.*;
+
 
 public class BreakOut extends Application {
 
@@ -25,8 +26,15 @@ public class BreakOut extends Application {
     private Timeline gameLoop; 
     private boolean toucheGauche = false;
     private boolean toucheDroite = false;
+    private boolean toucheGauche1 = false;
+    private boolean toucheDroite1 = false;
+    private boolean toucheGauche2 = false;
+    private boolean toucheDroite2 = false;
     private boolean spaceKeyFocused = false;
     private final double vitesseRaquette = 7;
+
+    private GameMulti game1;
+    private GameMulti game2;
 
 
 
@@ -68,6 +76,77 @@ public class BreakOut extends Application {
 
         gameLoop.play();
     }
+    public void startGame(GameMulti game1,GameMulti game2){
+
+        if (gameLoop != null) {
+            gameLoop.stop(); 
+        }
+
+        this.game1 = game1;
+        this.game2 = game2;
+        Canvas canvas1 = new Canvas(Window.width/2, Window.height);
+        Canvas canvas2 = new Canvas(Window.width/2, Window.height);
+        // Cette classe permet de dessiner des formes, des textes etc...
+        GraphicsContext gc1 = canvas1.getGraphicsContext2D();
+        
+        // Cette classe permet de dessiner des formes, des textes etc...
+        GraphicsContext gc2 = canvas2.getGraphicsContext2D();
+        fenetre.addEventHandler(KeyEvent.KEY_PRESSED, this::toucheEnfoncer);
+        fenetre.addEventHandler(KeyEvent.KEY_RELEASED, this::toucheRelacher);
+
+
+        gameLoop = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc1,gc2)));
+        gameLoop.setCycleCount(Timeline.INDEFINITE);
+
+        window.setupStage(fenetre, canvas1,canvas2);
+
+        gameLoop.play();
+
+    }
+
+    private void run(GraphicsContext gc1,GraphicsContext gc2) {
+
+        // remplit le fond d'écran en noir
+        gc1.setFill(Color.BLACK);
+        gc1.fillRect(0, 0, Window.width/2, Window.height);
+
+        gc1.setFill(Color.WHITE);
+        gc1.setFont(Font.font(25));
+
+        gc2.setFill(Color.YELLOWGREEN);
+        gc2.fillRect(0, 0, Window.width/2, Window.height);
+
+        gc2.setFill(Color.BLACK);
+        gc2.setFont(Font.font(25));
+
+        // Si la partie n'est pas finie on continue de la mettre a jour
+        if (!game1.isOver() || !game2.isOver()) {
+            if (toucheGauche1) {
+                game1.moveRacket(-vitesseRaquette);
+            }
+            if (toucheDroite1) {
+                game1.moveRacket(vitesseRaquette);
+            }
+            if (toucheGauche2) {
+                game2.moveRacket(-vitesseRaquette);
+            }
+            if (toucheDroite2) {
+                game2.moveRacket(vitesseRaquette);
+            }
+            if(spaceKeyFocused) {
+                game1.launchBall();
+                game2.launchBall();
+            }
+            game1.run(gc1);
+            game2.run(gc2);
+        
+        }
+        // Sinon on affiche l'écran de fin de partie
+        else {
+            gameLoop.stop();
+            end = new LvlEnd(fenetre, this,game1,game2);
+		}
+	}
 
     public void showMenu() {
 
@@ -110,23 +189,30 @@ public class BreakOut extends Application {
 
     private void toucheEnfoncer(KeyEvent event) {
         switch (event.getCode()) {
-            case LEFT -> toucheGauche = true;  
-            case RIGHT -> toucheDroite = true; 
-            case Q -> toucheGauche = true;      
-            case D -> toucheDroite = true;     
-            case SPACE -> spaceKeyFocused = true;
+                    case LEFT -> {toucheGauche = true; toucheGauche2=true; }
+                    case RIGHT -> {toucheDroite = true; toucheDroite2=true;}
+                    case Q -> {toucheGauche = true; toucheGauche1=true; }      
+                    case D -> {toucheDroite = true; toucheDroite1=true;}
+                    case SPACE -> spaceKeyFocused = true;
+                    default -> throw new IllegalArgumentException("Unexpected value: " + event.getCode());     
+               
+           
         }
     }
 
     private void toucheRelacher(KeyEvent event) {
         switch (event.getCode()) {
-            case LEFT -> toucheGauche = false;  
-            case RIGHT -> toucheDroite = false; 
-            case Q -> toucheGauche = false;     
-            case D -> toucheDroite = false;     
-            case SPACE -> spaceKeyFocused = false;
+                    case LEFT -> {toucheGauche = false; toucheGauche2=false; }
+                    case RIGHT -> {toucheDroite = false; toucheDroite2=false;}
+                    case Q -> {toucheGauche = false; toucheGauche1=false; }      
+                    case D -> {toucheDroite = false; toucheDroite1=false;}
+                    case SPACE -> spaceKeyFocused = false;
+                    default -> throw new IllegalArgumentException("Unexpected value: " + event.getCode());     
+                
+            
         }
     }
+
 
 
     public static void main(String[] args) {

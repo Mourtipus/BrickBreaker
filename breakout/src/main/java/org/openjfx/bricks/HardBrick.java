@@ -13,6 +13,10 @@ public class HardBrick extends Brick {
         super(x, y);
         this.life = random.nextInt(3)+1;
     }
+    public HardBrick(double x, double y,boolean multi) {
+        super(x, y,multi);
+        this.life = random.nextInt(3)+1;
+    }
 
     public void render(GraphicsContext gc) {
         if (!isDestroyed()) {

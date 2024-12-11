@@ -8,6 +8,9 @@ public class UnbreakableBrick extends Brick {
     public UnbreakableBrick(double x, double y) {
         super(x, y);
     }
+    public UnbreakableBrick(double x, double y,boolean multi) {
+        super(x, y,multi);
+    }
 
     @Override
     public void render(GraphicsContext gc) {

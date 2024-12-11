@@ -12,23 +12,24 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
+import org.openjfx.*;
+import org.openjfx.bricks.*;
 import java.util.Map;
-import java.util.function.BiFunction;
 
-import static org.openjfx.bricks.Brick.brickHeight;
-import static org.openjfx.bricks.Brick.brickWidth;
 
 
 public class LevelFromFile implements Level{
 
     String level  ="";
     List<String> lines;
+    private boolean multi;
 
-    public LevelFromFile(File f) throws IOException, InvalidFormatException {
+    public LevelFromFile(File f,boolean multi) throws IOException, InvalidFormatException {
         level = new String(Files.readAllBytes(Path.of(f.getAbsolutePath()))); //lecture du fichier .txt et le transformer en chaine de caracteres
         lines = new java.util.ArrayList<>(level.lines().toList()); //decomposer la chaine en plusieurs lignes, pour les lire une par une dans validateFormat() et getBricks()
         lines.removeIf(s -> s.trim().isEmpty()); //debarasse des retours a la lignes et les lignes vides
         validateFormat(lines);
+        this.multi=multi;
 
     }
 
@@ -44,7 +45,7 @@ public class LevelFromFile implements Level{
             if (lines.get(i).length()>12){
                 throw new InvalidFormatException("Il est interdit de construire plus de 12 colonnes");
             }
-            if (lines.get(i).length()!=lines.getFirst().length()){
+            if (lines.get(i).length()!=lines.get(0).length()){
                 throw new InvalidFormatException("Il faut que toutes les lignes soient de la même longueur");
             }
             if (!lines.get(i).matches("[0-3_]+")){
@@ -60,7 +61,8 @@ public class LevelFromFile implements Level{
     @Override
     public Brick[][] getBricks() {
 
-        Map<Character, BiFunction<Double, Double, Brick>> classMap = new HashMap<>(); //cette map permet d'associer un different constructeur selon le char lu dans le string
+        Map<Character, TriFunction<Double, Double,Boolean, Brick>> classMap = new HashMap<>(); //cette map permet d'associer un different constructeur selon le char lu dans le string
+        //Les constructeurs de briques appellé sont ceux avec 3 paramètre (avec le boolean multi) 
         classMap.put('0', Brick::new);  //si on li le char '0', on sait qu'il faut instancier un objet de type Brick (une brique normale)
         classMap.put('1', WidthBuffBrick::new); //si on li le char '1', on sait qu'il faut instancier un objet de type WidthBuffBrick (une brique munie d'un power up)
         classMap.put('2', HardBrick::new);
@@ -81,11 +83,11 @@ public class LevelFromFile implements Level{
                     bricks[i][j]= null; //ne construit pas de brique a cet emplacement
                 }
                 else {
-                    BiFunction<Double, Double, Brick> constructor = classMap.get(digit); //chercher le constructeur correspondant a notre char actuel
+                    TriFunction<Double, Double,Boolean ,Brick> constructor = classMap.get(digit); //chercher le constructeur correspondant a notre char actuel
                     if (constructor != null){ //existance de ce contructeur
-                        double brickX = j * (brickWidth + 5); //mettre a jour la position
-                        double brickY = i * (brickHeight + 5);
-                        bricks[i][j]=constructor.apply(brickX, brickY); //appeler le constructeur correspondant avec ses arguments
+                        double brickX = j * (Brick.brickWidth + 5); //mettre a jour la position
+                        double brickY = i * (Brick.brickHeight + 5);
+                        bricks[i][j]=constructor.apply(brickX, brickY,multi); //appeler le constructeur correspondant avec ses arguments
 
                     }
                 }
@@ -93,6 +95,7 @@ public class LevelFromFile implements Level{
             }
 
         }
+    
         return bricks;
     }
 

@@ -1,5 +1,6 @@
 package org.openjfx.menus;
 
+
 import javafx.animation.ScaleTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -11,87 +12,166 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-
 import org.openjfx.*;
 import org.openjfx.gamecore.*;
 
+
+
 public class LvlEnd {
     private Game currentGame;
+    private GameMulti game1;
+    private GameMulti game2;
     private Stage fenetre;
-    private BreakOut gameApp; 
-    private Menu menu;
+    private BreakOut gameApp;
+    private boolean multi;
 
-    public LvlEnd(Stage fenetre, BreakOut gameApp){
+    public LvlEnd(Stage fenetre, BreakOut gameApp) {
         this.fenetre = fenetre;
         this.gameApp = gameApp;
         showEnd();
     }
 
-    public LvlEnd(Stage fenetre, BreakOut gameApp,Game current) {
+    public LvlEnd(Stage fenetre, BreakOut gameApp, Game current) {
         this.fenetre = fenetre;
         this.gameApp = gameApp;
-        this.currentGame=current;
+        this.currentGame = current;
+        this.multi = false;
         showEnd();
     }
 
-    public void showEnd(){
+    public LvlEnd(Stage fenetre, BreakOut gameApp, GameMulti game1, GameMulti game2) {
+        this.fenetre = fenetre;
+        this.gameApp = gameApp;
+        this.game1 = game1;
+        this.game2 = game2;
+        this.multi = true;
+        showEnd();
+    }
 
-        if(currentGame.isOver()){
-            
-            VBox endLayout = new VBox(20);        
-            endLayout.setStyle("-fx-background-image: url('file:src/main/resources/org/openjfx/image/biblio.jpg');" +"-fx-background-size: cover;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
-                    
-            // Text
-            VBox textLayout = new VBox(30);
-            textLayout.setAlignment(Pos.CENTER);
-            Label title;
-            if(currentGame.victoire()){
-                title = new Label("VICTOIRE");
-            }else{
-                title = new Label("DEFAITE");
+    public void showEnd() {
+        if (!multi) {
+
+            if (currentGame.isOver()) {
+
+                VBox endLayout = new VBox(20);
+                endLayout.setStyle("-fx-background-image: url('file:src/main/resources/org/openjfx/image/biblio.jpg');" +"-fx-background-size: cover;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
+
+                // Text
+                VBox textLayout = new VBox(30);
+                textLayout.setAlignment(Pos.CENTER);
+                Label title;
+                if (currentGame.victoire()) {
+                    title = new Label("VICTOIRE");
+                } else {
+                    title = new Label("DEFAITE");
+                }
+                title.setTextFill(Color.WHITE);
+                title.setFont(Font.font(40));
+
+                Label score = new Label("score :" + currentGame.getScore());
+                score.setTextFill(Color.WHITE);
+                score.setFont(Font.font(20));
+
+                VBox buttonLayout = new VBox(10);
+                buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu
+
+                Button saveScoreButton = StyleBoutton("Sauvegarder le score");
+                saveScoreButton.setOnAction(e -> {
+                    saveScoreButton.setDisable(true);
+                    currentGame.saveScore();
+                });
+
+                Button menuButton = StyleBoutton("Menu");
+                menuButton.setOnAction(e -> retourMenu());
+
+                textLayout.getChildren().addAll(title, score);
+
+                Button rePlayButton = StyleBoutton("Rejouer");
+
+                rePlayButton.setOnAction(e -> gameApp.startGame(new Game(currentGame.getLevel())));
+
+                buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton, menuButton);
+
+                endLayout.getChildren().addAll(textLayout, buttonLayout);
+
+                endLayout.setAlignment(Pos.CENTER); // Centrer tout le contenu
+
+                Scene endScene = new Scene(endLayout, Window.width, Window.height); // c le window
+                fenetre.setScene(endScene);
+                fenetre.setTitle(" BreakOut");
+                fenetre.show();
+                currentGame.resetGame();
             }
-            title.setTextFill(Color.WHITE);
-            title.setFont(Font.font(40));
-            
-            Label score = new Label("score :"+currentGame.getScore());
-            score.setTextFill(Color.WHITE);
-            score.setFont(Font.font(20));
+        }else{
+            if (game1.isOver()&&game2.isOver()) {
 
-            VBox buttonLayout = new VBox(10);
-            buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
+                VBox endLayout = new VBox(20);
+                endLayout.setStyle(
+                        "-fx-background-image: url('file:src/main/resources/org/openjfx/image/biblio.jpg');" +"-fx-background-size: cover;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
 
-            Button saveScoreButton = StyleBoutton("Sauvegarder le score");
-            saveScoreButton.setOnAction(e -> {
-                saveScoreButton.setDisable(true);
-                currentGame.saveScore();
-            });
-        
+                // Text
+                VBox textLayout = new VBox(30);
+                textLayout.setAlignment(Pos.CENTER);
+                Label title;
+                if (game1.victoire()&&!game2.victoire()) {
+                    title = new Label("Victoire du joueur 1");
+                } else if(!game1.victoire()&&game2.victoire()){
+                    title = new Label("Victoire du joueur 2");
+                }
+                else if(game1.victoire()&&game2.victoire()){
+                    title = new Label("Egalité");
+                }else{
+                    if(game1.getScore()==game2.getScore()){
+                        title = new Label("Egalité");
+                    }else if(game1.getScore()>game2.getScore()){
+                        title = new Label("Victoire du joueur 1");
+                    }else{
+                        title = new Label("Victoire du joueur 2");
+                    }
+                }
+                title.setTextFill(Color.WHITE);
+                title.setFont(Font.font(40));
 
-            Button menuButton = StyleBoutton("Menu");
-            menuButton.setOnAction(e -> retourMenu());
+                Label score1 = new Label("score du joueur 1:" + game1.getScore());
+                Label score2 = new Label("score du joueur 2:" + game2.getScore());
+                score1.setTextFill(Color.WHITE);
+                score1.setFont(Font.font(20));
+                score2.setTextFill(Color.WHITE);
+                score2.setFont(Font.font(20));
 
-            textLayout.getChildren().addAll(title,score);
-          
-            Button rePlayButton = StyleBoutton("Rejouer");
-            rePlayButton.setOnAction(e -> gameApp.startGame(new Game(currentGame.getLevel())));
+                VBox buttonLayout = new VBox(10);
+                buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu
 
-            buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton ,menuButton);
+                Button menuButton = StyleBoutton("Menu");
+                menuButton.setOnAction(e -> retourMenu());
 
-            endLayout.getChildren().addAll(textLayout, buttonLayout);
+                textLayout.getChildren().addAll(title, score1,score2);
 
-            endLayout.setAlignment(Pos.CENTER); // Centrer tout le contenu
+                Button rePlayButton = StyleBoutton("Rejouer");
 
-            Scene endScene = new Scene(endLayout, Window.width, Window.height); // c le window
-            fenetre.setScene(endScene);
-            fenetre.setTitle(" BreakOut");
-            fenetre.show();
-            currentGame.resetGame();
+                rePlayButton.setOnAction(e -> gameApp.startGame(new GameMulti(game1.getLevel()),new GameMulti(game2.getLevel())));
+
+                buttonLayout.getChildren().addAll(rePlayButton, menuButton);
+
+                endLayout.getChildren().addAll(textLayout, buttonLayout);
+
+                endLayout.setAlignment(Pos.CENTER); // Centrer tout le contenu
+
+                Scene endScene = new Scene(endLayout, Window.width, Window.height); // c le window
+                fenetre.setScene(endScene);
+                fenetre.setTitle(" BreakOut");
+                fenetre.show();
+                game1.resetGame();
+                game2.resetGame();
+            }
         }
     }
 
     private Button StyleBoutton(String text) {
         Button button = new Button(text);
-        button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(0, 0, 0, 0.7); " +"-fx-padding: 10; " + "-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);"); 
+        button.setStyle("-fx-font-size: 24px; " + "-fx-text-fill: white; "
+                + "-fx-background-color: rgba(0, 0, 0, 0.7); " + "-fx-padding: 10; " + "-fx-border-radius: 10; "
+                + "-fx-background-radius: 10; " + "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);");
 
         // quand on passe la souris sur le bouton
         button.setOnMouseEntered(e -> {
@@ -99,8 +179,11 @@ public class LvlEnd {
             a.setToX(1.05);
             a.setToY(1.05);
             a.play();
-            
-            button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(255, 100, 0, 0.8); " + "-fx-padding: 10; " +"-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
+
+            button.setStyle("-fx-font-size: 24px; " + "-fx-text-fill: white; "
+                    + "-fx-background-color: rgba(255, 100, 0, 0.8); " + "-fx-padding: 10; " + "-fx-border-radius: 10; "
+                    + "-fx-background-radius: 10; "
+                    + "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
         });
 
         button.setOnMouseExited(e -> {
@@ -108,18 +191,19 @@ public class LvlEnd {
             a.setToX(1.0);
             a.setToY(1.0);
             a.play();
-            
-            button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(0, 0, 0, 0.7); " +"-fx-padding: 10; " + "-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);");
+
+            button.setStyle(
+                    "-fx-font-size: 24px; " + "-fx-text-fill: white; " + "-fx-background-color: rgba(0, 0, 0, 0.7); "
+                            + "-fx-padding: 10; " + "-fx-border-radius: 10; " + "-fx-background-radius: 10; "
+                            + "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);");
         });
 
         return button;
     }
 
-    private void retourMenu(){
+    private void retourMenu() {
         gameApp.showMenu();
 
     }
-
-
 
 }

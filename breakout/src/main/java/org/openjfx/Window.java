@@ -3,6 +3,7 @@ package org.openjfx;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
 
 
@@ -26,6 +27,16 @@ public class Window {
         stage.setHeight(height);
         stage.setTitle("Breakout");
         stage.setScene(new Scene(new StackPane(canvas)));
+        stage.show();
+    }
+
+    public void setupStage(Stage stage, Canvas canvas,Canvas canvas2) {
+        stage.setWidth(width);
+        stage.setHeight(height);
+        stage.setTitle("Breakout");
+        TilePane sp= new TilePane(canvas,canvas2);
+        
+        stage.setScene(new Scene(sp));
         stage.show();
     }
 }

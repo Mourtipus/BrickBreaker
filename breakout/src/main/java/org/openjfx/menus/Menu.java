@@ -13,6 +13,7 @@ import javafx.util.Duration;
 
 import org.openjfx.*;
 
+
 public class Menu {
 
     private Stage fenetre;
@@ -44,12 +45,13 @@ public class Menu {
         Button settingsButton =  StyleBoutton("Paramètres");
         settingsButton.setOnAction(e -> showSettings());
         
-
+        Button multiButton = StyleBoutton("Multijoueur");
+        multiButton.setOnAction(e -> LevelSelectorMulti());
 
         Button exitButton = StyleBoutton("Quitter");
         exitButton.setOnAction(e -> fenetre.close());
 
-        buttonLayout.getChildren().addAll(playButton, settingsButton, exitButton);
+        buttonLayout.getChildren().addAll(playButton, settingsButton,multiButton, exitButton);
 
         mainLayout.getChildren().addAll(title, buttonLayout);
 
@@ -91,6 +93,11 @@ public class Menu {
     private void LevelSelector() {
         Selecteur selecteur = new Selecteur(fenetre, gameApp);
         selecteur.showSelecteur();  
+    }
+
+    private void LevelSelectorMulti(){
+        SelecteurMulti selecteur = new SelecteurMulti(fenetre, gameApp);
+        selecteur.showSelecteur();
     }
 
 
