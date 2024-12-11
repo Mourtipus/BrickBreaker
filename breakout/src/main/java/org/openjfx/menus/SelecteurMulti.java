@@ -32,7 +32,7 @@ public class SelecteurMulti {
        
         VBox mainLayout = new VBox(30); 
         mainLayout.setAlignment(Pos.CENTER); 
-        mainLayout.setStyle("-fx-background-color: linear-gradient(to bottom, #ffcc00, #ff6600);"); 
+        mainLayout.setStyle("-fx-background-image: url('file:src/main/resources/org/openjfx/image/biblio.jpg');" +"-fx-background-size: cover;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;"); 
     
         
         Label title = new Label("Select level");
@@ -50,41 +50,17 @@ public class SelecteurMulti {
         row3.setAlignment(Pos.CENTER);
     
         
-        Button levelButton1 = StyleBoutton("Level 1");
-        levelButton1.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 5,true)),new GameMulti(new BasicLevel(12, 5,true))));
-        row1.getChildren().add(levelButton1); // on ajoute à la première ligne etc..
+        LevelButton(row1, "Level 1", "src/main/resources/org/openjfx/customLevel/level1.txt");
+        LevelButton(row1, "Level 2", "src/main/resources/org/openjfx/customLevel/level2.txt");
+        LevelButton(row1, "Level 3", "src/main/resources/org/openjfx/customLevel/level3.txt");
     
-        Button levelButton2 = StyleBoutton("Level 2");
-        levelButton2.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 6,true)),new GameMulti(new BasicLevel(12, 6,true))));
-        row1.getChildren().add(levelButton2); 
+        LevelButton(row2, "Level 4", "src/main/resources/org/openjfx/customLevel/level4.txt");
+        LevelButton(row2, "Level 5", "src/main/resources/org/openjfx/customLevel/level5.txt");
+        LevelButton(row2, "Level 6", "src/main/resources/org/openjfx/customLevel/level6.txt");
     
-        Button levelButton3 = StyleBoutton("Level 3");
-        levelButton3.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 7,true)),new GameMulti(new BasicLevel(12, 7,true))));
-        row1.getChildren().add(levelButton3); 
-    
-        Button levelButton4 = StyleBoutton("Level 4");
-        levelButton4.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 8,true)),new GameMulti(new BasicLevel(12, 8,true))));
-        row2.getChildren().add(levelButton4); // on ajoute à la deuxième ligne etc..
-    
-        Button levelButton5 = StyleBoutton("Level 5");
-        levelButton5.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 9,true)),new GameMulti(new BasicLevel(12, 9,true))));
-        row2.getChildren().add(levelButton5); 
-    
-        Button levelButton6 = StyleBoutton("Level 6");
-        levelButton6.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 10,true)),new GameMulti(new BasicLevel(12, 10,true))));
-        row2.getChildren().add(levelButton6); 
-    
-        Button levelButton7 = StyleBoutton("Level 7");
-        levelButton7.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 11,true)),new GameMulti(new BasicLevel(12, 11,true))));
-        row3.getChildren().add(levelButton7); // on ajoute à la troisième ligne etc..
-    
-        Button levelButton8 = StyleBoutton("Level 8");
-        levelButton8.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 12,true)),new GameMulti(new BasicLevel(12, 12,true))));
-        row3.getChildren().add(levelButton8); 
-    
-        Button levelButton9 = StyleBoutton("Level 9");
-        levelButton9.setOnAction(e -> gameApp.startGame(new GameMulti(new BasicLevel(12, 13,true)),new GameMulti(new BasicLevel(12, 13,true))));
-        row3.getChildren().add(levelButton9); 
+        LevelButton(row3, "Level 7", "src/main/resources/org/openjfx/customLevel/level7.txt");
+        LevelButton(row3, "Level 8", "src/main/resources/org/openjfx/customLevel/level8.txt");
+        LevelButton(row3, "Level 9", "src/main/resources/org/openjfx/customLevel/level9.txt"); 
     
         mainLayout.getChildren().addAll(row1, row2, row3);
     
@@ -130,6 +106,22 @@ public class SelecteurMulti {
         }
     }
     
+    private void LevelButton(HBox row, String buttonText, String fileName) {
+        Button levelButton = StyleBoutton(buttonText);
+        levelButton.setOnAction(e -> {
+            try {
+                File fileChooser = new File(fileName);
+                if (!fileChooser.exists()) {
+                    throw new IOException("Fichier non trouvé : " + fileName);
+                }
+                LevelFromFile level = new LevelFromFile(fileChooser,true);
+                gameApp.startGame(new GameMulti(level),new GameMulti(level));
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+        });
+        row.getChildren().add(levelButton);
+    }
 
 
     private Button StyleBoutton(String text) {
