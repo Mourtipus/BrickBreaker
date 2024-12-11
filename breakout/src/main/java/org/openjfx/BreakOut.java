@@ -25,6 +25,7 @@ public class BreakOut extends Application {
     private Timeline gameLoop; 
     private boolean toucheGauche = false;
     private boolean toucheDroite = false;
+    private boolean spaceKeyFocused = false;
     private final double vitesseRaquette = 7;
 
 
@@ -54,6 +55,7 @@ public class BreakOut extends Application {
 
         // Prise en charge des evenements de clics de la souris
 		canvas.setOnMouseMoved(mouseEvent -> currentGame.handleMouseMovementInput(mouseEvent));
+        canvas.setOnMouseClicked(mouseEvent -> currentGame.handleMouseClick(mouseEvent));
         //Prise en charge des evenement lier au clavier
         fenetre.addEventHandler(KeyEvent.KEY_PRESSED, this::toucheEnfoncer);
         fenetre.addEventHandler(KeyEvent.KEY_RELEASED, this::toucheRelacher);
@@ -94,6 +96,9 @@ public class BreakOut extends Application {
             if (toucheDroite) {
                 currentGame.moveRacket(vitesseRaquette);
             }
+            if(spaceKeyFocused) {
+                currentGame.launchBall();
+            }
             currentGame.run(gc);
         }
         // Sinon on affiche l'écran de fin de partie
@@ -109,6 +114,7 @@ public class BreakOut extends Application {
             case RIGHT -> toucheDroite = true; 
             case Q -> toucheGauche = true;      
             case D -> toucheDroite = true;     
+            case SPACE -> spaceKeyFocused = true;
         }
     }
 
@@ -118,6 +124,7 @@ public class BreakOut extends Application {
             case RIGHT -> toucheDroite = false; 
             case Q -> toucheGauche = false;     
             case D -> toucheDroite = false;     
+            case SPACE -> spaceKeyFocused = false;
         }
     }
 
