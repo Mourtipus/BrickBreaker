@@ -35,7 +35,7 @@ public class Son {
 
     // Méthode à implémenter dans les sous-classes pour le traitement spécifique du changement de volume
     protected void onVolumeChange() {
-        System.out.println("Nouveau volume général : " + volume);
+        
         
     }
 }

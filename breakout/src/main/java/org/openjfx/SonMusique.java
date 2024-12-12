@@ -16,7 +16,7 @@ public class SonMusique extends Son {
     @Override
     protected void onVolumeChange() {
         super.onVolumeChange();
-        System.out.println("Nouveau volume de la musique : " + volume);  
+        
         audio.setMusicVolume(volume);  
     }
 }

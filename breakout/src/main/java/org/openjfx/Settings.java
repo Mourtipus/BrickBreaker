@@ -10,6 +10,8 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import org.openjfx.menus.*;
+
 
 public class Settings {
 
@@ -39,9 +41,9 @@ public class Settings {
 
         // Ajouter les paramètres de son
         SonMusique sonMusique = new SonMusique(audio);
-        SonEffets sonEffets = new SonEffets(audio);  //à faire
+        
 
-        settingsLayout.getChildren().addAll(sonMusique.getControls(), sonEffets.getControls());
+        settingsLayout.getChildren().addAll(sonMusique.getControls());
 
         // Bouton pour revenir au menu principal
         Button backButton = Menu.StyleBoutton("Retour");

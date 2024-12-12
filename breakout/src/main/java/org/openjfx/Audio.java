@@ -35,6 +35,7 @@ public class Audio {
     public void stopMusic() {
         if(musicPlayer!=null){
         musicPlayer.stop();
+        musicPlayer = null;
         }
     }
 

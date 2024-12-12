@@ -1,6 +1,5 @@
                 package org.openjfx;
 
-                import javafx.scene.layout.VBox;
 
                 public class SonEffets extends Son {
                     private Audio audio;
@@ -15,7 +14,7 @@
                     @Override
                     protected void onVolumeChange() {
                         super.onVolumeChange();
-                        System.out.println("Nouveau volume des effets sonores : " + volume);
+                        
                         audio.setSEVolume(volume);
                     }
 
