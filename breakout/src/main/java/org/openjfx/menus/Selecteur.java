@@ -70,9 +70,14 @@ public class Selecteur {
         Button playCustomLevelButton = StyleBoutton("Custom Level");
         playCustomLevelButton.getStyleClass().add("font-titre");
         playCustomLevelButton.setOnAction(event -> selectLevelAndStartGame());
-    
+
+        Button menuButton = StyleBoutton("Menu");
+        menuButton.setOnAction(e -> retourMenu());
+        menuButton.getStyleClass().add("font-titre");
+
         Button helpButton = StyleBoutton("Help");
         helpButton.getStyleClass().add("font-titre");
+        
         Label helpText = new Label("Instructions sur la customisation \n blablablablab \n blablablabalbalabalbal \n oubaevkebvkjdbskvbakzvbizvbi"); // Texte 
         helpText.getStyleClass().add("font-titre2");
         helpText.setVisible(false); //le visibilité du texte pour qu'on voit pas au début
@@ -88,7 +93,12 @@ public class Selecteur {
         HBox buttonBox = new HBox(20);
         buttonBox.setAlignment(Pos.CENTER); 
         buttonBox.getChildren().addAll(playCustomLevelButton, helpButton); 
-        mainLayout.getChildren().addAll(buttonBox, helpText); 
+
+        HBox ReturnBox= new HBox(0);
+        ReturnBox.setAlignment(Pos.BOTTOM_CENTER);
+        ReturnBox.getChildren().addAll(menuButton);
+
+        mainLayout.getChildren().addAll(buttonBox, helpText,ReturnBox); 
     
 
         Scene scene = new Scene(mainLayout, Window.width, Window.height);
@@ -188,5 +198,9 @@ public class Selecteur {
 
     public void setLvlnumber(int res) {
         this.res = res;
+    }
+
+    private void retourMenu(){
+        gameApp.showMenu();
     }
 }
