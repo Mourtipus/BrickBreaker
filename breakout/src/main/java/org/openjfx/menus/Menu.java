@@ -35,23 +35,26 @@ public class Menu {
                 
         // Titre
         Label title = new Label("BREAKOUT");
-        title.setTextFill(Color.WHITE);
-        title.setFont(Font.font("Arial", 60));
+        title.getStyleClass().add("font-titre");
 
         VBox buttonLayout = new VBox(20);
         buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
 
         Button playButton = StyleBoutton("Jouer");
+        playButton.getStyleClass().add("font-titre");
         playButton.setOnAction(e -> LevelSelector()); 
         
 
         Button settingsButton =  StyleBoutton("Paramètres");
+        settingsButton.getStyleClass().add("font-titre");
         settingsButton.setOnAction(e -> showSettings());
         
         Button multiButton = StyleBoutton("Multijoueur");
+        multiButton.getStyleClass().add("font-titre");
         multiButton.setOnAction(e -> LevelSelectorMulti());
 
         Button exitButton = StyleBoutton("Quitter");
+        exitButton.getStyleClass().add("font-titre");
         exitButton.setOnAction(e -> fenetre.close());
 
         buttonLayout.getChildren().addAll(playButton, settingsButton,multiButton, exitButton);
@@ -61,6 +64,7 @@ public class Menu {
         mainLayout.setAlignment(Pos.CENTER); // Centrer tout le contenu
 
         Scene menuScene = new Scene(mainLayout, Window.width, Window.height); // c le window
+        menuScene.getStylesheets().add("file:src/main/resources/org/openjfx/styles.css");
         fenetre.setScene(menuScene);
         fenetre.setTitle(" BreakOut");
         fenetre.show();
