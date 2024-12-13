@@ -39,7 +39,7 @@ public class Selecteur {
 
         
         Label title = new Label("Select level");
-        title.setStyle("-fx-font-size: 36px; -fx-text-fill: white;");
+        title.getStyleClass().add("font-titre");
         title.setAlignment(Pos.CENTER); 
         mainLayout.getChildren().add(title); 
     
@@ -68,11 +68,13 @@ public class Selecteur {
         mainLayout.getChildren().addAll(row1, row2, row3);
     
         Button playCustomLevelButton = StyleBoutton("Custom Level");
+        playCustomLevelButton.getStyleClass().add("font-titre");
         playCustomLevelButton.setOnAction(event -> selectLevelAndStartGame());
     
         Button helpButton = StyleBoutton("Help");
+        helpButton.getStyleClass().add("font-titre");
         Label helpText = new Label("Instructions sur la customisation \n blablablablab \n blablablabalbalabalbal \n oubaevkebvkjdbskvbakzvbizvbi"); // Texte 
-        helpText.setStyle("-fx-text-fill: white; -fx-font-size: 14px;");
+        helpText.getStyleClass().add("font-titre2");
         helpText.setVisible(false); //le visibilité du texte pour qu'on voit pas au début
     
 
@@ -90,6 +92,7 @@ public class Selecteur {
     
 
         Scene scene = new Scene(mainLayout, Window.width, Window.height);
+        scene.getStylesheets().add("org/openjfx/styles.css");
         fenetre.setScene(scene);
         fenetre.setTitle("Breakout");
         fenetre.show();
@@ -113,6 +116,7 @@ public class Selecteur {
 
     private void LevelButton(HBox row, String buttonText, String fileName,int lvlnumber) {
         Button levelButton = StyleBoutton(buttonText);
+        levelButton.getStyleClass().add("font-titre");
         levelButton.setOnAction(e -> {
             try {
                 this.res = lvlnumber;
@@ -150,13 +154,7 @@ public class Selecteur {
             scale.setToY(1.05);
             scale.play();
 
-            button.setStyle("-fx-font-size: 24px; " +
-                             "-fx-text-fill: white; " +
-                             "-fx-background-color: rgba(255, 100, 0, 0.8); " +
-                             "-fx-padding: 10; " +
-                             "-fx-border-radius: 10; " +
-                             "-fx-background-radius: 10; " +
-                             "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
+            button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(183, 4, 4, 0.8); " + "-fx-padding: 10; " +"-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
         });
 
         button.setOnMouseExited(e -> {

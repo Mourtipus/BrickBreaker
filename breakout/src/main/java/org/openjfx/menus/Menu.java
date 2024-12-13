@@ -64,7 +64,7 @@ public class Menu {
         mainLayout.setAlignment(Pos.CENTER); // Centrer tout le contenu
 
         Scene menuScene = new Scene(mainLayout, Window.width, Window.height); // c le window
-        menuScene.getStylesheets().add("file:src/main/resources/org/openjfx/styles.css");
+        menuScene.getStylesheets().add("org/openjfx/styles.css");
         fenetre.setScene(menuScene);
         fenetre.setTitle(" BreakOut");
         fenetre.show();
@@ -82,7 +82,7 @@ public class Menu {
             a.setToY(1.05);
             a.play();
             
-            button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(255, 100, 0, 0.8); " + "-fx-padding: 10; " +"-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
+            button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(183, 4, 4, 0.8); " + "-fx-padding: 10; " +"-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
         });
 
         button.setOnMouseExited(e -> {
