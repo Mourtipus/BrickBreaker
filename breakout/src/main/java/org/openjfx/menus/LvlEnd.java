@@ -71,23 +71,23 @@ public class LvlEnd {
                 } else {
                     title = new Label("DEFAITE");
                 }
-                title.setTextFill(Color.WHITE);
-                title.setFont(Font.font(40));
+                title.getStyleClass().add("font-titre");
 
                 Label score = new Label("score :" + currentGame.getScore());
-                score.setTextFill(Color.WHITE);
-                score.setFont(Font.font(20));
+                score.getStyleClass().add("font-titre3");
 
                 VBox buttonLayout = new VBox(10);
                 buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu
 
                 Button saveScoreButton = StyleBoutton("Sauvegarder le score");
+                saveScoreButton.getStyleClass().add("font-titre");
                 saveScoreButton.setOnAction(e -> {
                     saveScoreButton.setDisable(true);
                     currentGame.saveScore();
                 });
 
                 Button menuButton = StyleBoutton("Menu");
+                menuButton.getStyleClass().add("font-titre");
                 menuButton.setOnAction(e -> {
                     
                     Audio.getInstance().playMusic("/musique/fond1.mp3");
@@ -97,6 +97,7 @@ public class LvlEnd {
                 textLayout.getChildren().addAll(title, score);
 
                 Button rePlayButton = StyleBoutton("Rejouer");
+                rePlayButton.getStyleClass().add("font-titre");
 
                 rePlayButton.setOnAction(e -> {
                     
@@ -107,6 +108,7 @@ public class LvlEnd {
 
                 if(currentGame.victoire()){
                     Button nextButton = StyleBoutton("Suivant");
+                    nextButton.getStyleClass().add("font-titre");
                     nextButton.setOnAction(e -> {
                         int nextLevel = selecteur.getLvlnumber() + 1;
                         String levelFilePath = "src/main/resources/org/openjfx/customLevel/level" + nextLevel + ".txt";
@@ -136,7 +138,8 @@ public class LvlEnd {
 
                 endLayout.setAlignment(Pos.CENTER); // Centrer tout le contenu
 
-                Scene endScene = new Scene(endLayout, Window.width, Window.height); // c le window
+                Scene endScene = new Scene(endLayout, Window.width, Window.height); 
+                endScene.getStylesheets().add("org/openjfx/styles.css");
                 fenetre.setScene(endScene);
                 fenetre.setTitle(" BreakOut");
                 fenetre.show();
@@ -228,10 +231,7 @@ public class LvlEnd {
             a.setToY(1.05);
             a.play();
 
-            button.setStyle("-fx-font-size: 24px; " + "-fx-text-fill: white; "
-                    + "-fx-background-color: rgba(255, 100, 0, 0.8); " + "-fx-padding: 10; " + "-fx-border-radius: 10; "
-                    + "-fx-background-radius: 10; "
-                    + "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
+            button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(183, 4, 4, 0.8); " + "-fx-padding: 10; " +"-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
         });
 
         button.setOnMouseExited(e -> {
