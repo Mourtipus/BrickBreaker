@@ -79,10 +79,12 @@ public class Game {
                     }
                     if (brick instanceof HardBrick) {
                         ((HardBrick)brick).hit();
+                        Audio.getInstance().playSoundEffect("/musique/pop.mp3");
                     }
                     else{
                         brick.destroy();
                         score += 10; // Augmenter le score
+                        Audio.getInstance().playSoundEffect("/musique/pop.mp3");
 
                     }
                     // Récupérer le power-up de la brique détruite
@@ -105,6 +107,8 @@ public class Game {
 
         if (ball.exceedsBottomBorder()) {
             over = true;
+            Audio.getInstance().stopMusic();
+            Audio.getInstance().playSoundEffect("/musique/gameover.mp3");
         }
 
         if (racket.isCollidingBall(ball)) {
@@ -123,6 +127,7 @@ public class Game {
 
         if (victoire()) { // quand toutes les briques sont cassées
             over = true;
+            Audio.getInstance().playSoundEffect("/musique/victory.mp3");
         }
 
         // Gestion de l'application du power up
@@ -166,6 +171,7 @@ public class Game {
                             fireball.getyPos() <= brick.getY() + brick.getHeight()) {
 
                         brick.destroy(); // Détruire la brique
+                        Audio.getInstance().playSoundEffect("/musique/fire.mp3");
                         score += 10; // Augmenter le score
                         for (int ligne = Math.max(0, j - rayon); ligne <= Math.min(brickRows - 1, j + rayon); ligne++) {
                             for (int col = Math.max(0, k - rayon); col <= Math.min(brickCols - 1, k + rayon); col++) {
@@ -235,6 +241,7 @@ public class Game {
 
     public void setOver(boolean over) {
         this.over = over;
+        
     }
 
     public void launchBall() {

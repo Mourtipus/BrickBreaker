@@ -82,13 +82,21 @@ public class LvlEnd {
                 });
 
                 Button menuButton = StyleBoutton("Menu");
-                menuButton.setOnAction(e -> retourMenu());
+                menuButton.setOnAction(e -> {
+                    
+                    Audio.getInstance().playMusic("/musique/fond1.mp3");
+                    retourMenu();
+            });
 
                 textLayout.getChildren().addAll(title, score);
 
                 Button rePlayButton = StyleBoutton("Rejouer");
 
-                rePlayButton.setOnAction(e -> gameApp.startGame(new Game(currentGame.getLevel())));
+                rePlayButton.setOnAction(e -> {
+                    
+                    Audio.getInstance().playMusic("/musique/fond1.mp3");
+                    gameApp.startGame(new Game(currentGame.getLevel()));
+                });
 
                 buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton, menuButton);
 
@@ -143,13 +151,20 @@ public class LvlEnd {
                 buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu
 
                 Button menuButton = StyleBoutton("Menu");
-                menuButton.setOnAction(e -> retourMenu());
+                menuButton.setOnAction(e -> {
+                    Audio.getInstance().playMusic("/musique/fond1.mp3");
+                    System.out.println("test");
+                    retourMenu();
+                });
 
                 textLayout.getChildren().addAll(title, score1,score2);
 
                 Button rePlayButton = StyleBoutton("Rejouer");
 
-                rePlayButton.setOnAction(e -> gameApp.startGame(new GameMulti(game1.getLevel()),new GameMulti(game2.getLevel())));
+                rePlayButton.setOnAction(e -> {
+                    
+                    gameApp.startGame(new GameMulti(game1.getLevel()),new GameMulti(game2.getLevel()));
+                });
 
                 buttonLayout.getChildren().addAll(rePlayButton, menuButton);
 
@@ -163,6 +178,7 @@ public class LvlEnd {
                 fenetre.show();
                 game1.resetGame();
                 game2.resetGame();
+                
             }
         }
     }
@@ -202,6 +218,7 @@ public class LvlEnd {
     }
 
     private void retourMenu() {
+        
         gameApp.showMenu();
 
     }

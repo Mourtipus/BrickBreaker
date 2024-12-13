@@ -18,10 +18,13 @@ public class Menu {
 
     private Stage fenetre;
     private BreakOut gameApp; 
+    private Audio audioManager;
 
-    public Menu(Stage fenetre, BreakOut gameApp) {
+    public Menu(Stage fenetre, BreakOut gameApp, Audio audioManager) {
         this.fenetre = fenetre;
         this.gameApp = gameApp;
+        this.audioManager = audioManager;
+        Audio.getInstance().playMusic("/musique/fond1.mp3"); // à changer
         showMenu();
     }
 
@@ -64,7 +67,7 @@ public class Menu {
     }
 
 
-    private Button StyleBoutton(String text) {
+    public static Button StyleBoutton(String text) {
         Button button = new Button(text);
         button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(0, 0, 0, 0.7); " +"-fx-padding: 10; " + "-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);"); 
 
@@ -102,6 +105,7 @@ public class Menu {
 
 
     private void showSettings() {
-        //settings a faire
+        Settings settings = new Settings(fenetre, gameApp,audioManager);
+        settings.showSettings();
     }
 }
