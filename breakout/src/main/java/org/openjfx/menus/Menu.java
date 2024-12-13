@@ -31,7 +31,7 @@ public class Menu {
     public void showMenu() {
         
         VBox mainLayout = new VBox(20);        
-        mainLayout.setStyle("-fx-background-image: url('file:src/main/resources/org/openjfx/image/throne.jpg');" +"-fx-background-size: cover;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
+        mainLayout.setStyle("-fx-background-image: url('org/openjfx/image/throne.jpg');" +"-fx-background-size: stretch;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
                 
         // Titre
         Label title = new Label("BREAKOUT");
@@ -94,7 +94,7 @@ public class Menu {
     }
 
     private void LevelSelector() {
-        Selecteur selecteur = new Selecteur(fenetre, gameApp);
+        Selecteur selecteur = Selecteur.getInstance(fenetre, gameApp);
         selecteur.showSelecteur();  
     }
 

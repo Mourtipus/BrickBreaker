@@ -12,8 +12,12 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.io.File;
+import java.io.IOException;
+
 import org.openjfx.*;
 import org.openjfx.gamecore.*;
+import org.openjfx.level.LevelFromFile;
 
 
 
@@ -24,6 +28,7 @@ public class LvlEnd {
     private Stage fenetre;
     private BreakOut gameApp;
     private boolean multi;
+    private Selecteur selecteur;
 
     public LvlEnd(Stage fenetre, BreakOut gameApp) {
         this.fenetre = fenetre;
@@ -31,11 +36,12 @@ public class LvlEnd {
         showEnd();
     }
 
-    public LvlEnd(Stage fenetre, BreakOut gameApp, Game current) {
+    public LvlEnd(Stage fenetre, BreakOut gameApp, Game current,Selecteur selecteur) {
         this.fenetre = fenetre;
         this.gameApp = gameApp;
         this.currentGame = current;
         this.multi = false;
+        this.selecteur = Selecteur.getInstance(fenetre, gameApp);
         showEnd();
     }
 
@@ -98,7 +104,33 @@ public class LvlEnd {
                     gameApp.startGame(new Game(currentGame.getLevel()));
                 });
 
-                buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton, menuButton);
+
+                if(currentGame.victoire()){
+                    Button nextButton = StyleBoutton("Suivant");
+                    nextButton.setOnAction(e -> {
+                        int nextLevel = selecteur.getLvlnumber() + 1;
+                        String levelFilePath = "src/main/resources/org/openjfx/customLevel/level" + nextLevel + ".txt";
+                        File fileChooser = new File(levelFilePath);
+                        if (!fileChooser.exists()) {
+                            System.out.println("Niveau suivant introuvable : " + levelFilePath);
+                            return;
+                        }
+                        try {
+                            LevelFromFile level = new LevelFromFile(fileChooser,false);
+                            gameApp.startGame(new Game(level));
+                            selecteur.setLvlnumber(nextLevel);
+                        } catch (IOException e1) {
+                            throw new RuntimeException(e1);
+                        }catch (InvalidFormatException ex) {
+                            System.err.println("Validation failed :"+ ex.getMessage());
+                        }
+                    });
+                    buttonLayout.getChildren().addAll(nextButton,rePlayButton, saveScoreButton ,menuButton);
+                }else{
+                    buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton ,menuButton);
+                    }
+
+
 
                 endLayout.getChildren().addAll(textLayout, buttonLayout);
 

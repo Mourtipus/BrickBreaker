@@ -22,6 +22,7 @@ public class BreakOut extends Application {
     private Game currentGame;
     private Stage fenetre;
     private Menu menu;
+    private Selecteur selecteur;
     private LvlEnd end;
     private Timeline gameLoop; 
     private boolean toucheGauche = false;
@@ -44,6 +45,7 @@ public class BreakOut extends Application {
         this.fenetre = stage;
         window = new Window();
         
+        this.selecteur = Selecteur.getInstance(fenetre, this);
         Audio.getInstance().playMusic("/musique/fond1.mp3");
 
 
@@ -188,7 +190,7 @@ public class BreakOut extends Application {
         // Sinon on affiche l'écran de fin de partie
         else {
             gameLoop.stop();
-            end = new LvlEnd(fenetre, this,currentGame);
+            end = new LvlEnd(fenetre, this,currentGame,selecteur);
 		}
 	}
 

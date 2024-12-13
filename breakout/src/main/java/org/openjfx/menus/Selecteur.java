@@ -23,8 +23,10 @@ public class Selecteur {
 
     private Stage fenetre;
     private BreakOut gameApp;
+    private int res;
+    private static Selecteur instance;
 
-    public Selecteur(Stage fenetre, BreakOut gameApp) {
+    private Selecteur(Stage fenetre, BreakOut gameApp) {
         this.fenetre = fenetre;
         this.gameApp = gameApp;
     }
@@ -51,17 +53,17 @@ public class Selecteur {
         row3.setAlignment(Pos.CENTER);
     
         
-        LevelButton(row1, "Level 1", "src/main/resources/org/openjfx/customLevel/level1.txt");
-        LevelButton(row1, "Level 2", "src/main/resources/org/openjfx/customLevel/level2.txt");
-        LevelButton(row1, "Level 3", "src/main/resources/org/openjfx/customLevel/level3.txt");
+        LevelButton(row1, "Level 1", "src/main/resources/org/openjfx/customLevel/level1.txt",1);
+        LevelButton(row1, "Level 2", "src/main/resources/org/openjfx/customLevel/level2.txt",2);
+        LevelButton(row1, "Level 3", "src/main/resources/org/openjfx/customLevel/level3.txt",3);
     
-        LevelButton(row2, "Level 4", "src/main/resources/org/openjfx/customLevel/level4.txt");
-        LevelButton(row2, "Level 5", "src/main/resources/org/openjfx/customLevel/level5.txt");
-        LevelButton(row2, "Level 6", "src/main/resources/org/openjfx/customLevel/level6.txt");
+        LevelButton(row2, "Level 4", "src/main/resources/org/openjfx/customLevel/level4.txt",4);
+        LevelButton(row2, "Level 5", "src/main/resources/org/openjfx/customLevel/level5.txt",5);
+        LevelButton(row2, "Level 6", "src/main/resources/org/openjfx/customLevel/level6.txt",6);
     
-        LevelButton(row3, "Level 7", "src/main/resources/org/openjfx/customLevel/level7.txt");
-        LevelButton(row3, "Level 8", "src/main/resources/org/openjfx/customLevel/level8.txt");
-        LevelButton(row3, "Level 9", "src/main/resources/org/openjfx/customLevel/level9.txt");
+        LevelButton(row3, "Level 7", "src/main/resources/org/openjfx/customLevel/level7.txt",7);
+        LevelButton(row3, "Level 8", "src/main/resources/org/openjfx/customLevel/level8.txt",8);
+        LevelButton(row3, "Level 9", "src/main/resources/org/openjfx/customLevel/level9.txt",9);
     
         mainLayout.getChildren().addAll(row1, row2, row3);
     
@@ -109,10 +111,11 @@ public class Selecteur {
         }
     }
 
-    private void LevelButton(HBox row, String buttonText, String fileName) {
+    private void LevelButton(HBox row, String buttonText, String fileName,int lvlnumber) {
         Button levelButton = StyleBoutton(buttonText);
         levelButton.setOnAction(e -> {
             try {
+                this.res = lvlnumber;
                 File fileChooser = new File(fileName);
                 if (!fileChooser.exists()) {
                     throw new IOException("Fichier non trouvé : " + fileName);
@@ -172,5 +175,20 @@ public class Selecteur {
         });
 
         return button;
+    }
+
+    public static Selecteur getInstance(Stage fenetre, BreakOut gameApp) {
+        if (instance == null) {
+            instance = new Selecteur(fenetre, gameApp);
+        }
+        return instance;
+    }
+
+    public int getLvlnumber() {
+        return this.res;
+    }
+
+    public void setLvlnumber(int res) {
+        this.res = res;
     }
 }
