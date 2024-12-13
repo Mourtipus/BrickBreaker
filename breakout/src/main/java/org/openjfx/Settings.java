@@ -31,7 +31,7 @@ public class Settings {
 
     public void showSettings() {
         VBox settingsLayout = new VBox(20);        
-        settingsLayout.setStyle("-fx-background-color: linear-gradient(to bottom, #ffcc00, #ff6600); -fx-padding: 20; -fx-alignment: center;");
+        settingsLayout.setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" +"-fx-background-size: stretch;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
 
         // Titre des paramètres
         Label title = new Label("PARAMÈTRES");
