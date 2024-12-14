@@ -312,14 +312,14 @@ public class Game {
         PowerUp powerUp = null;
 
         if (powerUpType == 0) {
-            powerUp = new FireballPowerUp(xPos, yPos, this);
+            powerUp = new WidthBuffPowerUp(xPos, yPos);
         } else if (powerUpType == 1) {
 
-            powerUp = new FireballPowerUp(xPos, yPos, this);
+            powerUp = new DoubleBallPowerup(xPos, yPos, this);
         } else if (powerUpType == 2) {
             powerUp = new FireballPowerUp(xPos, yPos, this);
         } else {
-            powerUp = new FireballPowerUp(xPos, yPos, this);
+            powerUp = new LaserPowerUp(xPos, yPos, this);
         }
 
         if (powerUp != null) {
