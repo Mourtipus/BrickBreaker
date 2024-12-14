@@ -32,7 +32,9 @@ public class SelecteurMulti {
 
         VBox mainLayout = new VBox(30);
         mainLayout.setAlignment(Pos.CENTER);
-        mainLayout.setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" +"-fx-background-size: stretch;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
+        mainLayout
+                .setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" + "-fx-background-size: stretch;"
+                        + "-fx-background-repeat: no-repeat;" + "-fx-background-position: center;");
 
         Label title = new Label("Select level");
         title.setStyle("-fx-font-size: 36px; -fx-text-fill: white;");

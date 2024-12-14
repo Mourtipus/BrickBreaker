@@ -12,14 +12,11 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import org.openjfx.menus.*;
 
-
 public class Settings {
 
     private Stage fenetre;
-    private BreakOut gameApp; 
+    private BreakOut gameApp;
     private Audio audio;
-    
-
 
     public Settings(Stage fenetre, BreakOut gameApp, Audio audio) {
         this.fenetre = fenetre;
@@ -30,8 +27,10 @@ public class Settings {
     }
 
     public void showSettings() {
-        VBox settingsLayout = new VBox(20);        
-        settingsLayout.setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" +"-fx-background-size: stretch;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
+        VBox settingsLayout = new VBox(20);
+        settingsLayout
+                .setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" + "-fx-background-size: stretch;"
+                        + "-fx-background-repeat: no-repeat;" + "-fx-background-position: center;");
 
         // Titre des paramètres
         Label title = new Label("PARAMÈTRES");
@@ -40,7 +39,6 @@ public class Settings {
 
         // Ajouter les paramètres de son
         SonMusique sonMusique = new SonMusique(audio);
-        
 
         settingsLayout.getChildren().addAll(sonMusique.getControls());
 

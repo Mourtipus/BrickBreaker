@@ -24,7 +24,7 @@ public class BreakOut extends Application {
     private Menu menu;
     private Selecteur selecteur;
     private LvlEnd end;
-    private Timeline gameLoop; 
+    private Timeline gameLoop;
     private boolean toucheGauche = false;
     private boolean toucheDroite = false;
     private boolean toucheGauche1 = false;
@@ -56,11 +56,11 @@ public class BreakOut extends Application {
     }
     
 
-    //code pour le choix du type de niveau
+    // code pour le choix du type de niveau
     public void startGame(Game currentGame) {
 
         if (gameLoop != null) {
-            gameLoop.stop(); 
+            gameLoop.stop();
         }
 
         this.currentGame = currentGame;
@@ -74,7 +74,6 @@ public class BreakOut extends Application {
         //Prise en charge des evenement lier au clavier
         fenetre.addEventHandler(KeyEvent.KEY_PRESSED, this::toucheEnfoncer);
         fenetre.addEventHandler(KeyEvent.KEY_RELEASED, this::toucheRelacher);
-
 
         gameLoop = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         gameLoop.setCycleCount(Timeline.INDEFINITE);
@@ -158,11 +157,10 @@ public class BreakOut extends Application {
     public void showMenu() {
 
         if (gameLoop != null) {
-            gameLoop.stop(); 
+            gameLoop.stop();
         }
-        menu.showMenu();  
+        menu.showMenu();
     }
-
 
     // Boucle de jeu qui s'execute plusieurs fois par secondes (à toutes les frames)
     private void run(GraphicsContext gc) {
@@ -226,4 +224,3 @@ public class BreakOut extends Application {
         launch(args);
     }
 }
-

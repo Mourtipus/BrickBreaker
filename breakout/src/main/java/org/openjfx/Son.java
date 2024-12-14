@@ -8,7 +8,7 @@ import javafx.scene.text.Font;
 
 public class Son {
 
-    protected double volume = 0.5;  // Volume par défaut
+    protected double volume = 0.5; // Volume par défaut
 
     public VBox getControls() {
         VBox layout = new VBox(10);
@@ -20,7 +20,7 @@ public class Son {
 
         // Slider pour le volume
         Slider volumeSlider = new Slider(0, 1, volume);
-        
+
         volumeSlider.setBlockIncrement(0.1);
 
         // Lier l'action du slider au changement de volume
@@ -33,9 +33,9 @@ public class Son {
         return layout;
     }
 
-    // Méthode à implémenter dans les sous-classes pour le traitement spécifique du changement de volume
+    // Méthode à implémenter dans les sous-classes pour le traitement spécifique du
+    // changement de volume
     protected void onVolumeChange() {
-        
-        
+
     }
 }

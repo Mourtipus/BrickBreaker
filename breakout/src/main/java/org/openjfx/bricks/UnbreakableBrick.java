@@ -10,8 +10,9 @@ public class UnbreakableBrick extends Brick {
         super(x, y);
         this.brickImage = new Image("org/openjfx/image/brique2.jpg");
     }
-    public UnbreakableBrick(double x, double y,boolean multi) {
-        super(x, y,multi);
+
+    public UnbreakableBrick(double x, double y, boolean multi) {
+        super(x, y, multi);
         this.brickImage = new Image("org/openjfx/image/brique2.jpg");
     }
 
