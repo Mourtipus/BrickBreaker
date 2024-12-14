@@ -287,7 +287,7 @@ public class Game {
         PowerUp powerUp = null;
 
         if (powerUpType == 10) {
-            powerUp = new SpeedDebuffPowerUp(xPos, yPos);
+            powerUp = new WidthBuffPowerUp(xPos, yPos);
         } else if (powerUpType == 11) {
 
             powerUp = new DoubleBallPowerup(xPos, yPos, this);
