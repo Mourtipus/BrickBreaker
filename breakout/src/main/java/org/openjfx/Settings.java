@@ -31,12 +31,11 @@ public class Settings {
 
     public void showSettings() {
         VBox settingsLayout = new VBox(20);        
-        settingsLayout.setStyle("-fx-background-color: linear-gradient(to bottom, #ffcc00, #ff6600); -fx-padding: 20; -fx-alignment: center;");
+        settingsLayout.setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" +"-fx-background-size: stretch;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
 
         // Titre des paramètres
         Label title = new Label("PARAMÈTRES");
-        title.setTextFill(Color.WHITE);
-        title.setFont(Font.font("Arial", 60));
+        title.getStyleClass().add("font-titre");
         settingsLayout.getChildren().add(title);
 
         // Ajouter les paramètres de son
@@ -47,6 +46,7 @@ public class Settings {
 
         // Bouton pour revenir au menu principal
         Button backButton = Menu.StyleBoutton("Retour");
+        backButton.getStyleClass().add("font-titre");
         backButton.setOnAction(e -> {
             Menu menu = new Menu(fenetre, gameApp, audio);
             menu.showMenu();
@@ -57,6 +57,7 @@ public class Settings {
 
         // Afficher la scène des paramètres
         Scene settingsScene = new Scene(settingsLayout, Window.width, Window.height);
+        settingsScene.getStylesheets().add("org/openjfx/styles.css");
         fenetre.setScene(settingsScene);
     }
 }

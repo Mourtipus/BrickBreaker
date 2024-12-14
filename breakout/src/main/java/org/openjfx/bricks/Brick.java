@@ -1,20 +1,22 @@
 package org.openjfx.bricks;
 
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
+import javafx.scene.image.Image;
 
 public class Brick {
     private double x;
     private double y;
     public static double brickWidth ;
     public static double brickHeight ;
-        private boolean destroyed = false; // État de destruction de la brique
+    private Image brickImage;
+    private boolean destroyed = false; // État de destruction de la brique
     
-        public Brick(double x, double y) {
-            this.x = x;
-            this.y = y;
-            brickWidth = 80.8;
-            brickHeight = 20.;
+    public Brick(double x, double y) {
+        this.x = x;
+        this.y = y;
+        brickWidth = 80.8;
+        brickHeight = 20.;
+        this.brickImage = new Image("org/openjfx/image/brique1.jpg");
     }
     public Brick(double x, double y, boolean multi){
         
@@ -27,13 +29,13 @@ public class Brick {
             brickWidth = 80.8;
             brickHeight = 20.;
         }
+        this.brickImage = new Image("org/openjfx/image/brique1.jpg");
         
     }
 
     public void render(GraphicsContext gc) {
         if (!destroyed) {
-            gc.setFill(Color.BLUE); // couleur de la brique
-            gc.fillRect(x, y, brickWidth, brickHeight); // dessiner la brique
+            gc.drawImage(brickImage, x, y, brickWidth, brickHeight);
         }
     }
 

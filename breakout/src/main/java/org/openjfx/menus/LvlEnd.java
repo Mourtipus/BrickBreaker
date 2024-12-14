@@ -12,8 +12,12 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.io.File;
+import java.io.IOException;
+
 import org.openjfx.*;
 import org.openjfx.gamecore.*;
+import org.openjfx.level.LevelFromFile;
 
 
 
@@ -24,6 +28,7 @@ public class LvlEnd {
     private Stage fenetre;
     private BreakOut gameApp;
     private boolean multi;
+    private Selecteur selecteur;
 
     public LvlEnd(Stage fenetre, BreakOut gameApp) {
         this.fenetre = fenetre;
@@ -31,11 +36,12 @@ public class LvlEnd {
         showEnd();
     }
 
-    public LvlEnd(Stage fenetre, BreakOut gameApp, Game current) {
+    public LvlEnd(Stage fenetre, BreakOut gameApp, Game current,Selecteur selecteur) {
         this.fenetre = fenetre;
         this.gameApp = gameApp;
         this.currentGame = current;
         this.multi = false;
+        this.selecteur = Selecteur.getInstance(fenetre, gameApp);
         showEnd();
     }
 
@@ -54,7 +60,7 @@ public class LvlEnd {
             if (currentGame.isOver()) {
 
                 VBox endLayout = new VBox(20);
-                endLayout.setStyle("-fx-background-image: url('file:src/main/resources/org/openjfx/image/biblio.jpg');" +"-fx-background-size: cover;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
+                endLayout.setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" +"-fx-background-size: stretch;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
 
                 // Text
                 VBox textLayout = new VBox(30);
@@ -65,23 +71,23 @@ public class LvlEnd {
                 } else {
                     title = new Label("DEFAITE");
                 }
-                title.setTextFill(Color.WHITE);
-                title.setFont(Font.font(40));
+                title.getStyleClass().add("font-titre");
 
                 Label score = new Label("score :" + currentGame.getScore());
-                score.setTextFill(Color.WHITE);
-                score.setFont(Font.font(20));
+                score.getStyleClass().add("font-titre3");
 
                 VBox buttonLayout = new VBox(10);
                 buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu
 
                 Button saveScoreButton = StyleBoutton("Sauvegarder le score");
+                saveScoreButton.getStyleClass().add("font-titre");
                 saveScoreButton.setOnAction(e -> {
                     saveScoreButton.setDisable(true);
                     currentGame.saveScore();
                 });
 
                 Button menuButton = StyleBoutton("Menu");
+                menuButton.getStyleClass().add("font-titre");
                 menuButton.setOnAction(e -> {
                     
                     Audio.getInstance().playMusic("/musique/fond1.mp3");
@@ -91,6 +97,7 @@ public class LvlEnd {
                 textLayout.getChildren().addAll(title, score);
 
                 Button rePlayButton = StyleBoutton("Rejouer");
+                rePlayButton.getStyleClass().add("font-titre");
 
                 rePlayButton.setOnAction(e -> {
                     
@@ -98,13 +105,41 @@ public class LvlEnd {
                     gameApp.startGame(new Game(currentGame.getLevel()));
                 });
 
-                buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton, menuButton);
+
+                if(currentGame.victoire()){
+                    Button nextButton = StyleBoutton("Suivant");
+                    nextButton.getStyleClass().add("font-titre");
+                    nextButton.setOnAction(e -> {
+                        int nextLevel = selecteur.getLvlnumber() + 1;
+                        String levelFilePath = "src/main/resources/org/openjfx/customLevel/level" + nextLevel + ".txt";
+                        File fileChooser = new File(levelFilePath);
+                        if (!fileChooser.exists()) {
+                            System.out.println("Niveau suivant introuvable : " + levelFilePath);
+                            return;
+                        }
+                        try {
+                            LevelFromFile level = new LevelFromFile(fileChooser,false);
+                            gameApp.startGame(new Game(level));
+                            selecteur.setLvlnumber(nextLevel);
+                        } catch (IOException e1) {
+                            throw new RuntimeException(e1);
+                        }catch (InvalidFormatException ex) {
+                            System.err.println("Validation failed :"+ ex.getMessage());
+                        }
+                    });
+                    buttonLayout.getChildren().addAll(nextButton,rePlayButton, saveScoreButton ,menuButton);
+                }else{
+                    buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton ,menuButton);
+                    }
+
+
 
                 endLayout.getChildren().addAll(textLayout, buttonLayout);
 
                 endLayout.setAlignment(Pos.CENTER); // Centrer tout le contenu
 
-                Scene endScene = new Scene(endLayout, Window.width, Window.height); // c le window
+                Scene endScene = new Scene(endLayout, Window.width, Window.height); 
+                endScene.getStylesheets().add("org/openjfx/styles.css");
                 fenetre.setScene(endScene);
                 fenetre.setTitle(" BreakOut");
                 fenetre.show();
@@ -196,10 +231,7 @@ public class LvlEnd {
             a.setToY(1.05);
             a.play();
 
-            button.setStyle("-fx-font-size: 24px; " + "-fx-text-fill: white; "
-                    + "-fx-background-color: rgba(255, 100, 0, 0.8); " + "-fx-padding: 10; " + "-fx-border-radius: 10; "
-                    + "-fx-background-radius: 10; "
-                    + "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
+            button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(183, 4, 4, 0.8); " + "-fx-padding: 10; " +"-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
         });
 
         button.setOnMouseExited(e -> {

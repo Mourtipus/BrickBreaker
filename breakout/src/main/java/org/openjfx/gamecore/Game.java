@@ -1,6 +1,7 @@
 package org.openjfx.gamecore;
 
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -48,6 +49,9 @@ public class Game {
     // Code exécuté plusieurs fois par seconde
     public void run(GraphicsContext gc) {
 
+        Image brickImage = new Image("org/openjfx/image/donjon.jpg" );
+        gc.drawImage(brickImage, 0, 0, Window.width, Window.height);
+        
         gc.fillText("Score: " + score, Window.width / 2, Window.height / 2);
 
         if(ballLaunched) {
