@@ -24,19 +24,36 @@ public class LevelFromFile implements Level{
     List<String> lines;
     private boolean multi;
 
+    //constructeur principal de niveaux a partir de fichiers textes
     public LevelFromFile(File f,boolean multi) throws IOException, InvalidFormatException {
         level = new String(Files.readAllBytes(Path.of(f.getAbsolutePath()))); //lecture du fichier .txt et le transformer en chaine de caracteres
-        lines = new java.util.ArrayList<>(level.lines().toList()); //decomposer la chaine en plusieurs lignes, pour les lire une par une dans validateFormat() et getBricks()
-        lines.removeIf(s -> s.trim().isEmpty()); //debarasse des retours a la lignes et les lignes vides
+        lines = turnToLines(level);
         validateFormat(lines);
         this.multi=multi;
 
     }
 
+    //constructeur permettant de creer un Level a partir d'un String uniquement
+    //il est untilisé uniquement dans les tests.
+    public LevelFromFile(String s) throws InvalidFormatException{
+        try{
+            lines = turnToLines(s);
+            validateFormat(lines);}
+        catch(NullPointerException e){
+            throw new InvalidFormatException("Le fichier est vide ou null");
+        }
+    }
+
+    //methode permettant de transformer le String lu dans un fichier texte en une liste de String chacune representant une ligne de briques
+    private static List<String> turnToLines(String level){
+        List<String> lines= new java.util.ArrayList<>(level.lines().toList()); //decomposer la chaine en plusieurs lignes, pour les lire une par une dans validateFormat() et getBricks()
+        lines.removeIf(s -> s.trim().isEmpty()); //debarasse des retours a la lignes et les lignes vides
+        return lines;
+    }
 
     public static void validateFormat(List<String> lines) throws InvalidFormatException{
         if( lines==null || lines.isEmpty()){
-            throw new InvalidFormatException("Le fichier est vide ou ne contient que des caractères nulles");
+            throw new InvalidFormatException("Le fichier est vide ou null");
         }
         if(lines.size()>14){
             throw new InvalidFormatException("Il est interdit de construire plus de 14 lignes");
