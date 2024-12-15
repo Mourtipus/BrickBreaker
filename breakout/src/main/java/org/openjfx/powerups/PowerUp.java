@@ -3,6 +3,7 @@ package org.openjfx.powerups;
 import javafx.scene.canvas.GraphicsContext;
 
 import org.openjfx.gamecore.*;
+import org.openjfx.Window;
 
 public abstract class PowerUp {
     private double xPos;
@@ -62,4 +63,9 @@ public abstract class PowerUp {
     public double getyPos() {
         return yPos;
     }
+
+    public boolean isOutOfScreen() {
+        return getyPos() > Window.height; // Si le power-up est en bas de l'écran
+    }
+
 }
