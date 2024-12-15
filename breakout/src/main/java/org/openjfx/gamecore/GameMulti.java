@@ -13,9 +13,6 @@ import org.openjfx.powerups.*;
 import org.openjfx.*;
 import org.openjfx.level.*;
 
-
-
-
 /**
  * Classe qui représente une partie de jeu
  */
@@ -47,15 +44,13 @@ public class GameMulti {
     public void run(GraphicsContext gc) {
 
         gc.fillText("Score: " + score, Window.width / 4, Window.height / 2);
-        if(ballLaunched) {
+        if (ballLaunched) {
             ball.move();
         } else {
             racket.placeBallOnTop(ball);
-            ball.setyPos(ball.getyPos()-1); // déplace légerement la balle au dessus de la raquette
-            ball.setxPos(racket.getxPos()-ball.getSize()/2);
+            ball.setyPos(ball.getyPos() - 1); // déplace légerement la balle au dessus de la raquette
+            ball.setxPos(racket.getxPos() - ball.getSize() / 2);
         }
-
-        
 
         // Dessiner et vérifier les collisions des briques
         for (int i = 0; i < bricks.length; i++) {
@@ -74,9 +69,8 @@ public class GameMulti {
                     // Inverser la direction de la balle en Y et détruire la brique
                     ball.invertDirectionY();
                     if (brick instanceof HardBrick) {
-                        ((HardBrick)brick).hit();
-                    }
-                    else{
+                        ((HardBrick) brick).hit();
+                    } else {
                         brick.destroy();
                         score += 10; // Augmenter le score
 
@@ -91,7 +85,7 @@ public class GameMulti {
             }
         }
 
-        if (ball.getxPos() <= 0 || ball.getxPos() >= Window.width/2 - ball.getSize()) {
+        if (ball.getxPos() <= 0 || ball.getxPos() >= Window.width / 2 - ball.getSize()) {
             ball.invertDirectionX();
         }
 
@@ -252,21 +246,25 @@ public class GameMulti {
         return flag;
     }
 
-   /*  public void saveProgression() {
-        saveManager.saveProgression();
-    }*/
+    /*
+     * public void saveProgression() {
+     * saveManager.saveProgression();
+     * }
+     */
 
     /**
      * Charge une partie depuis un fichier de sauvegarde
      * 
      */
-   /*  public void loadProgression() {
-        saveManager.loadProgression();
-    }
-
-    public void saveScore() {
-        saveManager.saveScore();
-    }*/
+    /*
+     * public void loadProgression() {
+     * saveManager.loadProgression();
+     * }
+     * 
+     * public void saveScore() {
+     * saveManager.saveScore();
+     * }
+     */
 
     public Level getLevel() {
         return level;
@@ -275,24 +273,25 @@ public class GameMulti {
     public void handleMouseClick(MouseEvent mouseEvent) {
         launchBall();
     }
- 
+
     public void launchBall() {
         ballLaunched = true;
     }
 
     public void moveRacket(double cx) {
-        double x = racket.getxPos() + cx; //  position de x avec les changements
-        if (x > racket.getWidth() / 2 && x < Window.width/2 - racket.getWidth() / 2) { // on regarde si sa depasse pas la fenetre 
+        double x = racket.getxPos() + cx; // position de x avec les changements
+        if (x > racket.getWidth() / 2 && x < Window.width / 2 - racket.getWidth() / 2) { // on regarde si sa depasse pas
+                                                                                         // la fenetre
             racket.setxPos(x); // on definit sa nouvelle positio
         }
     }
 
     public void moveBall(double cx) {
-        double x = ball.getxPos() + cx; //  position de x avec les changements
-        if (x > ball.getSize() / 2 && x < Window.width/2 - ball.getSize() / 2) { // on regarde si sa depasse pas la fenetre 
+        double x = ball.getxPos() + cx; // position de x avec les changements
+        if (x > ball.getSize() / 2 && x < Window.width / 2 - ball.getSize() / 2) { // on regarde si sa depasse pas la
+                                                                                   // fenetre
             ball.setxPos(x); // on definit sa nouvelle positio
         }
     }
 
-   
 }

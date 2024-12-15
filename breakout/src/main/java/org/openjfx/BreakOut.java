@@ -22,8 +22,9 @@ public class BreakOut extends Application {
     private Game currentGame;
     private Stage fenetre;
     private Menu menu;
+    private Selecteur selecteur;
     private LvlEnd end;
-    private Timeline gameLoop; 
+    private Timeline gameLoop;
     private boolean toucheGauche = false;
     private boolean toucheDroite = false;
     private boolean toucheGauche1 = false;
@@ -40,20 +41,26 @@ public class BreakOut extends Application {
 
     @Override
     public void start(Stage stage) {
+       
         this.fenetre = stage;
         window = new Window();
+        
+        this.selecteur = Selecteur.getInstance(fenetre, this);
+        Audio.getInstance().playMusic("/musique/fond1.mp3");
+
 
         // Afficher le menu
         
-        menu = new Menu(fenetre, this);
+        menu = new Menu(fenetre, this, Audio.getInstance());
         
     }
+    
 
-    //code pour le choix du type de niveau
+    // code pour le choix du type de niveau
     public void startGame(Game currentGame) {
 
         if (gameLoop != null) {
-            gameLoop.stop(); 
+            gameLoop.stop();
         }
 
         this.currentGame = currentGame;
@@ -67,7 +74,6 @@ public class BreakOut extends Application {
         //Prise en charge des evenement lier au clavier
         fenetre.addEventHandler(KeyEvent.KEY_PRESSED, this::toucheEnfoncer);
         fenetre.addEventHandler(KeyEvent.KEY_RELEASED, this::toucheRelacher);
-
 
         gameLoop = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         gameLoop.setCycleCount(Timeline.INDEFINITE);
@@ -151,11 +157,10 @@ public class BreakOut extends Application {
     public void showMenu() {
 
         if (gameLoop != null) {
-            gameLoop.stop(); 
+            gameLoop.stop();
         }
-        menu.showMenu();  
+        menu.showMenu();
     }
-
 
     // Boucle de jeu qui s'execute plusieurs fois par secondes (à toutes les frames)
     private void run(GraphicsContext gc) {
@@ -183,7 +188,7 @@ public class BreakOut extends Application {
         // Sinon on affiche l'écran de fin de partie
         else {
             gameLoop.stop();
-            end = new LvlEnd(fenetre, this,currentGame);
+            end = new LvlEnd(fenetre, this,currentGame,selecteur);
 		}
 	}
 
@@ -219,4 +224,3 @@ public class BreakOut extends Application {
         launch(args);
     }
 }
-

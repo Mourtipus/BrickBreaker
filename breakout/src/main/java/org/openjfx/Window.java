@@ -6,7 +6,6 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
 
-
 import org.openjfx.bricks.*;
 import org.openjfx.powerups.*;
 import org.openjfx.*;
@@ -30,12 +29,12 @@ public class Window {
         stage.show();
     }
 
-    public void setupStage(Stage stage, Canvas canvas,Canvas canvas2) {
+    public void setupStage(Stage stage, Canvas canvas, Canvas canvas2) {
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setTitle("Breakout");
-        TilePane sp= new TilePane(canvas,canvas2);
-        
+        TilePane sp = new TilePane(canvas, canvas2);
+
         stage.setScene(new Scene(sp));
         stage.show();
     }
