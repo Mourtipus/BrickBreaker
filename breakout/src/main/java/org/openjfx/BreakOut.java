@@ -5,17 +5,18 @@ import javafx.animation.Timeline;
 import javafx.application.Application;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
-
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import javafx.scene.input.KeyEvent;
+import org.openjfx.gamecore.Game;
+import org.openjfx.gamecore.GameMulti;
+import org.openjfx.menus.LvlEnd;
+import org.openjfx.menus.Menu;
+import org.openjfx.menus.PauseMenu;
 
-import org.openjfx.gamecore.*;
-import org.openjfx.menus.*;
-
-
+import org.openjfx.menus.Selecteur;
 public class BreakOut extends Application {
 
     private Window window;
@@ -24,7 +25,9 @@ public class BreakOut extends Application {
     private Menu menu;
     private Selecteur selecteur;
     private LvlEnd end;
+    private PauseMenu pause_menu;
     private Timeline gameLoop;
+    private boolean paused;
     private boolean toucheGauche = false;
     private boolean toucheDroite = false;
     private boolean toucheGauche1 = false;
@@ -33,11 +36,17 @@ public class BreakOut extends Application {
     private boolean toucheDroite2 = false;
     private boolean spaceKeyFocused = false;
     private final double vitesseRaquette = 7;
-
     private GameMulti game1;
     private GameMulti game2;
 
 
+    public Timeline getGameLoop(){
+        return this.gameLoop;
+    }
+
+    public void setPaused(boolean b){
+        this.paused=b;
+    }
 
     @Override
     public void start(Stage stage) {
@@ -50,8 +59,12 @@ public class BreakOut extends Application {
 
 
         // Afficher le menu
-        
         menu = new Menu(fenetre, this, Audio.getInstance());
+
+        //Prise en charge des evenement lier au clavier
+        fenetre.addEventHandler(KeyEvent.KEY_PRESSED, this::toucheEnfoncer);
+        fenetre.addEventHandler(KeyEvent.KEY_RELEASED, this::toucheRelacher);
+
         
     }
     
@@ -71,9 +84,6 @@ public class BreakOut extends Application {
         // Prise en charge des evenements de clics de la souris
 		canvas.setOnMouseMoved(mouseEvent -> currentGame.handleMouseMovementInput(mouseEvent));
         canvas.setOnMouseClicked(mouseEvent -> currentGame.handleMouseClick(mouseEvent));
-        //Prise en charge des evenement lier au clavier
-        fenetre.addEventHandler(KeyEvent.KEY_PRESSED, this::toucheEnfoncer);
-        fenetre.addEventHandler(KeyEvent.KEY_RELEASED, this::toucheRelacher);
 
         gameLoop = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         gameLoop.setCycleCount(Timeline.INDEFINITE);
@@ -97,9 +107,6 @@ public class BreakOut extends Application {
         
         // Cette classe permet de dessiner des formes, des textes etc...
         GraphicsContext gc2 = canvas2.getGraphicsContext2D();
-        fenetre.addEventHandler(KeyEvent.KEY_PRESSED, this::toucheEnfoncer);
-        fenetre.addEventHandler(KeyEvent.KEY_RELEASED, this::toucheRelacher);
-
 
         gameLoop = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc1,gc2)));
         gameLoop.setCycleCount(Timeline.INDEFINITE);
@@ -107,7 +114,6 @@ public class BreakOut extends Application {
         window.setupStage(fenetre, canvas1,canvas2);
 
         gameLoop.play();
-
     }
 
     private void run(GraphicsContext gc1,GraphicsContext gc2) {
@@ -199,9 +205,16 @@ public class BreakOut extends Application {
                     case Q -> {toucheGauche = true; toucheGauche1=true; }      
                     case D -> {toucheDroite = true; toucheDroite1=true;}
                     case SPACE -> spaceKeyFocused = true;
-                    default -> throw new IllegalArgumentException("Unexpected value: " + event.getCode());     
-               
-           
+                    case ESCAPE -> {
+                        if (paused){
+                        pause_menu.hidePauseMenu();
+                        pause_menu.resume();
+                    } else{
+                         gameLoop.pause();
+                         pause_menu = new PauseMenu(fenetre, this);
+                         pause_menu.showPauseMenu();
+                         paused =true;
+                    }}
         }
     }
 
@@ -212,13 +225,8 @@ public class BreakOut extends Application {
                     case Q -> {toucheGauche = false; toucheGauche1=false; }      
                     case D -> {toucheDroite = false; toucheDroite1=false;}
                     case SPACE -> spaceKeyFocused = false;
-                    default -> throw new IllegalArgumentException("Unexpected value: " + event.getCode());     
-                
-            
         }
     }
-
-
 
     public static void main(String[] args) {
         launch(args);
