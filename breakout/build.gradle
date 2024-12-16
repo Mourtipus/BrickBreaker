@@ -18,6 +18,9 @@ application {
 
 dependencies {
   implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'org.junit.jupiter:junit-jupiter:5.11.0-M1'
+}
+
 }
 task copyResources(type: Copy) {
     from 'src/main/resources'
@@ -25,3 +28,4 @@ task copyResources(type: Copy) {
 }
 
 processResources.dependsOn copyResources
+
