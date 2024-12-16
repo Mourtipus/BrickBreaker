@@ -16,7 +16,7 @@ import org.openjfx.menus.LvlEnd;
 import org.openjfx.menus.Menu;
 import org.openjfx.menus.PauseMenu;
 
-
+import org.openjfx.menus.Selecteur;
 public class BreakOut extends Application {
 
     private Window window;
