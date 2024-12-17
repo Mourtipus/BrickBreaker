@@ -9,6 +9,7 @@ public class FireballPowerUp extends PowerUp {
     private double xPos;
     private double yPos;
     private Game game;
+    private GameMulti gamemulti;
     private final double size = 20; // Taille du power-up
 
     public FireballPowerUp(double xPos, double yPos, Game game) {
@@ -16,6 +17,12 @@ public class FireballPowerUp extends PowerUp {
         this.xPos = xPos;
         this.yPos = yPos;
         this.game = game;
+    }
+    public FireballPowerUp(double xPos, double yPos, GameMulti gamemulti) {
+        super(xPos, yPos);
+        this.xPos = xPos;
+        this.yPos = yPos;
+        this.gamemulti = gamemulti;
     }
 
     @Override
@@ -52,7 +59,7 @@ public class FireballPowerUp extends PowerUp {
 
     @Override
     public void deactivate() {
-        // Implémentation de la désactivation si nécessaire
+
     }
 
     public double getxPos() {

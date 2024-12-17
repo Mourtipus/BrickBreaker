@@ -1,7 +1,7 @@
 package org.openjfx.gamecore;
 
 import org.openjfx.*;
-import org.openjfx.bricks.*;;
+import org.openjfx.bricks.*;
 
 public class Ball {
 

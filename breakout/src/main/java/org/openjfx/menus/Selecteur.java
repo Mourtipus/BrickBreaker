@@ -23,8 +23,10 @@ public class Selecteur {
 
     private Stage fenetre;
     private BreakOut gameApp;
+    private int res;
+    private static Selecteur instance;
 
-    public Selecteur(Stage fenetre, BreakOut gameApp) {
+    private Selecteur(Stage fenetre, BreakOut gameApp) {
         this.fenetre = fenetre;
         this.gameApp = gameApp;
     }
@@ -33,10 +35,11 @@ public class Selecteur {
        
         VBox mainLayout = new VBox(30); 
         mainLayout.setAlignment(Pos.CENTER); 
-        mainLayout.setStyle("-fx-background-image: url('file:src/main/resources/org/openjfx/image/biblio.jpg');" +"-fx-background-size: cover;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");    
+        mainLayout.setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" +"-fx-background-size: stretch;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
+
         
         Label title = new Label("Select level");
-        title.setStyle("-fx-font-size: 36px; -fx-text-fill: white;");
+        title.getStyleClass().add("font-titre");
         title.setAlignment(Pos.CENTER); 
         mainLayout.getChildren().add(title); 
     
@@ -50,26 +53,33 @@ public class Selecteur {
         row3.setAlignment(Pos.CENTER);
     
         
-        LevelButton(row1, "Level 1", "src/main/resources/org/openjfx/customLevel/level1.txt", 1);
-        LevelButton(row1, "Level 2", "src/main/resources/org/openjfx/customLevel/level2.txt", 2);
-        LevelButton(row1, "Level 3", "src/main/resources/org/openjfx/customLevel/level3.txt", 3);
+        LevelButton(row1, "Level 1", "src/main/resources/org/openjfx/customLevel/level1.txt",1);
+        LevelButton(row1, "Level 2", "src/main/resources/org/openjfx/customLevel/level2.txt",2);
+        LevelButton(row1, "Level 3", "src/main/resources/org/openjfx/customLevel/level3.txt",3);
     
-        LevelButton(row2, "Level 4", "src/main/resources/org/openjfx/customLevel/level4.txt", 4);
-        LevelButton(row2, "Level 5", "src/main/resources/org/openjfx/customLevel/level5.txt", 5);
-        LevelButton(row2, "Level 6", "src/main/resources/org/openjfx/customLevel/level6.txt", 6);
+        LevelButton(row2, "Level 4", "src/main/resources/org/openjfx/customLevel/level4.txt",4);
+        LevelButton(row2, "Level 5", "src/main/resources/org/openjfx/customLevel/level5.txt",5);
+        LevelButton(row2, "Level 6", "src/main/resources/org/openjfx/customLevel/level6.txt",6);
     
-        LevelButton(row3, "Level 7", "src/main/resources/org/openjfx/customLevel/level7.txt", 7);
-        LevelButton(row3, "Level 8", "src/main/resources/org/openjfx/customLevel/level8.txt", 8);
-        LevelButton(row3, "Level 9", "src/main/resources/org/openjfx/customLevel/level9.txt", 9);
+        LevelButton(row3, "Level 7", "src/main/resources/org/openjfx/customLevel/level7.txt",7);
+        LevelButton(row3, "Level 8", "src/main/resources/org/openjfx/customLevel/level8.txt",8);
+        LevelButton(row3, "Level 9", "src/main/resources/org/openjfx/customLevel/level9.txt",9);
     
         mainLayout.getChildren().addAll(row1, row2, row3);
     
         Button playCustomLevelButton = StyleBoutton("Custom Level");
+        playCustomLevelButton.getStyleClass().add("font-titre");
         playCustomLevelButton.setOnAction(event -> selectLevelAndStartGame());
-    
+
+        Button menuButton = StyleBoutton("Menu");
+        menuButton.setOnAction(e -> retourMenu());
+        menuButton.getStyleClass().add("font-titre");
+
         Button helpButton = StyleBoutton("Help");
+        helpButton.getStyleClass().add("font-titre");
+        
         Label helpText = new Label("Instructions sur la customisation \n blablablablab \n blablablabalbalabalbal \n oubaevkebvkjdbskvbakzvbizvbi"); // Texte 
-        helpText.setStyle("-fx-text-fill: white; -fx-font-size: 14px;");
+        helpText.getStyleClass().add("font-titre2");
         helpText.setVisible(false); //le visibilité du texte pour qu'on voit pas au début
     
 
@@ -83,10 +93,16 @@ public class Selecteur {
         HBox buttonBox = new HBox(20);
         buttonBox.setAlignment(Pos.CENTER); 
         buttonBox.getChildren().addAll(playCustomLevelButton, helpButton); 
-        mainLayout.getChildren().addAll(buttonBox, helpText); 
+
+        HBox ReturnBox= new HBox(0);
+        ReturnBox.setAlignment(Pos.BOTTOM_CENTER);
+        ReturnBox.getChildren().addAll(menuButton);
+
+        mainLayout.getChildren().addAll(buttonBox, helpText,ReturnBox); 
     
 
         Scene scene = new Scene(mainLayout, Window.width, Window.height);
+        scene.getStylesheets().add("org/openjfx/styles.css");
         fenetre.setScene(scene);
         fenetre.setTitle("Breakout");
         fenetre.show();
@@ -99,29 +115,33 @@ public class Selecteur {
         );
         File selectedFile = fileChooser.showOpenDialog(fenetre);
         try {
-            LevelFromFile newLevel = new LevelFromFile(selectedFile);
+            LevelFromFile newLevel = new LevelFromFile(selectedFile,false);
             gameApp.startGame(new Game(newLevel));
         } catch (IOException e) {
             throw new RuntimeException(e);
+        } catch (InvalidFormatException e){
+            System.err.println("Validation failed :"+ e.getMessage());
         }
     }
 
-    private void LevelButton(HBox row, String buttonText, String fileName, int lvlId) {
+    private void LevelButton(HBox row, String buttonText, String fileName,int lvlnumber) {
         Button levelButton = StyleBoutton(buttonText);
+        levelButton.getStyleClass().add("font-titre");
         levelButton.setOnAction(e -> {
             try {
+                this.res = lvlnumber;
                 File fileChooser = new File(fileName);
                 if (!fileChooser.exists()) {
                     throw new IOException("Fichier non trouvé : " + fileName);
                 }
-                LevelFromFile level = new LevelFromFile(fileChooser);
+                LevelFromFile level = new LevelFromFile(fileChooser,false);
                 gameApp.startGame(new Game(level));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
+            } catch (InvalidFormatException ex) {
+                System.err.println("Validation failed :"+ ex.getMessage());
             }
         });
-        // desactive le bouton si le niveau n'a pas été atteint dans la sauvegarde
-        levelButton.setDisable(isLevelDisable(lvlId));
         row.getChildren().add(levelButton);
     }
     
@@ -144,13 +164,7 @@ public class Selecteur {
             scale.setToY(1.05);
             scale.play();
 
-            button.setStyle("-fx-font-size: 24px; " +
-                             "-fx-text-fill: white; " +
-                             "-fx-background-color: rgba(255, 100, 0, 0.8); " +
-                             "-fx-padding: 10; " +
-                             "-fx-border-radius: 10; " +
-                             "-fx-background-radius: 10; " +
-                             "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
+            button.setStyle("-fx-font-size: 24px; " +"-fx-text-fill: white; " +"-fx-background-color: rgba(183, 4, 4, 0.8); " + "-fx-padding: 10; " +"-fx-border-radius: 10; " +"-fx-background-radius: 10; " +"-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 15, 0, 0, 0);");
         });
 
         button.setOnMouseExited(e -> {
@@ -171,16 +185,22 @@ public class Selecteur {
         return button;
     }
 
-    /** Determine si un niveau est jouable selon la progression du joueur
-     * 
-     * @return true si ce niveau a été atteint dans la sauvegarde
-     */
-    private boolean isLevelDisable(int levelId) {
-        if(gameApp.getCurrentSave() != null) {
-            return levelId > gameApp.getCurrentSave().currentLevel;
+    public static Selecteur getInstance(Stage fenetre, BreakOut gameApp) {
+        if (instance == null) {
+            instance = new Selecteur(fenetre, gameApp);
         }
+        return instance;
+    }
 
-        // retourne que c'est désactivé peut importe le niveau sauf le 1 car il est toujours jouable
-        return levelId != 1;
+    public int getLvlnumber() {
+        return this.res;
+    }
+
+    public void setLvlnumber(int res) {
+        this.res = res;
+    }
+
+    private void retourMenu(){
+        gameApp.showMenu();
     }
 }
