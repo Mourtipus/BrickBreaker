@@ -14,9 +14,19 @@ gradle-app.setting
 # Cache of project
 .gradletasknamecache
 
+#intellij
+.idea
+
+#compiled
+.bin/
+
 # Eclipse Gradle plugin generated files
 # Eclipse Core
 .project
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
 breakout/bin/main/org/openjfx/BreakOut.class
+
+
+# ignore le fichier de sauvegarde des scores
+breakout/scores.json
