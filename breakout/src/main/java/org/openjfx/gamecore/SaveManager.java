@@ -36,8 +36,7 @@ public class SaveManager {
 
         ArrayList<Save> saves = new ArrayList<>();
 
-        // TODO gerer currentlevel
-        saves.add(new Save("player", 10, now.format(dateTimeFormatter)));
+        saves.add(new Save("player", game.getLevelNumber(), now.format(dateTimeFormatter)));
 
         createNewJsonFile("save.json", saves);
 
@@ -138,12 +137,12 @@ public class SaveManager {
 
     public class Save {
         public String playerName;
-        public int currentLevel;
+        public int highestEndedLevel;
         public String lastConnectionDate;
 
         Save(String playerName, int currentLevel, String lastConnectionDate) {
             this.playerName = playerName;
-            this.currentLevel = currentLevel;
+            this.highestEndedLevel = currentLevel;
             this.lastConnectionDate = lastConnectionDate;
         }
     }
