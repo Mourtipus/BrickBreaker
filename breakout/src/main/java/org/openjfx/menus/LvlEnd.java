@@ -94,15 +94,6 @@ public class LvlEnd {
                     retourMenu();
             });
 
-            Button saveProgressionButton = StyleBoutton("Sauvegarder la progression");
-            saveProgressionButton.getStyleClass().add("font-titre");
-            saveProgressionButton.setOnAction(e -> {
-                saveProgressionButton.setDisable(true);
-                currentGame.saveProgression();
-                // met a jour la sauvegarde dans l'appli de jeu
-                gameApp.updateSave();
-            });
-
                 textLayout.getChildren().addAll(title, score);
 
                 Button rePlayButton = StyleBoutton("Rejouer");
@@ -136,7 +127,12 @@ public class LvlEnd {
                             System.err.println("Validation failed :"+ ex.getMessage());
                         }
                     });
-                    buttonLayout.getChildren().addAll(nextButton, rePlayButton, saveProgressionButton ,menuButton);
+                    buttonLayout.getChildren().addAll(nextButton, rePlayButton ,menuButton);
+                    
+                    // a la fin de la partie, le score est sauvegardé
+                    currentGame.saveProgression();
+                    // met a jour la sauvegarde dans l'appli de jeu
+                    gameApp.updateSave();
                 }else{
                     buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton ,menuButton);
                     }

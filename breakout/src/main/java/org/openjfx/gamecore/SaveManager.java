@@ -38,7 +38,7 @@ public class SaveManager {
 
         saves.add(new Save("player", game.getLevelNumber(), now.format(dateTimeFormatter)));
 
-        createNewJsonFile("save.json", saves);
+        createNewJsonFile(path, saves);
 
     }
 

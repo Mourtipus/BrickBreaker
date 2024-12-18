@@ -42,7 +42,7 @@ public class BreakOut extends Application {
     private GameMulti game2;
 
     private SaveManager.Save currentSave;
-    private String savePath = "";
+    private String savePath = null;
 
     public Timeline getGameLoop(){
         return this.gameLoop;
@@ -251,7 +251,6 @@ public class BreakOut extends Application {
             currentSave = SaveManager.loadProgression(savePath);
         }
         catch(RuntimeException e) {
-            
         }
     }
     public String getSavePath() {
