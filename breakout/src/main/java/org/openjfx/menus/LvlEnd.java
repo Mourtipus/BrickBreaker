@@ -79,7 +79,6 @@ public class LvlEnd {
                 VBox buttonLayout = new VBox(10);
                 buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu
 
-
                 Button menuButton = StyleBoutton("Menu");
                 menuButton.getStyleClass().add("font-titre");
                 menuButton.setOnAction(e -> {
@@ -130,7 +129,6 @@ public class LvlEnd {
                 }else{
                     buttonLayout.getChildren().addAll(rePlayButton ,menuButton);
                     }
-
                 endLayout.getChildren().addAll(textLayout, buttonLayout);
 
                 endLayout.setAlignment(Pos.CENTER); // Centrer tout le contenu

@@ -146,8 +146,6 @@ public class Selecteur {
         if(lvlnumber > save.highestEndedLevel+1) {
             levelButton.setDisable(true);
         }
-
-
         row.getChildren().add(levelButton);
     }
     

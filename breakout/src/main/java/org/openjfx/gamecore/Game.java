@@ -52,7 +52,6 @@ public class Game {
         this.levelNumber = levelNumber;
         this.savePath = savePath;
     }
-
     // Code exécuté plusieurs fois par seconde
     public void run(GraphicsContext gc) {
 
@@ -434,7 +433,7 @@ public class Game {
     }
 
     public void createNewProgressionSave(String folderPath, String filename) {
-        saveManager.createNewProgressionSave(folderPath, filename);
+        SaveManager.createNewProgressionSave(folderPath, filename);
     }
 
     public void saveScore() {
