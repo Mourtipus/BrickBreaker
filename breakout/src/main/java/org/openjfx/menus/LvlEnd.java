@@ -79,12 +79,6 @@ public class LvlEnd {
                 VBox buttonLayout = new VBox(10);
                 buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu
 
-                Button saveScoreButton = StyleBoutton("Sauvegarder le score");
-                saveScoreButton.getStyleClass().add("font-titre");
-                saveScoreButton.setOnAction(e -> {
-                    saveScoreButton.setDisable(true);
-                    currentGame.saveScore();
-                });
 
                 Button menuButton = StyleBoutton("Menu");
                 menuButton.getStyleClass().add("font-titre");
@@ -134,10 +128,8 @@ public class LvlEnd {
                     // met a jour la sauvegarde dans l'appli de jeu
                     gameApp.updateSave();
                 }else{
-                    buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton ,menuButton);
+                    buttonLayout.getChildren().addAll(rePlayButton ,menuButton);
                     }
-
-
 
                 endLayout.getChildren().addAll(textLayout, buttonLayout);
 

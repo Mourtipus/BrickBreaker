@@ -149,8 +149,6 @@ public class Menu {
             } catch(Exception e) {
                 showError("erreur","Impossible de charger la sauvegarde" );
             }
-        } else {
-            showError("erreur", "selectionnez un fichier");
         }
     }
 
@@ -171,8 +169,6 @@ public class Menu {
             } catch(Exception e) {
                 showError("erreur","Impossible de créer la sauvegarde");
             }
-        } else {
-            showError("erreur", "selectionnez un dossier");
         }
     }
 

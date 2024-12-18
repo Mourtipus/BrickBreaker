@@ -32,7 +32,7 @@ public class SaveManager {
     public static void createNewProgressionSave(String folderPath, String filename) {
         
         ArrayList<Save> saves = new ArrayList<>();
-        saves.add(new Save(1));
+        saves.add(new Save(0));
         createNewJsonFile(folderPath + "\\" + filename + ".json", saves);
     }
 
