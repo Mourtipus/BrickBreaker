@@ -43,12 +43,13 @@ public class Menu {
         Label title = new Label("BREAKOUT");
         title.getStyleClass().add("font-titre");
 
-        Button continueSave = StyleBoutton("Continuer une partie");
-        continueSave.getStyleClass().add("font-titre");
-        continueSave.setOnAction(e -> loadSaveFromFile());
 
         VBox buttonLayout = new VBox(20);
         buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
+
+        Button continueSave = StyleBoutton("Jouer une partie");
+        continueSave.getStyleClass().add("font-titre");
+        continueSave.setOnAction(e -> loadSaveFromFile());
 
         Button playButton = StyleBoutton("Jouer");
         playButton.getStyleClass().add("font-titre");
@@ -126,20 +127,33 @@ public class Menu {
     private void loadSaveFromFile() {
         JFileChooser fileChooser = new JFileChooser();
         
-        int result = fileChooser.showSaveDialog(null);   
+        int result = fileChooser.showOpenDialog(null);   
 
         if (result == JFileChooser.APPROVE_OPTION) {
             File selectedFile = fileChooser.getSelectedFile();
             gameApp.setSavePath(selectedFile.getAbsolutePath());
             gameApp.updateSave();
-            LevelSelector();
+            // si la save est valide 
+            try {
+                LevelSelector();
+            } catch(Exception e) {
+                showError("erreur","Impossible de charger la sauvegarde" );
+            }
         } else {
-            System.out.println("Aucun fichier sélectionné.");
+            showError("erreur","Impossible de charger la sauvegarde" );
         }
     }
 
     public void createNewSave() {
         
+    }
+
+    private void showError(String title, String message) {
+        Alert alert = new Alert(AlertType.ERROR);
+        alert.setTitle(title); 
+        alert.setHeaderText(null); 
+        alert.setContentText(message); 
+        alert.showAndWait();
     }
 
 }
