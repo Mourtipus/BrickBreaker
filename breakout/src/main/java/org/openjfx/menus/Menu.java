@@ -163,7 +163,7 @@ public class Menu {
 
         if (selectedDirectory != null) {
             SaveManager.createNewProgressionSave(selectedDirectory.getAbsolutePath(), "savebreakout");            
-            gameApp.setSavePath(selectedDirectory.getAbsolutePath()+"savebreakout.json");
+            gameApp.setSavePath(selectedDirectory.getAbsolutePath()+"\\savebreakout.json");
             gameApp.updateSave();
             // si la save est valide 
             try {

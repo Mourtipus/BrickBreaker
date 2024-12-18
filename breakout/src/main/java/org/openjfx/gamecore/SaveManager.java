@@ -33,7 +33,7 @@ public class SaveManager {
         
         ArrayList<Save> saves = new ArrayList<>();
         saves.add(new Save(1));
-        createNewJsonFile(folderPath + filename + ".json", saves);
+        createNewJsonFile(folderPath + "\\" + filename + ".json", saves);
     }
 
     public void saveProgression(String path) {
