@@ -129,12 +129,12 @@ public class Menu {
     }
 
     private void loadSaveFromFile() {
-        JFileChooser fileChooser = new JFileChooser();
-        
-        int result = fileChooser.showOpenDialog(null);   
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Sélectionner un fichier de sauvegarde json");
 
-        if (result == JFileChooser.APPROVE_OPTION) {
-            File selectedFile = fileChooser.getSelectedFile();
+        File selectedFile = fileChooser.showOpenDialog(null);
+
+        if (selectedFile != null) {            
             gameApp.setSavePath(selectedFile.getAbsolutePath());
             gameApp.updateSave();
             // si la save est valide 
@@ -144,7 +144,7 @@ public class Menu {
                 showError("erreur","Impossible de charger la sauvegarde" );
             }
         } else {
-            showError("erreur","Impossible de charger la sauvegarde" );
+            showError("erreur", "selectionnez un fichier");
         }
     }
 
