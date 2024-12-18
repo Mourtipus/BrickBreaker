@@ -42,6 +42,7 @@ public class BreakOut extends Application {
     private GameMulti game2;
 
     private SaveManager.Save currentSave;
+    private String savePath = "";
 
     public Timeline getGameLoop(){
         return this.gameLoop;
@@ -60,13 +61,8 @@ public class BreakOut extends Application {
         this.selecteur = Selecteur.getInstance(fenetre, this);
         Audio.getInstance().playMusic("/musique/fond1.mp3");
 
-        
-        try {
-            currentSave = SaveManager.loadProgression();
-        }
-        catch(RuntimeException e) {
-
-        }
+        // premier chargement de la save
+        updateSave();
 
         // Afficher le menu
         menu = new Menu(fenetre, this, Audio.getInstance());
@@ -248,5 +244,20 @@ public class BreakOut extends Application {
     }
     public void setCurrentSave(SaveManager.Save currentSave) {
         this.currentSave = currentSave;
+    }
+    public void updateSave() {
+        
+        try {
+            currentSave = SaveManager.loadProgression(savePath);
+        }
+        catch(RuntimeException e) {
+            
+        }
+    }
+    public String getSavePath() {
+        return savePath;
+    }
+    public void setSavePath(String savePath) {
+        this.savePath = savePath;
     }
 }

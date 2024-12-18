@@ -3,13 +3,19 @@ package org.openjfx.menus;
 import javafx.animation.ScaleTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+
+import java.io.File;
+import java.text.NumberFormat.Style;
+
+import javax.swing.JFileChooser;
 
 import org.openjfx.*;
 
@@ -37,6 +43,10 @@ public class Menu {
         Label title = new Label("BREAKOUT");
         title.getStyleClass().add("font-titre");
 
+        Button continueSave = StyleBoutton("Continuer une partie");
+        continueSave.getStyleClass().add("font-titre");
+        continueSave.setOnAction(e -> loadSaveFromFile());
+
         VBox buttonLayout = new VBox(20);
         buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
 
@@ -57,7 +67,7 @@ public class Menu {
         exitButton.getStyleClass().add("font-titre");
         exitButton.setOnAction(e -> fenetre.close());
 
-        buttonLayout.getChildren().addAll(playButton, settingsButton,multiButton, exitButton);
+        buttonLayout.getChildren().addAll(continueSave ,playButton,settingsButton,multiButton, exitButton);
 
         mainLayout.getChildren().addAll(title, buttonLayout);
 
@@ -112,4 +122,24 @@ public class Menu {
         Settings settings = new Settings(fenetre, gameApp,audioManager);
         settings.showSettings();
     }
+
+    private void loadSaveFromFile() {
+        JFileChooser fileChooser = new JFileChooser();
+        
+        int result = fileChooser.showSaveDialog(null);   
+
+        if (result == JFileChooser.APPROVE_OPTION) {
+            File selectedFile = fileChooser.getSelectedFile();
+            gameApp.setSavePath(selectedFile.getAbsolutePath());
+            gameApp.updateSave();
+            LevelSelector();
+        } else {
+            System.out.println("Aucun fichier sélectionné.");
+        }
+    }
+
+    public void createNewSave() {
+        
+    }
+
 }

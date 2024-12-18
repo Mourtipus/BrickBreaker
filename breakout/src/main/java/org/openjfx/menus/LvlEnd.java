@@ -99,6 +99,8 @@ public class LvlEnd {
             saveProgressionButton.setOnAction(e -> {
                 saveProgressionButton.setDisable(true);
                 currentGame.saveProgression();
+                // met a jour la sauvegarde dans l'appli de jeu
+                gameApp.updateSave();
             });
 
                 textLayout.getChildren().addAll(title, score);
@@ -109,7 +111,7 @@ public class LvlEnd {
                 rePlayButton.setOnAction(e -> {
                     
                     Audio.getInstance().playMusic("/musique/fond1.mp3");
-                    gameApp.startGame(new Game(currentGame.getLevel()));
+                    gameApp.startGame(new Game(currentGame.getLevel(), selecteur.getLvlnumber(), gameApp.getSavePath()));
                 });
 
 
@@ -126,7 +128,7 @@ public class LvlEnd {
                         }
                         try {
                             LevelFromFile level = new LevelFromFile(fileChooser,false);
-                            gameApp.startGame(new Game(level));
+                            gameApp.startGame(new Game(level, selecteur.getLvlnumber() + 1, gameApp.getSavePath()));
                             selecteur.setLvlnumber(nextLevel);
                         } catch (IOException e1) {
                             throw new RuntimeException(e1);

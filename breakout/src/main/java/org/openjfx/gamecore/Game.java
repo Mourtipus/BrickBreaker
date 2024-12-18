@@ -41,12 +41,16 @@ public class Game {
     private boolean ballLaunched = false;
 
     private Level level;
+    private int levelNumber;
+    private String savePath;
 
     // Initialisation de la partie
-    public Game(Level level) {
+    public Game(Level level, int levelNumber, String savePath) {
         this.level = level;
         bricks = level.getBricks();
         balls.add(ball);
+        this.levelNumber = levelNumber;
+        this.savePath = savePath;
     }
 
     // Code exécuté plusieurs fois par seconde
@@ -418,7 +422,7 @@ public class Game {
     }
 
     public void saveProgression() {
-        saveManager.saveProgression();
+        saveManager.saveProgression(savePath);
     }
 
     /**
@@ -426,7 +430,7 @@ public class Game {
      * 
      */
     public void loadProgression() {
-        saveManager.loadProgression();
+        SaveManager.loadProgression(savePath);
     }
 
     public void saveScore() {
@@ -436,6 +440,9 @@ public class Game {
     public Level getLevel() {
 
         return level;
+    }
+    public int getLevelNumber() {
+        return levelNumber;
     }
 
     public void moveRacket(double cx) {

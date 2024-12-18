@@ -30,7 +30,7 @@ public class SaveManager {
         this.game = game;
     }
 
-    public void saveProgression() {
+    public void saveProgression(String path) {
         
         LocalDateTime now = LocalDateTime.now();
 
@@ -42,9 +42,9 @@ public class SaveManager {
 
     }
 
-    public static Save loadProgression(){
+    public static Save loadProgression(String path){
 
-        try (FileReader reader = new FileReader("save.json")) {
+        try (FileReader reader = new FileReader(path)) {
                                             
             Type listType = TypeToken.getParameterized(ArrayList.class, Save.class).getType();
             ArrayList<Save> dataInFile = new Gson().fromJson(reader, listType);

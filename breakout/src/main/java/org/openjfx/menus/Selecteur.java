@@ -116,7 +116,7 @@ public class Selecteur {
         File selectedFile = fileChooser.showOpenDialog(fenetre);
         try {
             LevelFromFile newLevel = new LevelFromFile(selectedFile,false);
-            gameApp.startGame(new Game(newLevel));
+            gameApp.startGame(new Game(newLevel, getLvlnumber(), gameApp.getSavePath()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         } catch (InvalidFormatException e){
@@ -135,13 +135,19 @@ public class Selecteur {
                     throw new IOException("Fichier non trouvé : " + fileName);
                 }
                 LevelFromFile level = new LevelFromFile(fileChooser,false);
-                gameApp.startGame(new Game(level));
+                gameApp.startGame(new Game(level, lvlnumber, gameApp.getSavePath()));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             } catch (InvalidFormatException ex) {
                 System.err.println("Validation failed :"+ ex.getMessage());
             }
         });
+        SaveManager.Save save = gameApp.getCurrentSave();
+        if(lvlnumber > save.highestEndedLevel+1) {
+            levelButton.setDisable(true);
+        }
+
+
         row.getChildren().add(levelButton);
     }
     
