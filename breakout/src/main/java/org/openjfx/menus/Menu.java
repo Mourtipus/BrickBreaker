@@ -52,9 +52,15 @@ public class Menu {
         VBox buttonLayout = new VBox(20);
         buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
 
-        Button continueSaveButton = StyleBoutton("Jouer une partie");
+        Button continueSaveButton = StyleBoutton("Continuer une partie");
         continueSaveButton.getStyleClass().add("font-titre");
-        continueSaveButton.setOnAction(e -> loadSaveFromFile());
+        continueSaveButton.setOnAction(e -> {
+            if(gameApp.getCurrentSave() != null) {
+                LevelSelector();
+            } else {
+                loadSaveFromFile();
+            }
+        });
 
         Button createNewSaveButton = StyleBoutton("Nouvelle partie");
         createNewSaveButton.getStyleClass().add("font-titre");
