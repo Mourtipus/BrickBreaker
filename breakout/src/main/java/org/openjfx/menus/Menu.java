@@ -7,8 +7,12 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.DirectoryChooser;
 import javafx.stage.FileChooser;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -18,6 +22,7 @@ import java.text.NumberFormat.Style;
 import javax.swing.JFileChooser;
 
 import org.openjfx.*;
+import org.openjfx.gamecore.*;;
 
 
 public class Menu {
@@ -47,14 +52,13 @@ public class Menu {
         VBox buttonLayout = new VBox(20);
         buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
 
-        Button continueSave = StyleBoutton("Jouer une partie");
-        continueSave.getStyleClass().add("font-titre");
-        continueSave.setOnAction(e -> loadSaveFromFile());
+        Button continueSaveButton = StyleBoutton("Jouer une partie");
+        continueSaveButton.getStyleClass().add("font-titre");
+        continueSaveButton.setOnAction(e -> loadSaveFromFile());
 
-        Button playButton = StyleBoutton("Jouer");
-        playButton.getStyleClass().add("font-titre");
-        playButton.setOnAction(e -> LevelSelector()); 
-        
+        Button createNewSaveButton = StyleBoutton("Nouvelle partie");
+        createNewSaveButton.getStyleClass().add("font-titre");
+        createNewSaveButton.setOnAction(e -> createNewSave());
 
         Button settingsButton =  StyleBoutton("Paramètres");
         settingsButton.getStyleClass().add("font-titre");
@@ -68,7 +72,7 @@ public class Menu {
         exitButton.getStyleClass().add("font-titre");
         exitButton.setOnAction(e -> fenetre.close());
 
-        buttonLayout.getChildren().addAll(continueSave ,playButton,settingsButton,multiButton, exitButton);
+        buttonLayout.getChildren().addAll(continueSaveButton, createNewSaveButton ,settingsButton,multiButton, exitButton);
 
         mainLayout.getChildren().addAll(title, buttonLayout);
 
@@ -145,7 +149,25 @@ public class Menu {
     }
 
     public void createNewSave() {
-        
+
+        DirectoryChooser directoryChooser = new DirectoryChooser();
+        directoryChooser.setTitle("Sélectionnez le dossier vers lequel sauvegarder");
+
+        File selectedDirectory = directoryChooser.showDialog(null);
+
+        if (selectedDirectory != null) {
+            SaveManager.createNewProgressionSave(selectedDirectory.getAbsolutePath(), "savebreakout");            
+            gameApp.setSavePath(selectedDirectory.getAbsolutePath()+"savebreakout.json");
+            gameApp.updateSave();
+            // si la save est valide 
+            try {
+                LevelSelector();
+            } catch(Exception e) {
+                showError("erreur","Impossible de créer la sauvegarde");
+            }
+        } else {
+            showError("erreur", "selectionnez un dossier");
+        }
     }
 
     private void showError(String title, String message) {
@@ -155,5 +177,4 @@ public class Menu {
         alert.setContentText(message); 
         alert.showAndWait();
     }
-
 }

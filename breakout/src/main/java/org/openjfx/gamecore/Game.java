@@ -433,6 +433,10 @@ public class Game {
         SaveManager.loadProgression(savePath);
     }
 
+    public void createNewProgressionSave(String folderPath, String filename) {
+        saveManager.createNewProgressionSave(folderPath, filename);
+    }
+
     public void saveScore() {
         saveManager.saveScore();
     }

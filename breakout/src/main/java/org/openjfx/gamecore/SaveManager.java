@@ -20,7 +20,6 @@ import java.util.ArrayList;
 public class SaveManager {
 
     private Game game;
-    Gson gson = new Gson();
     DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
     
     /**
@@ -30,14 +29,17 @@ public class SaveManager {
         this.game = game;
     }
 
+    public static void createNewProgressionSave(String folderPath, String filename) {
+        
+        ArrayList<Save> saves = new ArrayList<>();
+        saves.add(new Save(1));
+        createNewJsonFile(folderPath + filename + ".json", saves);
+    }
+
     public void saveProgression(String path) {
         
-        LocalDateTime now = LocalDateTime.now();
-
         ArrayList<Save> saves = new ArrayList<>();
-
-        saves.add(new Save("player", game.getLevelNumber(), now.format(dateTimeFormatter)));
-
+        saves.add(new Save(game.getLevelNumber()));
         createNewJsonFile(path, saves);
 
     }
@@ -73,7 +75,7 @@ public class SaveManager {
      * @param dataToSave Liste structurée de toutes les données à mettre dans le fichier
      * @param typeClass Type de données 
      */
-    private <T> void saveDataInJsonFile(String path, ArrayList<T> dataToSave, Class<T> typeClass) {
+    private static <T> void saveDataInJsonFile(String path, ArrayList<T> dataToSave, Class<T> typeClass) {
 
         try {
             File saveFile = new File(path);
@@ -91,7 +93,9 @@ public class SaveManager {
         }
     }
 
-    private <T> void createNewJsonFile(String path, ArrayList<T> dataToCreate) {
+    private static <T> void createNewJsonFile(String path, ArrayList<T> dataToCreate) {
+   
+        Gson gson = new Gson();
     
         try {
             FileWriter fileWritter = new FileWriter(path);
@@ -103,7 +107,9 @@ public class SaveManager {
         }
     }
 
-    private <T> void writeToExistingJsonFile(String path, ArrayList<T> dataToAdd, Class<T> typeClass) {
+    private static <T> void writeToExistingJsonFile(String path, ArrayList<T> dataToAdd, Class<T> typeClass) {
+
+        Gson gson = new Gson();
         // lis le fichier 
         try (FileReader reader = new FileReader(path)) {
                                             
@@ -135,15 +141,11 @@ public class SaveManager {
         }
     }
 
-    public class Save {
-        public String playerName;
+    public static class Save {
         public int highestEndedLevel;
-        public String lastConnectionDate;
 
-        Save(String playerName, int currentLevel, String lastConnectionDate) {
-            this.playerName = playerName;
+        Save(int currentLevel) {
             this.highestEndedLevel = currentLevel;
-            this.lastConnectionDate = lastConnectionDate;
         }
     }
 }

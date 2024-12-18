@@ -259,4 +259,7 @@ public class BreakOut extends Application {
     public void setSavePath(String savePath) {
         this.savePath = savePath;
     }
+    public Game getCurrentGame() {
+        return currentGame;
+    }
 }
