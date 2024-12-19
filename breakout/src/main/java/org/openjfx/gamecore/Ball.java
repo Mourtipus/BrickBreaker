@@ -77,11 +77,11 @@ public class Ball {
     }
 
     public void setxSpeed(double xSpeed) {
-        this.xSpeed = xSpeed; // Méthode pour définir la vitesse X
+        this.xSpeed = xSpeed;
     }
 
     public void setySpeed(double ySpeed) {
-        this.ySpeed = ySpeed; // Méthode pour définir la vitesse Y
+        this.ySpeed = ySpeed;
     }
 
     public int getSize() {

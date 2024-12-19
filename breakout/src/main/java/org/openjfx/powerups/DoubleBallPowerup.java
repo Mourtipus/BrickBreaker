@@ -16,9 +16,9 @@ public class DoubleBallPowerup extends PowerUp {
 
     @Override
     protected void draw(GraphicsContext gc) {
-        // Dessiner le power-up (par exemple, un cercle ou une autre forme distinctive)
-        gc.setFill(Color.YELLOW); // On choisit la couleur jaune pour représenter le power-up
-        gc.fillOval(getxPos(), getyPos(), 20, 20); // Dessiner un cercle pour représenter le power-up
+
+        gc.setFill(Color.YELLOW); // jaune pour représenter le power-up
+        gc.fillOval(getxPos(), getyPos(), 20, 20);
     }
 
     @Override

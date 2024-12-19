@@ -192,7 +192,7 @@ public class GameMulti {
     private void generateRandomPowerUp(double xPos, double yPos) {
         int powerUpType = random.nextInt(3);
         if (powerUpType == 0) {
-            currentPowerUp = new SpeedDebuffPowerUp(xPos, yPos);
+            currentPowerUp = new WidthBuffPowerUp(xPos, yPos);
         } else if (powerUpType == 1) {
             currentPowerUp = new WidthBuffPowerUp(xPos, yPos);
 
