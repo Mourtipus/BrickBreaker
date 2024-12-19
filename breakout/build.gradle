@@ -21,7 +21,7 @@ dependencies {
     implementation 'org.junit.jupiter:junit-jupiter:5.11.0-M1'
 }
 
-}
+
 task copyResources(type: Copy) {
     from 'src/main/resources'
     into "$buildDir/resources/main"
