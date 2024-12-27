@@ -16,6 +16,8 @@ import org.openjfx.menus.LvlEnd;
 import org.openjfx.menus.Menu;
 import org.openjfx.menus.PauseMenu;
 
+import org.openjfx.gamecore.*;
+
 import org.openjfx.menus.Selecteur;
 public class BreakOut extends Application {
 
@@ -39,6 +41,8 @@ public class BreakOut extends Application {
     private GameMulti game1;
     private GameMulti game2;
 
+    private SaveManager.Save currentSave;
+    private String savePath = null;
 
     public Timeline getGameLoop(){
         return this.gameLoop;
@@ -57,6 +61,8 @@ public class BreakOut extends Application {
         this.selecteur = Selecteur.getInstance(fenetre, this);
         Audio.getInstance().playMusic("/musique/fond1.mp3");
 
+        // premier chargement de la save
+        updateSave();
 
         // Afficher le menu
         menu = new Menu(fenetre, this, Audio.getInstance());
@@ -89,6 +95,7 @@ public class BreakOut extends Application {
         gameLoop.setCycleCount(Timeline.INDEFINITE);
 
         window.setupStage(fenetre, canvas);
+
 
         gameLoop.play();
     }
@@ -230,5 +237,29 @@ public class BreakOut extends Application {
 
     public static void main(String[] args) {
         launch(args);
+    }
+
+    public SaveManager.Save getCurrentSave() {
+        return currentSave;
+    }
+    public void setCurrentSave(SaveManager.Save currentSave) {
+        this.currentSave = currentSave;
+    }
+    public void updateSave() {
+        
+        try {
+            currentSave = SaveManager.loadProgression(savePath);
+        }
+        catch(RuntimeException e) {
+        }
+    }
+    public String getSavePath() {
+        return savePath;
+    }
+    public void setSavePath(String savePath) {
+        this.savePath = savePath;
+    }
+    public Game getCurrentGame() {
+        return currentGame;
     }
 }

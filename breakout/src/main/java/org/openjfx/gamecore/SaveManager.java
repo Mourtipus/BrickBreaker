@@ -19,22 +19,8 @@ import java.util.ArrayList;
  */
 public class SaveManager {
 
-    // classe qui est la structure d'un score, necessaire pour enregistrer les scores avec gson
-    class ScoreStructure {
-        private String date;
-        private int score;
-
-        ScoreStructure(String date, int score) {
-            this.date = date;
-            this.score = score;
-        }
-    }
-
     private Game game;
-    Gson gson = new Gson();
     DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
-
-    String saveFilePath = "scores.json";
     
     /**
      * @param game partie de jeu à sauvegarder
@@ -43,11 +29,32 @@ public class SaveManager {
         this.game = game;
     }
 
-    public void saveProgression() {
+    public static void createNewProgressionSave(String folderPath, String filename) {
         
+        ArrayList<Save> saves = new ArrayList<>();
+        saves.add(new Save(0));
+        createNewJsonFile(folderPath + "\\" + filename + ".json", saves);
     }
 
-    public void loadProgression() {
+    public void saveProgression(String path) {
+        
+        ArrayList<Save> saves = new ArrayList<>();
+        saves.add(new Save(game.getLevelNumber()));
+        createNewJsonFile(path, saves);
+
+    }
+
+    public static Save loadProgression(String path){
+
+        try (FileReader reader = new FileReader(path)) {
+                                            
+            Type listType = TypeToken.getParameterized(ArrayList.class, Save.class).getType();
+            ArrayList<Save> dataInFile = new Gson().fromJson(reader, listType);
+            return dataInFile.get(0);
+        
+        } catch (IOException e) {
+            throw new RuntimeException("Fichier ilisible", e);
+        }
 
     }
 
@@ -55,54 +62,90 @@ public class SaveManager {
         
         LocalDateTime now = LocalDateTime.now();
 
+        ArrayList<ScoreStructure> scores = new ArrayList<>();
+        scores.add(new ScoreStructure(now.format(dateTimeFormatter), game.getScore()));
+
+        saveDataInJsonFile("scores.json", scores, ScoreStructure.class);
+    }
+
+    /** Sauvegarde des données d'une arraylist quelconque en un fichier json 
+     * 
+     * @param <T> Type des données à mettre dans le fichier de sauvegarde json
+     * @param path Chemin et nom du fichier de sauvegarde
+     * @param dataToSave Liste structurée de toutes les données à mettre dans le fichier
+     * @param typeClass Type de données 
+     */
+    private static <T> void saveDataInJsonFile(String path, ArrayList<T> dataToSave, Class<T> typeClass) {
+
         try {
-            File saveFile = new File("scores.json");
+            File saveFile = new File(path);
 
-            // verifie si le fichier n'existe pas et le créé
+            // Verifie si le fichier n'existe pas et le créé
             if(saveFile.createNewFile()) {
-
-                ArrayList<ScoreStructure> scores = new ArrayList<>();
-                scores.add(new ScoreStructure(now.format(dateTimeFormatter), game.getScore()));
-                
-                addScoresToSaveFile(scores);
+                createNewJsonFile(path, dataToSave);
             } 
-            // sinon le lis et ecrit dessus
+            // Sinon le lis et ecrit dessus
             else {
-
-                // lecture du fichier
-                try (FileReader reader = new FileReader("scores.json")) {
-                                        
-                    Type listType = new TypeToken<ArrayList<ScoreStructure>>(){}.getType();
-                    ArrayList<ScoreStructure> scores = gson.fromJson(reader, listType);
-
-                    if(scores != null) {
-                        scores.add(new ScoreStructure(now.format(dateTimeFormatter), game.getScore()));
-                    }
-                    
-                    addScoresToSaveFile(scores);
-                    
-                } catch (IOException e) {
-                    System.out.println("Impossible de lire le fichier");
-                }
-
+                writeToExistingJsonFile(path, dataToSave, typeClass);
             }
+
+        } catch (IOException e) {
+        }
+    }
+
+    private static <T> void createNewJsonFile(String path, ArrayList<T> dataToCreate) {
+   
+        Gson gson = new Gson();
+    
+        try {
+            FileWriter fileWritter = new FileWriter(path);
+            gson.toJson(dataToCreate, fileWritter);
+            fileWritter.close();
 
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    private void addScoresToSaveFile(ArrayList<ScoreStructure> scores) {
+    private static <T> void writeToExistingJsonFile(String path, ArrayList<T> dataToAdd, Class<T> typeClass) {
 
-        try {
+        Gson gson = new Gson();
+        // lis le fichier 
+        try (FileReader reader = new FileReader(path)) {
+                                            
+            Type listType = TypeToken.getParameterized(ArrayList.class, typeClass).getType();
+            ArrayList<T> dataInFile = gson.fromJson(reader, listType);
+            
+            if(dataInFile != null) {
+                for(T data : dataToAdd) {
+                    dataInFile.add(data);
+                }
+            }
 
-            FileWriter fileWritter = new FileWriter(this.saveFilePath);
-            gson.toJson(scores, fileWritter);
-            fileWritter.close();
-
+            // le remplace par un nouveau fichier avec les nouvelles données
+            createNewJsonFile(path, dataInFile);
+        
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
 
+    /**Classe qui est la structure d'un score dans le fichier json, necessaire pour enregistrer les scores avec gson*/
+    private class ScoreStructure {
+        private String date;
+        private int score;
+    
+        ScoreStructure(String date, int score) {
+            this.date = date;
+            this.score = score;
+        }
+    }
+
+    public static class Save {
+        public int highestEndedLevel;
+
+        Save(int currentLevel) {
+            this.highestEndedLevel = currentLevel;
+        }
     }
 }
