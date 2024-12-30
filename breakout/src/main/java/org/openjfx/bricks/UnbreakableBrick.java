@@ -8,12 +8,20 @@ public class UnbreakableBrick extends Brick {
 
     public UnbreakableBrick(double x, double y) {
         super(x, y);
-        this.brickImage = new Image("org/openjfx/image/brique2.jpg");
+        try{
+            this.brickImage = new Image("org/openjfx/image/brique2.jpg");
+        }catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+        }
     }
 
     public UnbreakableBrick(double x, double y, boolean multi) {
         super(x, y, multi);
-        this.brickImage = new Image("org/openjfx/image/brique2.jpg");
+        try{
+            this.brickImage = new Image("org/openjfx/image/brique2.jpg");
+        }catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+        }
     }
 
     @Override

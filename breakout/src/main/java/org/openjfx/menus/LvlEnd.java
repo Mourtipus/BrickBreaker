@@ -60,8 +60,11 @@ public class LvlEnd {
             if (currentGame.isOver()) {
 
                 VBox endLayout = new VBox(20);
-                endLayout.setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" +"-fx-background-size: stretch;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
-
+                try{
+                    endLayout.setStyle("-fx-background-image: url('org/openjfx/image/pause.jpg');" + "-fx-background-size: stretch;"+ "-fx-background-repeat: no-repeat;" + "-fx-background-position: center;");
+                }catch (Exception e) {
+                    System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+                }
                 // Text
                 VBox textLayout = new VBox(30);
                 textLayout.setAlignment(Pos.CENTER);

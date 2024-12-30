@@ -35,8 +35,11 @@ public class Selecteur {
        
         VBox mainLayout = new VBox(30); 
         mainLayout.setAlignment(Pos.CENTER); 
-        mainLayout.setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" +"-fx-background-size: stretch;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
-
+        try{
+            mainLayout.setStyle("-fx-background-image: url('org/openjfx/image/pause.jpg');" + "-fx-background-size: stretch;"+ "-fx-background-repeat: no-repeat;" + "-fx-background-position: center;");
+        }catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+        }
         
         Label title = new Label("Select level");
         title.getStyleClass().add("font-titre");

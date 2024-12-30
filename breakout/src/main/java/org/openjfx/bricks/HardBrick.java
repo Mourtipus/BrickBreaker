@@ -14,12 +14,20 @@ public class HardBrick extends Brick {
     public HardBrick(double x, double y) {
         super(x, y);
         this.life = random.nextInt(3)+1;
-        this.brickImage = new Image("org/openjfx/image/brique3.jpg");
+        try{
+            this.brickImage = new Image("org/openjfx/image/brique3.jpg");
+        }catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+        }
     }
     public HardBrick(double x, double y,boolean multi) {
         super(x, y,multi);
         this.life = random.nextInt(3)+1;
-        this.brickImage = new Image("org/openjfx/image/brique3.jpg");
+        try{
+            this.brickImage = new Image("org/openjfx/image/brique3.jpg");
+        }catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+        }
     }
 
     public void render(GraphicsContext gc) {
