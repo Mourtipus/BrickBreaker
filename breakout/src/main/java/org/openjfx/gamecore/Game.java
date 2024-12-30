@@ -55,8 +55,12 @@ public class Game {
     // Code exécuté plusieurs fois par seconde
     public void run(GraphicsContext gc) {
 
-        Image brickImage = new Image("org/openjfx/image/donjon.jpg");
-        gc.drawImage(brickImage, 0, 0, Window.width, Window.height);
+        try{
+            Image brickImage = new Image("org/openjfx/image/biblio.jpg");
+            gc.drawImage(brickImage, 0, 0, Window.width, Window.height);
+        }catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+        }
 
         gc.fillText("Score: " + score, Window.width / 2, Window.height / 2);
 

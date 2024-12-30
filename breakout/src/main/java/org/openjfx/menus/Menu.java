@@ -42,7 +42,11 @@ public class Menu {
     public void showMenu() {
         
         VBox mainLayout = new VBox(20);        
-        mainLayout.setStyle("-fx-background-image: url('org/openjfx/image/throne.jpg');" +"-fx-background-size: stretch;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
+        try{
+            mainLayout.setStyle("-fx-background-image: url('org/openjfx/image/throne.jpg');" + "-fx-background-size: stretch;"+ "-fx-background-repeat: no-repeat;" + "-fx-background-position: center;");
+        }catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+        }
                 
         // Titre
         Label title = new Label("BREAKOUT");
