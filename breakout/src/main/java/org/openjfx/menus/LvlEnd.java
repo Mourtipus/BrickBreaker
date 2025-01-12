@@ -18,6 +18,7 @@ import java.io.IOException;
 import org.openjfx.*;
 import org.openjfx.gamecore.*;
 import org.openjfx.level.LevelFromFile;
+import org.openjfx.utils.InvalidFormatException;
 
 
 

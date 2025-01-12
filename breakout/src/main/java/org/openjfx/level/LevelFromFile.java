@@ -1,10 +1,10 @@
 package org.openjfx.level;
 
-import org.openjfx.InvalidFormatException;
 import org.openjfx.bricks.Brick;
 import org.openjfx.bricks.HardBrick;
 import org.openjfx.bricks.UnbreakableBrick;
 import org.openjfx.bricks.WidthBuffBrick;
+import org.openjfx.utils.InvalidFormatException;
 
 import java.io.File;
 import java.io.IOException;

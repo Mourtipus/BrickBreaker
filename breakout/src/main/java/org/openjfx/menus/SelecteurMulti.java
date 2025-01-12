@@ -16,6 +16,7 @@ import java.io.IOException;
 
 import org.openjfx.*;
 import org.openjfx.level.*;
+import org.openjfx.utils.InvalidFormatException;
 import org.openjfx.gamecore.*;
 
 public class SelecteurMulti {
