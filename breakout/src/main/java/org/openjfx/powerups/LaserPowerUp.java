@@ -8,11 +8,17 @@ import javafx.scene.paint.Color;
 
 public class LaserPowerUp extends PowerUp {
     private Game game;
-    private int durée = 500; // Durée en frames
+    private GameMulti gamemulti;
+    private int duration = 500; // Durée en frames
 
     public LaserPowerUp(double xPos, double yPos, Game game) {
         super(xPos, yPos);
         this.game = game;
+    }
+
+    public LaserPowerUp(double xPos, double yPos, GameMulti game) {
+        super(xPos, yPos);
+        this.gamemulti = game;
     }
 
     @Override
@@ -23,11 +29,11 @@ public class LaserPowerUp extends PowerUp {
 
     @Override
     public void applyEffect(Racket racket) {
-        racket.activateLaserMode(durée); // active les tire qui partent depuis la raquette
+        racket.activateLaserMode(duration); // Active le mode laser sur la raquette
     }
 
     @Override
     public void applyEffect(Ball ball) {
-
+        // Aucun effet direct sur les balles
     }
 }

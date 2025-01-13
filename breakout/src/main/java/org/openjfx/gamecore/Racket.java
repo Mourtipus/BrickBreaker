@@ -128,6 +128,28 @@ public class Racket {
         return width / 2;
     }
 
+    public boolean exceedsLeftBorderMulti() {
+        return xPos - this.getMiddleMulti() <= 0;
+    }
+
+    public boolean exceedsRightBorderMulti() {
+        return xPos + this.getMiddleMulti() >= Window.width/2;
+    }
+
+    /** Positionne la raquette sur la bordure gauche de l'écran */
+    public void setToLeftBorderMulti() {
+        xPos = width / 4;
+    }
+
+    /** Positionne la raquette sur la bordure droite de l'écran */
+    public void setToRightBorderMulti() {
+        xPos = Window.width/2 - this.getMiddleMulti();
+    }
+
+    public double getMiddleMulti() {
+        return width / 4;
+    }
+
     public double getxPos() {
         return xPos;
     }

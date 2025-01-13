@@ -18,7 +18,6 @@ public class FireballPowerUp extends PowerUp {
         this.yPos = yPos;
         this.game = game;
     }
-
     public FireballPowerUp(double xPos, double yPos, GameMulti gamemulti) {
         super(xPos, yPos);
         this.xPos = xPos;
@@ -38,8 +37,8 @@ public class FireballPowerUp extends PowerUp {
     }
 
     public void draw(GraphicsContext gc) {
-        gc.setFill(Color.RED); // couleur boule
-        gc.fillOval(getxPos(), getyPos(), 20, 20);
+        gc.setFill(Color.RED); // Choisissez une couleur pour la fireball
+        gc.fillOval(getxPos(), getyPos(), 20, 20); // Dessinez un cercle comme la fireball
     }
 
     @Override
