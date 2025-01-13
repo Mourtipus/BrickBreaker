@@ -14,6 +14,8 @@ public class Fireball {
     private double yPos;
     private final double size = 10; // Taille de la fireball
     private boolean active = true; // Indique si la fireball est active
+    private int destroyedBricks = 0; // Compteur de briques détruites
+    private final int maxDestroyedBricks = 3; // Nombre maximum de briques pouvant être détruites
 
     public Fireball(double xPos, double yPos) {
         this.xPos = xPos;
@@ -21,16 +23,16 @@ public class Fireball {
     }
 
     public void move() {
-        // déplace la fireball vers le haut
-        yPos -= 5;
+        // Déplace la fireball vers le haut
+        yPos -= 5; // Ajuster la vitesse si nécessaire
         if (yPos < 0) {
-            deactivate(); // désactive si elle sort de l'écran
+            deactivate(); // Désactive si elle sort de l'écran
         }
     }
 
     public void render(GraphicsContext gc) {
         if (active) {
-            gc.setFill(Color.RED); // couleur de la fireball
+            gc.setFill(Color.RED); // Couleur de la fireball
             gc.fillOval(xPos, yPos, size, size);
         }
     }
@@ -48,11 +50,32 @@ public class Fireball {
     }
 
     public void deactivate() {
-        active = false; // desactive la fireball
+        active = false; // Désactiver la fireball
     }
 
     public boolean isActive() {
         return active;
     }
 
+    public boolean checkBrickHit(Brick brick) {
+        if (!active || destroyedBricks >= maxDestroyedBricks) {
+            return false; // Si la fireball n'est pas active ou a déjà détruit 3 briques
+        }
+        boolean hit = xPos + size >= brick.getX() &&
+                xPos <= brick.getX() + brick.getWidth() &&
+                yPos + size >= brick.getY() &&
+                yPos <= brick.getY() + brick.getHeight();
+
+        if (hit) {
+            destroyedBricks++; // Incrémente le compteur de briques détruites
+            if (destroyedBricks >= maxDestroyedBricks) {
+                deactivate(); // Désactive si on a atteint le maximum
+            }
+        }
+        return hit;
+    }
+
+    public int getDestroyedBricks() {
+        return destroyedBricks;
+    }
 }

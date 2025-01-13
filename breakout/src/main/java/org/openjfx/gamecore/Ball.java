@@ -36,6 +36,10 @@ public class Ball {
         return xPos <= 0 || xPos >= Window.width - size;
     }
 
+    public boolean exceedsLeftOrRightBorderMulti(){
+        return xPos <= 0 || xPos >= Window.width/2 - size;
+    }
+
     public boolean exceedsTopBorder() {
         return yPos <= 0;
     }
@@ -77,11 +81,11 @@ public class Ball {
     }
 
     public void setxSpeed(double xSpeed) {
-        this.xSpeed = xSpeed;
+        this.xSpeed = xSpeed; // Méthode pour définir la vitesse X
     }
 
     public void setySpeed(double ySpeed) {
-        this.ySpeed = ySpeed;
+        this.ySpeed = ySpeed; // Méthode pour définir la vitesse Y
     }
 
     public int getSize() {
