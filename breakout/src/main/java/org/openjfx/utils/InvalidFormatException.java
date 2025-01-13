@@ -1,5 +1,5 @@
 
-package org.openjfx;
+package org.openjfx.utils;
 
 public class InvalidFormatException extends Exception {
     public InvalidFormatException(String message) {
