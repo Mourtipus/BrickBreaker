@@ -16,6 +16,7 @@ import java.io.File;
 import java.io.IOException;
 
 import org.openjfx.*;
+import org.openjfx.soundmanagement.*;
 import org.openjfx.gamecore.*;
 import org.openjfx.level.LevelFromFile;
 import org.openjfx.utils.InvalidFormatException;

@@ -14,6 +14,7 @@ import javafx.util.Duration;
 import org.openjfx.BreakOut;
 import org.openjfx.Window;
 import org.openjfx.gamecore.Game;
+import org.openjfx.soundmanagement.Audio;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
@@ -22,12 +23,14 @@ public class PauseMenu {
 
     private Stage fenetre;
     private BreakOut gameApp;
+    private Audio audioManager;
     private VBox menu;
     private Scene scene;
 
-    public PauseMenu(Stage fenetre, BreakOut gameApp){
+    public PauseMenu(Stage fenetre, BreakOut gameApp, Audio audioManager){
         this.fenetre = fenetre;
         this.gameApp = gameApp;
+        this.audioManager = audioManager;
         this.menu = buildPauseMenu();
         scene = fenetre.getScene();
     }
@@ -67,6 +70,7 @@ public class PauseMenu {
 
     //fonction qui permet de reprendre la partie de jeu
     public void resume(){
+        fenetre.setFullScreen(true);
         gameApp.setPaused(false);
         CompletableFuture.supplyAsync(() -> {
             try {
@@ -98,7 +102,8 @@ public class PauseMenu {
 
     //fonction qui affiche les reglages du jeu
     private void showSettings() {
-        //settings a faire
+        Settings settings = new Settings(fenetre, gameApp,audioManager);
+        settings.showSettings();
     }
 
         public static Button StyleBoutton(String text) {

@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.soundmanagement;
 import java.io.File;
 
 import javafx.scene.media.Media;

@@ -2,6 +2,7 @@ package org.openjfx;
 
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
@@ -26,6 +27,7 @@ public class Window {
         stage.setHeight(height);
         stage.setTitle("Breakout");
         stage.setScene(new Scene(new StackPane(canvas)));
+        stage.setFullScreen(true);
         stage.show();
     }
 
@@ -33,9 +35,19 @@ public class Window {
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setTitle("Breakout");
-        TilePane sp = new TilePane(canvas, canvas2);
+        HBox hbox = new HBox(20);
+        hbox.getChildren().addAll(canvas, canvas2);
+
+        StackPane sp = new StackPane();
+        sp.getChildren().add(hbox);
+
+        //pour que les canvas restent bien centrés en full screen
+        hbox.setStyle("-fx-alignment: center;");
+        hbox.prefWidthProperty().bind(sp.widthProperty());
+        hbox.prefHeightProperty().bind(sp.heightProperty());
 
         stage.setScene(new Scene(sp));
+        stage.setFullScreen(true);
         stage.show();
     }
 }

@@ -17,6 +17,7 @@ import org.openjfx.menus.Menu;
 import org.openjfx.menus.PauseMenu;
 
 import org.openjfx.gamecore.*;
+import org.openjfx.soundmanagement.Audio;
 
 import org.openjfx.menus.Selecteur;
 public class BreakOut extends Application {
@@ -212,13 +213,13 @@ public class BreakOut extends Application {
                     case Q -> {toucheGauche = true; toucheGauche1=true; }      
                     case D -> {toucheDroite = true; toucheDroite1=true;}
                     case SPACE -> spaceKeyFocused = true;
-                    case ESCAPE -> {
+            case ENTER -> {
                         if (paused){
                         pause_menu.hidePauseMenu();
                         pause_menu.resume();
                     } else{
                          gameLoop.pause();
-                         pause_menu = new PauseMenu(fenetre, this);
+                         pause_menu = new PauseMenu(fenetre, this, Audio.getInstance());
                          pause_menu.showPauseMenu();
                          paused =true;
                     }}

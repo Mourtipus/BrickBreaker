@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.soundmanagement;
 
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;

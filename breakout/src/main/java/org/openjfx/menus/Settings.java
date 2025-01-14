@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.menus;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -10,7 +10,8 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-import org.openjfx.menus.*;
+import org.openjfx.soundmanagement.*;
+import org.openjfx.*;
 
 public class Settings {
 
