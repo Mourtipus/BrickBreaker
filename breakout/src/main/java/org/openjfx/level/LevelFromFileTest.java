@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.level;
 
 
 import static org.openjfx.utils.ExceptionTextUtils.assertExceptionWithMessage;

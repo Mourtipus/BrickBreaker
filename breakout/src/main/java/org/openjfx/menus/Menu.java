@@ -22,7 +22,8 @@ import java.text.NumberFormat.Style;
 import javax.swing.JFileChooser;
 
 import org.openjfx.*;
-import org.openjfx.gamecore.*;;
+import org.openjfx.gamecore.*;
+import org.openjfx.soundmanagement.*;
 
 
 public class Menu {

@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.soundmanagement;
 
 public class SonEffets extends Son {
     private Audio audio;
