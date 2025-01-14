@@ -21,7 +21,11 @@ public class Brick {
         this.y = y;
         brickWidth = 80.8;
         brickHeight = 20.;
-        this.brickImage = new Image("org/openjfx/image/brique1.jpg");
+        try{
+            this.brickImage = new Image("org/openjfx/image/brique1.jpg");
+        }catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+        }
     }
     public Brick(double x, double y, boolean multi){
         
@@ -34,7 +38,11 @@ public class Brick {
             brickWidth = 80.8;
             brickHeight = 20.;
         }
-        this.brickImage = new Image("org/openjfx/image/brique1.jpg");
+        try{
+            this.brickImage = new Image("org/openjfx/image/brique1.jpg");
+        }catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+        }
         
 
     }

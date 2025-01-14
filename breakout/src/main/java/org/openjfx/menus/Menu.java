@@ -3,15 +3,27 @@ package org.openjfx.menus;
 import javafx.animation.ScaleTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
+import javafx.stage.DirectoryChooser;
+import javafx.stage.FileChooser;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.io.File;
+import java.text.NumberFormat.Style;
+
+import javax.swing.JFileChooser;
+
 import org.openjfx.*;
+import org.openjfx.gamecore.*;
+import org.openjfx.soundmanagement.*;
 
 
 public class Menu {
@@ -31,19 +43,33 @@ public class Menu {
     public void showMenu() {
         
         VBox mainLayout = new VBox(20);        
-        mainLayout.setStyle("-fx-background-image: url('org/openjfx/image/throne.jpg');" +"-fx-background-size: stretch;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
+        try{
+            mainLayout.setStyle("-fx-background-image: url('org/openjfx/image/throne.jpg');" + "-fx-background-size: stretch;"+ "-fx-background-repeat: no-repeat;" + "-fx-background-position: center;");
+        }catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+        }
                 
         // Titre
         Label title = new Label("BREAKOUT");
         title.getStyleClass().add("font-titre");
 
+
         VBox buttonLayout = new VBox(20);
         buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu 
 
-        Button playButton = StyleBoutton("Jouer");
-        playButton.getStyleClass().add("font-titre");
-        playButton.setOnAction(e -> LevelSelector()); 
-        
+        Button continueSaveButton = StyleBoutton("Continuer une partie");
+        continueSaveButton.getStyleClass().add("font-titre");
+        continueSaveButton.setOnAction(e -> {
+            if(gameApp.getCurrentSave() != null) {
+                LevelSelector();
+            } else {
+                loadSaveFromFile();
+            }
+        });
+
+        Button createNewSaveButton = StyleBoutton("Nouvelle partie");
+        createNewSaveButton.getStyleClass().add("font-titre");
+        createNewSaveButton.setOnAction(e -> createNewSave());
 
         Button settingsButton =  StyleBoutton("Paramètres");
         settingsButton.getStyleClass().add("font-titre");
@@ -57,7 +83,7 @@ public class Menu {
         exitButton.getStyleClass().add("font-titre");
         exitButton.setOnAction(e -> fenetre.close());
 
-        buttonLayout.getChildren().addAll(playButton, settingsButton,multiButton, exitButton);
+        buttonLayout.getChildren().addAll(continueSaveButton, createNewSaveButton ,settingsButton,multiButton, exitButton);
 
         mainLayout.getChildren().addAll(title, buttonLayout);
 
@@ -111,5 +137,51 @@ public class Menu {
     private void showSettings() {
         Settings settings = new Settings(fenetre, gameApp,audioManager);
         settings.showSettings();
+    }
+
+    private void loadSaveFromFile() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Sélectionner un fichier de sauvegarde json");
+
+        File selectedFile = fileChooser.showOpenDialog(null);
+
+        if (selectedFile != null) {            
+            gameApp.setSavePath(selectedFile.getAbsolutePath());
+            gameApp.updateSave();
+            // si la save est valide 
+            try {
+                LevelSelector();
+            } catch(Exception e) {
+                showError("erreur","Impossible de charger la sauvegarde" );
+            }
+        }
+    }
+
+    public void createNewSave() {
+
+        DirectoryChooser directoryChooser = new DirectoryChooser();
+        directoryChooser.setTitle("Sélectionnez le dossier vers lequel sauvegarder");
+
+        File selectedDirectory = directoryChooser.showDialog(null);
+
+        if (selectedDirectory != null) {
+            SaveManager.createNewProgressionSave(selectedDirectory.getAbsolutePath(), "savebreakout");            
+            gameApp.setSavePath(selectedDirectory.getAbsolutePath()+"\\savebreakout.json");
+            gameApp.updateSave();
+            // si la save est valide 
+            try {
+                LevelSelector();
+            } catch(Exception e) {
+                showError("erreur","Impossible de créer la sauvegarde");
+            }
+        }
+    }
+
+    private void showError(String title, String message) {
+        Alert alert = new Alert(AlertType.ERROR);
+        alert.setTitle(title); 
+        alert.setHeaderText(null); 
+        alert.setContentText(message); 
+        alert.showAndWait();
     }
 }

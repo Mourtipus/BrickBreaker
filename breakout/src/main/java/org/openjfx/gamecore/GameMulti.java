@@ -13,6 +13,7 @@ import java.util.Random;
 
 import org.openjfx.bricks.*;
 import org.openjfx.powerups.*;
+import org.openjfx.soundmanagement.*;
 import org.openjfx.*;
 import org.openjfx.level.*;
 

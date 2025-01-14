@@ -14,6 +14,7 @@ import java.util.Random;
 import org.openjfx.bricks.*;
 import org.openjfx.powerups.*;
 import org.openjfx.*;
+import org.openjfx.soundmanagement.*;
 import org.openjfx.level.*;
 
 /**
@@ -41,19 +42,26 @@ public class Game {
     private boolean ballLaunched = false;
 
     private Level level;
+    private int levelNumber;
+    private String savePath;
 
     // Initialisation de la partie
-    public Game(Level level) {
+    public Game(Level level, int levelNumber, String savePath) {
         this.level = level;
         bricks = level.getBricks();
         balls.add(ball);
+        this.levelNumber = levelNumber;
+        this.savePath = savePath;
     }
-
     // Code exécuté plusieurs fois par seconde
     public void run(GraphicsContext gc) {
 
-        Image brickImage = new Image("org/openjfx/image/donjon.jpg");
-        gc.drawImage(brickImage, 0, 0, Window.width, Window.height);
+        try{
+            Image brickImage = new Image("org/openjfx/image/biblio.jpg");
+            gc.drawImage(brickImage, 0, 0, Window.width, Window.height);
+        }catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+        }
 
         gc.fillText("Score: " + score, Window.width / 2, Window.height / 2);
 
@@ -418,7 +426,7 @@ public class Game {
     }
 
     public void saveProgression() {
-        saveManager.saveProgression();
+        saveManager.saveProgression(savePath);
     }
 
     /**
@@ -426,7 +434,11 @@ public class Game {
      * 
      */
     public void loadProgression() {
-        saveManager.loadProgression();
+        SaveManager.loadProgression(savePath);
+    }
+
+    public void createNewProgressionSave(String folderPath, String filename) {
+        SaveManager.createNewProgressionSave(folderPath, filename);
     }
 
     public void saveScore() {
@@ -436,6 +448,9 @@ public class Game {
     public Level getLevel() {
 
         return level;
+    }
+    public int getLevelNumber() {
+        return levelNumber;
     }
 
     public void moveRacket(double cx) {

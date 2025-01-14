@@ -14,11 +14,19 @@ javafx {
 
 application {
     mainClass = 'org.openjfx.BreakOut'
+    applicationDefaultJvmArgs = [
+            '--add-modules',
+            'javafx.controls,javafx.fxml'
+    ]
 }
 
 dependencies {
   implementation 'com.google.code.gson:gson:2.11.0'
     implementation 'org.junit.jupiter:junit-jupiter:5.11.0-M1'
+    implementation "org.openjfx:javafx-controls:21"
+    implementation "org.openjfx:javafx-fxml:21"
+    implementation "org.openjfx:javafx-media:21"
+    implementation "org.openjfx:javafx-web:21"
 }
 
 

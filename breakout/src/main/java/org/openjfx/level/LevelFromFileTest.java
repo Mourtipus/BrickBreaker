@@ -1,10 +1,11 @@
-package org.openjfx;
+package org.openjfx.level;
 
 
-import static org.openjfx.ExceptionTextUtils.assertExceptionWithMessage;
+import static org.openjfx.utils.ExceptionTextUtils.assertExceptionWithMessage;
 
 import org.junit.jupiter.api.Test;
 import org.openjfx.level.LevelFromFile;
+import org.openjfx.utils.InvalidFormatException;
 
 public class LevelFromFileTest {
     //chaine nulle

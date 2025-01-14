@@ -16,8 +16,10 @@ import java.io.File;
 import java.io.IOException;
 
 import org.openjfx.*;
+import org.openjfx.soundmanagement.*;
 import org.openjfx.gamecore.*;
 import org.openjfx.level.LevelFromFile;
+import org.openjfx.utils.InvalidFormatException;
 
 
 
@@ -60,8 +62,11 @@ public class LvlEnd {
             if (currentGame.isOver()) {
 
                 VBox endLayout = new VBox(20);
-                endLayout.setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" +"-fx-background-size: stretch;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
-
+                try{
+                    endLayout.setStyle("-fx-background-image: url('org/openjfx/image/pause.jpg');" + "-fx-background-size: stretch;"+ "-fx-background-repeat: no-repeat;" + "-fx-background-position: center;");
+                }catch (Exception e) {
+                    System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+                }
                 // Text
                 VBox textLayout = new VBox(30);
                 textLayout.setAlignment(Pos.CENTER);
@@ -79,13 +84,6 @@ public class LvlEnd {
                 VBox buttonLayout = new VBox(10);
                 buttonLayout.setAlignment(Pos.CENTER); // Centrer le contenu
 
-                Button saveScoreButton = StyleBoutton("Sauvegarder le score");
-                saveScoreButton.getStyleClass().add("font-titre");
-                saveScoreButton.setOnAction(e -> {
-                    saveScoreButton.setDisable(true);
-                    currentGame.saveScore();
-                });
-
                 Button menuButton = StyleBoutton("Menu");
                 menuButton.getStyleClass().add("font-titre");
                 menuButton.setOnAction(e -> {
@@ -102,7 +100,7 @@ public class LvlEnd {
                 rePlayButton.setOnAction(e -> {
                     
                     Audio.getInstance().playMusic("/musique/fond1.mp3");
-                    gameApp.startGame(new Game(currentGame.getLevel()));
+                    gameApp.startGame(new Game(currentGame.getLevel(), selecteur.getLvlnumber(), gameApp.getSavePath()));
                 });
 
 
@@ -119,7 +117,7 @@ public class LvlEnd {
                         }
                         try {
                             LevelFromFile level = new LevelFromFile(fileChooser,false);
-                            gameApp.startGame(new Game(level));
+                            gameApp.startGame(new Game(level, selecteur.getLvlnumber() + 1, gameApp.getSavePath()));
                             selecteur.setLvlnumber(nextLevel);
                         } catch (IOException e1) {
                             throw new RuntimeException(e1);
@@ -127,13 +125,15 @@ public class LvlEnd {
                             System.err.println("Validation failed :"+ ex.getMessage());
                         }
                     });
-                    buttonLayout.getChildren().addAll(nextButton,rePlayButton, saveScoreButton ,menuButton);
+                    buttonLayout.getChildren().addAll(nextButton, rePlayButton ,menuButton);
+                    
+                    // a la fin de la partie, le score est sauvegardé
+                    currentGame.saveProgression();
+                    // met a jour la sauvegarde dans l'appli de jeu
+                    gameApp.updateSave();
                 }else{
-                    buttonLayout.getChildren().addAll(rePlayButton, saveScoreButton ,menuButton);
+                    buttonLayout.getChildren().addAll(rePlayButton ,menuButton);
                     }
-
-
-
                 endLayout.getChildren().addAll(textLayout, buttonLayout);
 
                 endLayout.setAlignment(Pos.CENTER); // Centrer tout le contenu

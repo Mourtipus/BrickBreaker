@@ -17,6 +17,7 @@ import java.io.IOException;
 
 import org.openjfx.*;
 import org.openjfx.level.*;
+import org.openjfx.utils.InvalidFormatException;
 import org.openjfx.gamecore.*;
 
 public class Selecteur {
@@ -35,8 +36,11 @@ public class Selecteur {
        
         VBox mainLayout = new VBox(30); 
         mainLayout.setAlignment(Pos.CENTER); 
-        mainLayout.setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" +"-fx-background-size: stretch;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
-
+        try{
+            mainLayout.setStyle("-fx-background-image: url('org/openjfx/image/pause.jpg');" + "-fx-background-size: stretch;"+ "-fx-background-repeat: no-repeat;" + "-fx-background-position: center;");
+        }catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+        }
         
         Label title = new Label("Select level");
         title.getStyleClass().add("font-titre");
@@ -116,7 +120,7 @@ public class Selecteur {
         File selectedFile = fileChooser.showOpenDialog(fenetre);
         try {
             LevelFromFile newLevel = new LevelFromFile(selectedFile,false);
-            gameApp.startGame(new Game(newLevel));
+            gameApp.startGame(new Game(newLevel, getLvlnumber(), gameApp.getSavePath()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         } catch (InvalidFormatException e){
@@ -135,13 +139,17 @@ public class Selecteur {
                     throw new IOException("Fichier non trouvé : " + fileName);
                 }
                 LevelFromFile level = new LevelFromFile(fileChooser,false);
-                gameApp.startGame(new Game(level));
+                gameApp.startGame(new Game(level, lvlnumber, gameApp.getSavePath()));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             } catch (InvalidFormatException ex) {
                 System.err.println("Validation failed :"+ ex.getMessage());
             }
         });
+        SaveManager.Save save = gameApp.getCurrentSave();
+        if(lvlnumber > save.highestEndedLevel+1) {
+            levelButton.setDisable(true);
+        }
         row.getChildren().add(levelButton);
     }
     

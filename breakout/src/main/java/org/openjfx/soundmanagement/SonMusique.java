@@ -1,5 +1,5 @@
 // SonMusique.java
-package org.openjfx;
+package org.openjfx.soundmanagement;
 
 public class SonMusique extends Son {
 

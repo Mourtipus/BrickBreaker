@@ -14,13 +14,21 @@ public class WidthBuffBrick extends Brick {
     public WidthBuffBrick(double x, double y) {
         super(x, y);
         this.powerUp = new WidthBuffPowerUp(x + (brickWidth / 2) - 10, y + (brickHeight / 2) - 5); // on crée un powerup
-        this.brickImage = new Image("file:src/main/resources/org/openjfx/image/brique4.jpg");
+        try{
+            this.brickImage = new Image("org/openjfx/image/brique4.jpg");
+        }catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+        }
     }
     public WidthBuffBrick(double x, double y,boolean multi) {
         super(x, y,multi);
 
         this.powerUp = new WidthBuffPowerUp(x + (brickWidth / 2) - 10, y + (brickHeight / 2) - 5); // on crée un powerup
-        this.brickImage = new Image("file:src/main/resources/org/openjfx/image/brique4.jpg");
+        try{
+            this.brickImage = new Image("org/openjfx/image/brique4.jpg");
+        }catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+        }
 
     }
 

@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.menus;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -10,7 +10,8 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-import org.openjfx.menus.*;
+import org.openjfx.soundmanagement.*;
+import org.openjfx.*;
 
 public class Settings {
 
@@ -28,9 +29,12 @@ public class Settings {
 
     public void showSettings() {
         VBox settingsLayout = new VBox(20);
-        settingsLayout
-                .setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" + "-fx-background-size: stretch;"
-                        + "-fx-background-repeat: no-repeat;" + "-fx-background-position: center;");
+        try{
+            settingsLayout.setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" + "-fx-background-size: stretch;"+ "-fx-background-repeat: no-repeat;" + "-fx-background-position: center;");
+        }catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
+        }
+    
 
         // Titre des paramètres
         Label title = new Label("PARAMÈTRES");

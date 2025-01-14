@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.utils;
 
 
 import org.junit.jupiter.api.function.Executable;
