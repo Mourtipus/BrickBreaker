@@ -36,6 +36,10 @@ public class Ball {
         return xPos <= 0 || xPos >= Window.width - size;
     }
 
+    public boolean exceedsLeftOrRightBorderMulti(){
+        return xPos <= 0 || xPos >= Window.width/2 - size;
+    }
+
     public boolean exceedsTopBorder() {
         return yPos <= 0;
     }

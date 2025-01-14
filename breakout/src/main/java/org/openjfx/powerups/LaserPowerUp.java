@@ -8,11 +8,17 @@ import javafx.scene.paint.Color;
 
 public class LaserPowerUp extends PowerUp {
     private Game game;
+    private GameMulti gamemulti;
     private int duration = 500; // Durée en frames
 
     public LaserPowerUp(double xPos, double yPos, Game game) {
         super(xPos, yPos);
         this.game = game;
+    }
+
+    public LaserPowerUp(double xPos, double yPos, GameMulti game) {
+        super(xPos, yPos);
+        this.gamemulti = game;
     }
 
     @Override

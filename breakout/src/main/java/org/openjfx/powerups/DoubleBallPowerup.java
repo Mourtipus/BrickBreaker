@@ -8,10 +8,17 @@ import org.openjfx.gamecore.*;
 public class DoubleBallPowerup extends PowerUp {
 
     private Game game; // Référence à l'instance du jeu
+    private GameMulti gamemulti; 
 
     public DoubleBallPowerup(double xPos, double yPos, Game game) {
         super(xPos, yPos); // Appel du constructeur de PowerUp
         this.game = game; // Sauvegarder l'instance du jeu
+    }
+
+
+    public DoubleBallPowerup(double xPos, double yPos, GameMulti game) {
+        super(xPos, yPos); // Appel du constructeur de PowerUp
+        this.gamemulti = game; // Sauvegarder l'instance du jeu
     }
 
     @Override
@@ -29,7 +36,11 @@ public class DoubleBallPowerup extends PowerUp {
     @Override
     public void applyEffect(Ball ball) {
         // appliquee l'effet à la balle : crée une nouvelle balle
-        Ball newBall = new Ball(Window.width / 2, Window.height / 2);
+        Ball newBall;
+        if(game!=null){
+         newBall = new Ball(Window.width / 2, Window.height / 2);
+        }else{ newBall = new Ball(Window.width / 4, Window.height / 4);
+        }
 
         newBall.setxSpeed(5); // Copier la vitesse X
         newBall.setySpeed(5);
@@ -37,8 +48,11 @@ public class DoubleBallPowerup extends PowerUp {
         newBall.setDirectionX(0);
 
         newBall.setDirectionY(-5);
-
+        if(game!=null){
         game.addBall(newBall);
+        }else{
+            gamemulti.addBall(newBall);
+        }
     }
 
     @Override

@@ -29,6 +29,7 @@ dependencies {
     implementation "org.openjfx:javafx-web:21"
 }
 
+
 task copyResources(type: Copy) {
     from 'src/main/resources'
     into "$buildDir/resources/main"

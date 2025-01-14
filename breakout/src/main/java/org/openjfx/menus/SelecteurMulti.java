@@ -23,6 +23,8 @@ public class SelecteurMulti {
 
     private Stage fenetre;
     private BreakOut gameApp;
+    private int res;
+    private static SelecteurMulti instance;
 
     public SelecteurMulti(Stage fenetre, BreakOut gameApp) {
         this.fenetre = fenetre;
@@ -33,12 +35,10 @@ public class SelecteurMulti {
 
         VBox mainLayout = new VBox(30);
         mainLayout.setAlignment(Pos.CENTER);
-        mainLayout
-                .setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" + "-fx-background-size: stretch;"
-                        + "-fx-background-repeat: no-repeat;" + "-fx-background-position: center;");
+        mainLayout.setStyle("-fx-background-image: url('org/openjfx/image/biblio.jpg');" +"-fx-background-size: stretch;" +"-fx-background-repeat: no-repeat;" +"-fx-background-position: center;");
 
         Label title = new Label("Select level");
-        title.setStyle("-fx-font-size: 36px; -fx-text-fill: white;");
+        title.getStyleClass().add("font-titre");
         title.setAlignment(Pos.CENTER);
         mainLayout.getChildren().add(title);
 
@@ -51,27 +51,34 @@ public class SelecteurMulti {
         row2.setAlignment(Pos.CENTER);
         row3.setAlignment(Pos.CENTER);
 
-        LevelButton(row1, "Level 1", "src/main/resources/org/openjfx/customLevel/level1.txt");
-        LevelButton(row1, "Level 2", "src/main/resources/org/openjfx/customLevel/level2.txt");
-        LevelButton(row1, "Level 3", "src/main/resources/org/openjfx/customLevel/level3.txt");
+        LevelButton(row1, "Level 1", "src/main/resources/org/openjfx/customLevel/level1.txt",1);
+        LevelButton(row1, "Level 2", "src/main/resources/org/openjfx/customLevel/level2.txt",2);
+        LevelButton(row1, "Level 3", "src/main/resources/org/openjfx/customLevel/level3.txt",3);
 
-        LevelButton(row2, "Level 4", "src/main/resources/org/openjfx/customLevel/level4.txt");
-        LevelButton(row2, "Level 5", "src/main/resources/org/openjfx/customLevel/level5.txt");
-        LevelButton(row2, "Level 6", "src/main/resources/org/openjfx/customLevel/level6.txt");
+        LevelButton(row2, "Level 4", "src/main/resources/org/openjfx/customLevel/level4.txt",4);
+        LevelButton(row2, "Level 5", "src/main/resources/org/openjfx/customLevel/level5.txt",5);
+        LevelButton(row2, "Level 6", "src/main/resources/org/openjfx/customLevel/level6.txt",6);
 
-        LevelButton(row3, "Level 7", "src/main/resources/org/openjfx/customLevel/level7.txt");
-        LevelButton(row3, "Level 8", "src/main/resources/org/openjfx/customLevel/level8.txt");
-        LevelButton(row3, "Level 9", "src/main/resources/org/openjfx/customLevel/level9.txt");
+        LevelButton(row3, "Level 7", "src/main/resources/org/openjfx/customLevel/level7.txt",7);
+        LevelButton(row3, "Level 8", "src/main/resources/org/openjfx/customLevel/level8.txt",8);
+        LevelButton(row3, "Level 9", "src/main/resources/org/openjfx/customLevel/level9.txt",9);
 
         mainLayout.getChildren().addAll(row1, row2, row3);
 
         Button playCustomLevelButton = StyleBoutton("Custom Level");
         playCustomLevelButton.setOnAction(event -> selectLevelAndStartGame());
+        playCustomLevelButton.getStyleClass().add("font-titre");
+
+        Button menuButton = StyleBoutton("Menu");
+        menuButton.setOnAction(e -> retourMenu());
+        menuButton.getStyleClass().add("font-titre");
 
         Button helpButton = StyleBoutton("Help");
+        helpButton.getStyleClass().add("font-titre");
+
         Label helpText = new Label(
                 "Instructions sur la customisation \n blablablablab \n blablablabalbalabalbal \n oubaevkebvkjdbskvbakzvbizvbi"); // Texte
-        helpText.setStyle("-fx-text-fill: white; -fx-font-size: 14px;");
+                helpText.getStyleClass().add("font-titre2");
         helpText.setVisible(false); // le visibilité du texte pour qu'on voit pas au début
 
         helpButton.setOnMouseEntered(e -> {
@@ -87,6 +94,7 @@ public class SelecteurMulti {
         mainLayout.getChildren().addAll(buttonBox, helpText);
 
         Scene scene = new Scene(mainLayout, Window.width, Window.height);
+        scene.getStylesheets().add("org/openjfx/styles.css");
         fenetre.setScene(scene);
         fenetre.setTitle("Breakout");
         fenetre.show();
@@ -107,10 +115,12 @@ public class SelecteurMulti {
         }
     }
 
-    private void LevelButton(HBox row, String buttonText, String fileName) {
+    private void LevelButton(HBox row, String buttonText, String fileName,int lvlnumber) {
         Button levelButton = StyleBoutton(buttonText);
+        levelButton.getStyleClass().add("font-titre");
         levelButton.setOnAction(e -> {
             try {
+                this.res = lvlnumber;
                 File fileChooser = new File(fileName);
                 if (!fileChooser.exists()) {
                     throw new IOException("Fichier non trouvé : " + fileName);
@@ -169,4 +179,24 @@ public class SelecteurMulti {
 
         return button;
     }
+
+    public static SelecteurMulti getInstance(Stage fenetre, BreakOut gameApp) {
+        if (instance == null) {
+            instance = new SelecteurMulti(fenetre, gameApp);
+        }
+        return instance;
+    }
+
+    public int getLvlnumber() {
+        return this.res;
+    }
+
+    public void setLvlnumber(int res) {
+        this.res = res;
+    }
+
+    private void retourMenu(){
+        gameApp.showMenu();
+    }
+
 }
