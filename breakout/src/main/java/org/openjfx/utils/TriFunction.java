@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.utils;
 
 @FunctionalInterface
 public interface TriFunction<T, U, V, R> {
