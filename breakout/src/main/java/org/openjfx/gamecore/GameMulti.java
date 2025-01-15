@@ -36,13 +36,14 @@ public class GameMulti {
     private List<Laser> lasers = new ArrayList<>();
     Ball ball = new Ball(100, 100);
     Racket racket = new Racket(Window.width / 4., Window.height - 40);
-    //SaveManager saveManager = new SaveManager(this);
+    // SaveManager saveManager = new SaveManager(this);
     Random random = new Random();
     private int frameCounter = 0;
     private boolean ballLaunched = false;
 
     private Level level;
-    private boolean stop=true;
+    private boolean stop = true;
+
     // Initialisation de la partie
     public GameMulti(Level level) {
         this.level = level;
@@ -53,7 +54,7 @@ public class GameMulti {
     // Code exécuté plusieurs fois par seconde
     public void run(GraphicsContext gc) {
 
-        Image brickImage = new Image("org/openjfx/image/donjon.jpg");
+        Image brickImage = new Image("org/openjfx/image/bibliojeu.jpg");
         gc.drawImage(brickImage, 0, 0, Window.width, Window.height);
 
         gc.fillText("Score: " + score, Window.width / 4, Window.height / 2);
@@ -100,10 +101,14 @@ public class GameMulti {
                         }
 
                         if (brick instanceof HardBrick) {
-                            ((HardBrick) brick).hit();
+                            HardBrick hardBrick = (HardBrick) brick;
+                            hardBrick.hit(); // Réduire la vie de la brique
+                            if (hardBrick.getLife() <= 0) { // Vérifier si la vie est à 0
+                                brick.destroy(); // Détruire la brique seulement si sa vie est épuisée
+                                score += 10; // Augmenter le score seulement lorsque la brique est détruite
+                            }
                             Audio.getInstance().playSoundEffect("/musique/pop.mp3");
-                        }
-                        if (brick instanceof ExplosiveBrick) {
+                        } else if (brick instanceof ExplosiveBrick) {
                             // Détruire la brique et ses voisines
                             ExplosiveBrick explosiveBrick = (ExplosiveBrick) brick;
                             destroyBricksInRadius(i, j, explosiveBrick.getRadius());
@@ -162,7 +167,7 @@ public class GameMulti {
         if (victoire() && stop) { // quand toutes les briques sont cassées
             over = true;
             Audio.getInstance().playSoundEffect("/musique/victory.mp3");
-            stop=false;
+            stop = false;
 
         }
 
@@ -256,30 +261,46 @@ public class GameMulti {
                 for (int col = 0; col < bricks[row].length; col++) {
                     Brick brick = bricks[row][col];
                     if (brick != null && !brick.isDestroyed() && laser.isCollidingBrick(brick)) {
+                        // Gestion des briques incassables
                         if (brick instanceof UnbreakableBrick) {
                             lasers.remove(i); // Supprimer le laser
-                            i--; // réduire l'index car la liste a été modifiée
+                            i--; // Réduire l'index car la liste a été modifiée
                             break;
                         }
+
                         if (brick instanceof WidthBuffBrick) {
                             generateRandomPowerUp(brick.getX() + (Brick.brickWidth / 2) - 10,
                                     brick.getY() + (Brick.brickHeight / 2) - 5);
                         }
+
                         if (brick instanceof HardBrick) {
-                            ((HardBrick) brick).hit();
+                            HardBrick hardBrick = (HardBrick) brick;
+                            hardBrick.hit(); // Réduire la vie de la brique
+                            if (hardBrick.getLife() <= 0) { // Vérifier si la vie est à 0
+                                brick.destroy(); // Détruire la brique seulement si sa vie est épuisée
+                                score += 10; // Augmenter le score seulement lorsque la brique est détruite
+                            }
+                            Audio.getInstance().playSoundEffect("/musique/pop.mp3");
                         }
-                        // Si la brique est une brique explosive, appliquer l'explosion
-                        if (brick instanceof ExplosiveBrick) {
+
+                        // Gestion des briques explosives
+                        else if (brick instanceof ExplosiveBrick) {
                             ExplosiveBrick explosiveBrick = (ExplosiveBrick) brick;
                             destroyBricksInRadius(row, col, explosiveBrick.getRadius());
+                            Audio.getInstance().playSoundEffect("/musique/pop.mp3");
                         }
 
-                        brick.destroy();
-                        score += 10;
+                        // Si ce n'est pas une brique spécifique, la détruire directement
+                        if (!(brick instanceof HardBrick)) {
+                            brick.destroy();
+                            score += 10; // Augmenter le score
+                            Audio.getInstance().playSoundEffect("/musique/pop.mp3");
+                        }
 
+                        // Supprimer le laser après la collision
                         lasers.remove(i);
-                        i--;
-                        break;
+                        i--; // Réduire l'index car la liste a été modifiée
+                        break; // Sortir de la boucle de gestion des collisions pour ce laser
                     }
                 }
             }
@@ -419,22 +440,24 @@ public class GameMulti {
         return flag;
     }
 
-   /*  public void saveProgression() {
-        saveManager.saveProgression();
-    }
-
-    /**
+    /*
+     * public void saveProgression() {
+     * saveManager.saveProgression();
+     * }
+     * 
+     * /**
      * Charge une partie depuis un fichier de sauvegarde
      * 
      */
-   /*  public void loadProgression() {
-        saveManager.loadProgression();
-    } 
-
-    public void saveScore() {
-        saveManager.saveScore();
-    }
-    */
+    /*
+     * public void loadProgression() {
+     * saveManager.loadProgression();
+     * }
+     * 
+     * public void saveScore() {
+     * saveManager.saveScore();
+     * }
+     */
     public Level getLevel() {
 
         return level;
@@ -442,8 +465,9 @@ public class GameMulti {
 
     public void moveRacket(double cx) {
         double x = racket.getxPos() + cx; // position de x avec les changements
-        if (x > racket.getWidth() / 4 && x < Window.width/2 - racket.getWidth() / 4) { // on regarde si sa depasse pas la
-                                                                                     // fenetre
+        if (x > racket.getWidth() / 4 && x < Window.width / 2 - racket.getWidth() / 4) { // on regarde si sa depasse pas
+                                                                                         // la
+                                                                                         // fenetre
             racket.setxPos(x); // on definit sa nouvelle positio
         }
     }

@@ -17,6 +17,9 @@ gradle-app.setting
 #intellij
 .idea
 
+#vscode
+.vscode
+
 #compiled
 .bin/
 

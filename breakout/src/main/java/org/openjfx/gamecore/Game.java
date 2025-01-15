@@ -53,13 +53,14 @@ public class Game {
         this.levelNumber = levelNumber;
         this.savePath = savePath;
     }
+
     // Code exécuté plusieurs fois par seconde
     public void run(GraphicsContext gc) {
 
-        try{
-            Image brickImage = new Image("org/openjfx/image/biblio.jpg");
+        try {
+            Image brickImage = new Image("org/openjfx/image/bibliojeu.jpg");
             gc.drawImage(brickImage, 0, 0, Window.width, Window.height);
-        }catch (Exception e) {
+        } catch (Exception e) {
             System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
         }
 
@@ -107,10 +108,14 @@ public class Game {
                         }
 
                         if (brick instanceof HardBrick) {
-                            ((HardBrick) brick).hit();
+                            HardBrick hardBrick = (HardBrick) brick;
+                            hardBrick.hit(); // Réduire la vie de la brique
+                            if (hardBrick.getLife() <= 0) { // Vérifier si la vie est à 0
+                                brick.destroy(); // Détruire la brique seulement si sa vie est épuisée
+                                score += 10; // Augmenter le score seulement lorsque la brique est détruite
+                            }
                             Audio.getInstance().playSoundEffect("/musique/pop.mp3");
-                        }
-                        if (brick instanceof ExplosiveBrick) {
+                        } else if (brick instanceof ExplosiveBrick) {
                             // Détruire la brique et ses voisines
                             ExplosiveBrick explosiveBrick = (ExplosiveBrick) brick;
                             destroyBricksInRadius(i, j, explosiveBrick.getRadius());
@@ -262,30 +267,48 @@ public class Game {
                 for (int col = 0; col < bricks[row].length; col++) {
                     Brick brick = bricks[row][col];
                     if (brick != null && !brick.isDestroyed() && laser.isCollidingBrick(brick)) {
+                        // Gestion des briques incassables
                         if (brick instanceof UnbreakableBrick) {
                             lasers.remove(i); // Supprimer le laser
-                            i--; // réduire l'index car la liste a été modifiée
-                            break;
+                            i--; // Réduire l'index car la liste a été modifiée
+                            break; // Arrêter la gestion pour ce laser
                         }
+
+                        // Gestion des briques donnant un buff (ex: largeur)
                         if (brick instanceof WidthBuffBrick) {
                             generateRandomPowerUp(brick.getX() + (Brick.brickWidth / 2) - 10,
                                     brick.getY() + (Brick.brickHeight / 2) - 5);
                         }
+
+                        // Gestion des briques dures (HardBrick)
                         if (brick instanceof HardBrick) {
-                            ((HardBrick) brick).hit();
+                            HardBrick hardBrick = (HardBrick) brick;
+                            hardBrick.hit(); // Réduire la vie de la brique
+                            if (hardBrick.getLife() <= 0) { // Vérifier si la vie est à 0
+                                brick.destroy(); // Détruire la brique seulement si sa vie est épuisée
+                                score += 10; // Augmenter le score seulement lorsque la brique est détruite
+                            }
+                            Audio.getInstance().playSoundEffect("/musique/pop.mp3");
                         }
-                        // Si la brique est une brique explosive, appliquer l'explosion
-                        if (brick instanceof ExplosiveBrick) {
+
+                        // Gestion des briques explosives
+                        else if (brick instanceof ExplosiveBrick) {
                             ExplosiveBrick explosiveBrick = (ExplosiveBrick) brick;
                             destroyBricksInRadius(row, col, explosiveBrick.getRadius());
+                            Audio.getInstance().playSoundEffect("/musique/pop.mp3");
                         }
 
-                        brick.destroy();
-                        score += 10;
+                        // Si ce n'est pas une brique spécifique, la détruire directement
+                        if (!(brick instanceof HardBrick)) {
+                            brick.destroy();
+                            score += 10; // Augmenter le score
+                            Audio.getInstance().playSoundEffect("/musique/pop.mp3");
+                        }
 
+                        // Supprimer le laser après la collision
                         lasers.remove(i);
-                        i--;
-                        break;
+                        i--; // Réduire l'index car la liste a été modifiée
+                        break; // Sortir de la boucle de gestion des collisions pour ce laser
                     }
                 }
             }
@@ -305,7 +328,8 @@ public class Game {
             gc.setFill(Color.WHITE);
             gc.fillOval(b.getxPos(), b.getyPos(), b.getSize(), b.getSize());
         }
-        gc.fillRect(racket.getxPos() - racket.getWidth() / 2, racket.getyPos() - racket.getHeight() / 2,
+        Image brickImage = new Image("org/openjfx/image/raquette.jpg");
+        gc.drawImage(brickImage,racket.getxPos() - racket.getWidth() / 2, racket.getyPos() - racket.getHeight() / 2,
                 racket.getWidth(), racket.getHeight());
     }
 
@@ -449,6 +473,7 @@ public class Game {
 
         return level;
     }
+
     public int getLevelNumber() {
         return levelNumber;
     }
