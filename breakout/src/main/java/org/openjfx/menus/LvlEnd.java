@@ -175,8 +175,8 @@ public class LvlEnd {
                 title.setTextFill(Color.WHITE);
                 title.setFont(Font.font(40));
 
-                Label score1 = new Label("score du joueur 1:" + game1.getScore());
-                Label score2 = new Label("score du joueur 2:" + game2.getScore());
+                Label score1 = new Label("joueur 1 score: " + game1.getScore());
+                Label score2 = new Label("joueur 2 score: " + game2.getScore());
                 score1.setTextFill(Color.WHITE);
                 score1.setFont(Font.font(20));
                 score2.setTextFill(Color.WHITE);

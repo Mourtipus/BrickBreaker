@@ -76,9 +76,21 @@ public class SelecteurMulti {
         Button helpButton = StyleBoutton("Help");
         helpButton.getStyleClass().add("font-titre");
 
-        Label helpText = new Label(
-                "Instructions sur la customisation \n blablablablab \n blablablabalbalabalbal \n oubaevkebvkjdbskvbakzvbizvbi"); // Texte
-                helpText.getStyleClass().add("font-titre2");
+        Label helpText = new Label("Vous pouvez customiser la mise en page des briques dans Custom Level!\n" +
+                "Pour cela il faut sélectionner un fichier texte valide.\n" +
+                "\n" +
+                "Instructions pour la création d'un fichier .txt valide:\n" +
+                " - votre fichier doit contenir des caractères valides;\n" +
+                " - votre fichier doit contenir au plus 14 lignes et 12 colonnes;\n" +
+                " - les lignes doivent être de longueur uniforme.\n" +
+                "\n" +
+                "Les caractères valides:\n" +
+                " '0' : brique générique        '3' : brique incassable\n" +
+                " '1' : brique bonus aléatoire  '4' : brique explosive\n" +
+                " '2' : brique dure             '_' : absence de brique");
+
+        helpText.getStyleClass().add("font-titre2");
+        helpText.setStyle("-fx-background-color: #2a1b59; -fx-text-fill: white; -fx-padding: 5;");
         helpText.setVisible(false); // le visibilité du texte pour qu'on voit pas au début
 
         helpButton.setOnMouseEntered(e -> {
