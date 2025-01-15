@@ -1,6 +1,6 @@
 package org.openjfx.level;
 
-import org.openjfx.TriFunction;
+import org.openjfx.utils.TriFunction;
 import org.openjfx.bricks.Brick;
 import org.openjfx.bricks.HardBrick;
 import org.openjfx.bricks.UnbreakableBrick;
