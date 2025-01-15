@@ -53,13 +53,14 @@ public class Game {
         this.levelNumber = levelNumber;
         this.savePath = savePath;
     }
+
     // Code exécuté plusieurs fois par seconde
     public void run(GraphicsContext gc) {
 
-        try{
+        try {
             Image brickImage = new Image("org/openjfx/image/biblio.jpg");
             gc.drawImage(brickImage, 0, 0, Window.width, Window.height);
-        }catch (Exception e) {
+        } catch (Exception e) {
             System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
         }
 
@@ -107,10 +108,14 @@ public class Game {
                         }
 
                         if (brick instanceof HardBrick) {
-                            ((HardBrick) brick).hit();
+                            HardBrick hardBrick = (HardBrick) brick;
+                            hardBrick.hit(); // Réduire la vie de la brique
+                            if (hardBrick.getLife() <= 0) { // Vérifier si la vie est à 0
+                                brick.destroy(); // Détruire la brique seulement si sa vie est épuisée
+                                score += 10; // Augmenter le score seulement lorsque la brique est détruite
+                            }
                             Audio.getInstance().playSoundEffect("/musique/pop.mp3");
-                        }
-                        if (brick instanceof ExplosiveBrick) {
+                        } else if (brick instanceof ExplosiveBrick) {
                             // Détruire la brique et ses voisines
                             ExplosiveBrick explosiveBrick = (ExplosiveBrick) brick;
                             destroyBricksInRadius(i, j, explosiveBrick.getRadius());
@@ -449,6 +454,7 @@ public class Game {
 
         return level;
     }
+
     public int getLevelNumber() {
         return levelNumber;
     }

@@ -36,13 +36,14 @@ public class GameMulti {
     private List<Laser> lasers = new ArrayList<>();
     Ball ball = new Ball(100, 100);
     Racket racket = new Racket(Window.width / 4., Window.height - 40);
-    //SaveManager saveManager = new SaveManager(this);
+    // SaveManager saveManager = new SaveManager(this);
     Random random = new Random();
     private int frameCounter = 0;
     private boolean ballLaunched = false;
 
     private Level level;
-    private boolean stop=true;
+    private boolean stop = true;
+
     // Initialisation de la partie
     public GameMulti(Level level) {
         this.level = level;
@@ -100,10 +101,14 @@ public class GameMulti {
                         }
 
                         if (brick instanceof HardBrick) {
-                            ((HardBrick) brick).hit();
+                            HardBrick hardBrick = (HardBrick) brick;
+                            hardBrick.hit(); // Réduire la vie de la brique
+                            if (hardBrick.getLife() <= 0) { // Vérifier si la vie est à 0
+                                brick.destroy(); // Détruire la brique seulement si sa vie est épuisée
+                                score += 10; // Augmenter le score seulement lorsque la brique est détruite
+                            }
                             Audio.getInstance().playSoundEffect("/musique/pop.mp3");
-                        }
-                        if (brick instanceof ExplosiveBrick) {
+                        } else if (brick instanceof ExplosiveBrick) {
                             // Détruire la brique et ses voisines
                             ExplosiveBrick explosiveBrick = (ExplosiveBrick) brick;
                             destroyBricksInRadius(i, j, explosiveBrick.getRadius());
@@ -162,7 +167,7 @@ public class GameMulti {
         if (victoire() && stop) { // quand toutes les briques sont cassées
             over = true;
             Audio.getInstance().playSoundEffect("/musique/victory.mp3");
-            stop=false;
+            stop = false;
 
         }
 
@@ -419,22 +424,24 @@ public class GameMulti {
         return flag;
     }
 
-   /*  public void saveProgression() {
-        saveManager.saveProgression();
-    }
-
-    /**
+    /*
+     * public void saveProgression() {
+     * saveManager.saveProgression();
+     * }
+     * 
+     * /**
      * Charge une partie depuis un fichier de sauvegarde
      * 
      */
-   /*  public void loadProgression() {
-        saveManager.loadProgression();
-    } 
-
-    public void saveScore() {
-        saveManager.saveScore();
-    }
-    */
+    /*
+     * public void loadProgression() {
+     * saveManager.loadProgression();
+     * }
+     * 
+     * public void saveScore() {
+     * saveManager.saveScore();
+     * }
+     */
     public Level getLevel() {
 
         return level;
@@ -442,8 +449,9 @@ public class GameMulti {
 
     public void moveRacket(double cx) {
         double x = racket.getxPos() + cx; // position de x avec les changements
-        if (x > racket.getWidth() / 4 && x < Window.width/2 - racket.getWidth() / 4) { // on regarde si sa depasse pas la
-                                                                                     // fenetre
+        if (x > racket.getWidth() / 4 && x < Window.width / 2 - racket.getWidth() / 4) { // on regarde si sa depasse pas
+                                                                                         // la
+                                                                                         // fenetre
             racket.setxPos(x); // on definit sa nouvelle positio
         }
     }

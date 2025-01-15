@@ -38,9 +38,6 @@ public class HardBrick extends Brick {
 
     public void hit(){
         life--;
-        if(life<=0){
-            destroy();
-        }
     }
 
 
