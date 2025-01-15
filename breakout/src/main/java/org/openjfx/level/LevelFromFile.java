@@ -1,5 +1,6 @@
 package org.openjfx.level;
 
+import org.openjfx.TriFunction;
 import org.openjfx.bricks.Brick;
 import org.openjfx.bricks.HardBrick;
 import org.openjfx.bricks.UnbreakableBrick;
@@ -65,7 +66,7 @@ public class LevelFromFile implements Level{
             if (lines.get(i).length()!=lines.get(0).length()){
                 throw new InvalidFormatException("Il faut que toutes les lignes soient de la même longueur");
             }
-            if (!lines.get(i).matches("[0-3_]+")){
+            if (!lines.get(i).matches("[0-4_]+")){
                 throw new InvalidFormatException("Le fichier contient des caractères que nous ne reconnaissons pas");
             }
         }
@@ -84,6 +85,7 @@ public class LevelFromFile implements Level{
         classMap.put('1', WidthBuffBrick::new); //si on li le char '1', on sait qu'il faut instancier un objet de type WidthBuffBrick (une brique munie d'un power up)
         classMap.put('2', HardBrick::new);
         classMap.put('3', UnbreakableBrick::new);
+        classMap.put('4', ExplosiveBrick::new);
         // ce code est facilement modifiable avec la creation de nouveaux types de briques
 
 
