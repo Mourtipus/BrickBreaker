@@ -58,7 +58,7 @@ public class Game {
     public void run(GraphicsContext gc) {
 
         try {
-            Image brickImage = new Image("org/openjfx/image/biblio.jpg");
+            Image brickImage = new Image("org/openjfx/image/bibliojeu.jpg");
             gc.drawImage(brickImage, 0, 0, Window.width, Window.height);
         } catch (Exception e) {
             System.err.println("Erreur lors du chargement de l'image de fond: " + e.getMessage());
@@ -328,7 +328,8 @@ public class Game {
             gc.setFill(Color.WHITE);
             gc.fillOval(b.getxPos(), b.getyPos(), b.getSize(), b.getSize());
         }
-        gc.fillRect(racket.getxPos() - racket.getWidth() / 2, racket.getyPos() - racket.getHeight() / 2,
+        Image brickImage = new Image("org/openjfx/image/raquette.jpg");
+        gc.drawImage(brickImage,racket.getxPos() - racket.getWidth() / 2, racket.getyPos() - racket.getHeight() / 2,
                 racket.getWidth(), racket.getHeight());
     }
 

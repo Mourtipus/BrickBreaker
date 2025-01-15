@@ -54,7 +54,7 @@ public class GameMulti {
     // Code exécuté plusieurs fois par seconde
     public void run(GraphicsContext gc) {
 
-        Image brickImage = new Image("org/openjfx/image/donjon.jpg");
+        Image brickImage = new Image("org/openjfx/image/bibliojeu.jpg");
         gc.drawImage(brickImage, 0, 0, Window.width, Window.height);
 
         gc.fillText("Score: " + score, Window.width / 4, Window.height / 2);
